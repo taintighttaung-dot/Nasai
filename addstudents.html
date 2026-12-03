@@ -3,23 +3,17 @@
 <html lang="my">
 <head>
 <meta charset="UTF-8">
-
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>Student Registration</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAK Office - Add Student</title>
 
 <style>
-
 :root {
-    --primary: #2563EB;
-    --secondary: #38BDF8;
-    --background: #EFF7FF;
-    --white: #FFFFFF;
+    --blue: #2563EB;
+    --sky: #38BDF8;
+    --bg: #EFF7FF;
     --text: #173354;
-    --muted: #607894;
     --border: #D8E8F6;
-    --input: #F6FAFF;
+    --muted: #7890A8;
 }
 
 * {
@@ -28,155 +22,83 @@ content="width=device-width, initial-scale=1.0">
 
 body {
     margin: 0;
-    background: var(--background);
+    background: var(--bg);
     color: var(--text);
     font-family: system-ui, sans-serif;
     font-size: 14px;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
 button, input, select {
     font-family: inherit;
 }
 
-.container {
-    max-width: 760px;
-    margin: auto;
-    padding: 14px 14px 120px;
+button {
+    cursor: pointer;
 }
 
-/* HEADER */
+[hidden] {
+    display: none !important;
+}
+
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 14px 14px 115px;
+}
 
 .header {
-    position: relative;
-    overflow: hidden;
-    padding: 24px 20px;
-    border-radius: 24px;
-    background: linear-gradient(
-        125deg,
-        #2563EB,
-        #38BDF8
-    );
+    padding: 22px;
+    border-radius: 23px;
     color: white;
-    box-shadow: 0 10px 25px #2563EB30;
-}
-
-.header::after {
-    content: "";
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    border: 30px solid #FFFFFF20;
-    border-radius: 50%;
-    right: -85px;
-    top: -80px;
-    pointer-events: none;
-}
-
-.back-btn {
-    border: 1px solid #FFFFFF50;
-    background: #FFFFFF25;
-    color: white;
-    border-radius: 12px;
-    padding: 8px 14px;
-    cursor: pointer;
-    font-size: 12px;
-}
-
-.header-caption {
-    margin-top: 24px;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #E0F2FE;
+    background: linear-gradient(125deg,#2563EB,#38BDF8);
+    box-shadow: 0 8px 22px #2563EB30;
 }
 
 .header h1 {
-    font-size: 20px;
-    margin: 5px 0;
+    font-size: 21px;
+    margin: 12px 0 5px;
 }
 
-.header p {
-    margin: 0;
-    font-size: 12px;
+.header small {
+    font-size: 10px;
+    letter-spacing: 1.5px;
     color: #E0F2FE;
 }
 
-/* CARD */
+.back-btn {
+    padding: 8px 14px;
+    background: #FFFFFF25;
+    color: white;
+    border: 1px solid #FFFFFF60;
+    border-radius: 10px;
+}
 
 .card {
     background: white;
-    border: 1px solid #E0EDF8;
-    border-radius: 20px;
+    border: 1px solid var(--border);
+    border-radius: 19px;
     padding: 16px;
-    margin-top: 15px;
-    box-shadow: 0 5px 18px #174C8310;
+    margin-top: 14px;
+    box-shadow: 0 4px 15px #2563EB0D;
 }
 
-.section-header {
+.profile {
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-}
-
-.section-number {
-    width: 43px;
-    height: 43px;
-    min-width: 43px;
-    border-radius: 14px;
-    background: linear-gradient(
-        145deg,
-        #DBEAFE,
-        #E0F2FE
-    );
-    color: var(--primary);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-weight: bold;
-    font-size: 15px;
-}
-
-.section-title h2 {
-    margin: 0;
-    font-size: 15px;
-}
-
-.section-title small {
-    font-size: 10px;
-    color: var(--muted);
-    letter-spacing: 1px;
-}
-
-/* PHOTO */
-
-.photo-area {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
+    gap: 15px;
 }
 
 .avatar {
-    width: 115px;
-    height: 115px;
-    border-radius: 28px;
-    background: linear-gradient(
-        145deg,
-        #DBEAFE,
-        #BAE6FD
-    );
-    border: 4px solid white;
-    box-shadow: 0 0 0 1px var(--border);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    width: 105px;
+    height: 120px;
+    min-width: 105px;
+    border-radius: 17px;
     overflow: hidden;
-}
-
-.avatar svg {
-    width: 58px;
-    color: var(--primary);
+    background: linear-gradient(145deg,#DBEAFE,#BAE6FD);
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .avatar img {
@@ -185,219 +107,303 @@ button, input, select {
     object-fit: cover;
 }
 
+.avatar svg {
+    width: 52px;
+    color: var(--blue);
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.profile-info h3 {
+    font-size: 14px;
+    margin: 0 0 7px;
+}
+
 .photo-btn {
+    display: inline-block;
+    padding: 9px 12px;
     background: #E0F2FE;
-    color: var(--primary);
-    padding: 10px 18px;
-    border-radius: 12px;
-    font-size: 13px;
+    color: var(--blue);
+    font-size: 12px;
     font-weight: bold;
+    border-radius: 10px;
     cursor: pointer;
 }
 
-.photo-note {
+.note {
     font-size: 11px;
     color: var(--muted);
 }
 
-/* INPUT BOX */
+details.card {
+    padding: 0;
+    overflow: hidden;
+}
+
+summary {
+    padding: 15px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    list-style: none;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+.number {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    background: #E0F2FE;
+    color: var(--blue);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.section-title {
+    flex: 1;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.section-title small {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: .5px;
+}
+
+.arrow {
+    color: var(--blue);
+    transition: .2s;
+}
+
+details[open] .arrow {
+    transform: rotate(180deg);
+}
+
+.section-body {
+    padding: 16px;
+    border-top: 1px solid var(--border);
+}
 
 .field {
     display: block;
-    min-width: 0;
     margin-bottom: 13px;
+    min-width: 0;
 }
 
 .field span {
     display: block;
-    margin-bottom: 5px;
     font-size: 12px;
     font-weight: 600;
+    margin-bottom: 5px;
 }
 
-input:not([type="checkbox"]):not([type="file"]),
-select {
+.field input,
+.field select {
     width: 100%;
     min-width: 0;
-    min-height: 49px;
+    min-height: 48px;
     padding: 10px 12px;
-    background: var(--input);
-    color: var(--text);
     border: 1px solid var(--border);
-    border-radius: 12px;
+    border-radius: 11px;
+    background: #F6FAFF;
+    color: var(--text);
     outline: none;
     font-size: 13px;
-    transition: 0.2s;
 }
 
-input::placeholder {
-    color: #8499AE;
-}
-
-input:focus,
-select:focus {
-    border-color: var(--secondary);
+.field input:focus,
+.field select:focus {
     background: white;
+    border-color: var(--sky);
     box-shadow: 0 0 0 3px #38BDF825;
 }
 
-select {
-    cursor: pointer;
+input::placeholder {
+    color: #94A3B8;
 }
 
 .grid-two {
     display: grid;
-    grid-template-columns: repeat(
-        2, minmax(0, 1fr)
-    );
-    gap: 10px;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 9px;
 }
 
 .grid-three {
     display: grid;
-    grid-template-columns: 1fr 1.3fr 1fr;
-    gap: 7px;
+    grid-template-columns: .8fr 1.4fr 1fr;
+    gap: 6px;
 }
 
 .grid-three input,
 .grid-three select {
-    padding: 8px;
     font-size: 12px;
+    padding: 8px 6px;
 }
 
 .sub-title {
-    color: #2563EB;
+    color: var(--blue);
     font-size: 13px;
     font-weight: bold;
-    margin: 15px 0 10px;
+    border-left: 3px solid var(--sky);
     padding-left: 10px;
-    border-left: 3px solid #38BDF8;
+    margin: 15px 0 12px;
 }
-
-.separator {
-    height: 1px;
-    background: #E3EDF6;
-    margin: 20px 0;
-}
-
-/* EDUCATION HISTORY */
 
 .year-card {
+    background: #F0F7FF;
     border: 1px solid var(--border);
-    border-radius: 15px;
     padding: 13px;
-    margin-bottom: 12px;
-    background: #F1F7FF;
+    border-radius: 14px;
+    margin-bottom: 13px;
 }
 
 .year-title {
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
-    color: var(--primary);
-    margin-bottom: 12px;
+    color: var(--blue);
+    margin-bottom: 10px;
 }
 
 .result-row {
     display: flex;
-    align-items: center;
     gap: 10px;
+    align-items: center;
     flex-wrap: wrap;
 }
 
-.result-label {
-    color: var(--muted);
-    font-size: 12px;
-    margin-right: auto;
-}
-
-.check-card {
-    background: white;
+.check-label {
+    padding: 7px 12px;
+    border-radius: 9px;
     border: 1px solid var(--border);
-    border-radius: 10px;
-    padding: 8px 13px;
+    background: white;
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 5px;
     font-size: 12px;
 }
 
 input[type="checkbox"] {
     width: 17px;
     height: 17px;
-    accent-color: var(--primary);
+    accent-color: var(--blue);
 }
 
-#tvSelectedChangeRed {
-    color: #DC2626;
-    font-size: 13px;
-    font-weight: bold;
+.copy-btn {
+    width: 100%;
+    border: 1px solid #BFDBFE;
+    background: #E0F2FE;
+    color: var(--blue);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 12px;
 }
-
-/* SAVE BUTTON */
 
 .bottom-bar {
     position: fixed;
     bottom: 0;
     left: 0;
     right: 0;
-    background: #FFFFFFF5;
-    border-top: 1px solid #D8E8F6;
     padding: 12px 16px;
-    padding-bottom: calc(
-        12px + env(safe-area-inset-bottom)
-    );
+    background: white;
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -5px 20px #17335415;
     z-index: 100;
-    box-shadow: 0 -5px 20px #1733540D;
 }
 
 .save-btn {
     display: block;
-    max-width: 730px;
     width: 100%;
+    max-width: 760px;
     margin: auto;
-    padding: 15px;
+    min-height: 52px;
     border: none;
-    border-radius: 14px;
+    border-radius: 13px;
+    background: linear-gradient(125deg,#2563EB,#38BDF8);
     color: white;
     font-size: 15px;
     font-weight: bold;
-    cursor: pointer;
-    background: linear-gradient(
-        110deg,
-        #2563EB,
-        #38BDF8
-    );
-    box-shadow: 0 5px 15px #2563EB30;
 }
 
-.save-btn:active {
-    opacity: 0.8;
-    transform: scale(0.99);
+.save-btn:disabled {
+    opacity: .5;
+    cursor: not-allowed;
 }
 
 #status {
-    max-width: 730px;
-    margin: 0 auto 8px;
     font-size: 12px;
-    color: var(--primary);
     text-align: center;
+    color: var(--blue);
+    padding-bottom: 7px;
 }
 
-[hidden] {
-    display: none !important;
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 11px;
+    margin-top: 12px;
+    color: #64748B;
 }
 
-@media(max-width: 350px) {
-    .card {
+.dot {
+    width: 9px;
+    height: 9px;
+    background: #94A3B8;
+    border-radius: 50%;
+}
+
+.dot.online {
+    background: #22C55E;
+    box-shadow: 0 0 8px #22C55E70;
+}
+
+#tvSelectedChangeRed {
+    color: #DC2626;
+    font-size: 12px;
+}
+
+.progress-track {
+    height: 7px;
+    background: #DBEAFE;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+#progressFill {
+    height: 100%;
+    width: 0;
+    background: linear-gradient(90deg,#2563EB,#38BDF8);
+    transition: width .2s;
+}
+
+.progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+}
+
+@media(max-width:350px) {
+    .container {
+        padding-left: 9px;
+        padding-right: 9px;
+    }
+
+    .section-body {
         padding: 12px;
-    }
-
-    .grid-two {
-        grid-template-columns: 1fr;
-    }
-
-    .header h1 {
-        font-size: 17px;
     }
 }
 
@@ -406,525 +412,670 @@ input[type="checkbox"] {
 
 <body>
 
-<div class="container">
+<div class="container" id="protectedPage" hidden>
 
-    <!-- HEADER -->
+<header class="header">
 
-    <header class="header">
+    <button type="button"
+        class="back-btn"
+        id="btnBackAdd">
+        ← နောက်သို့
+    </button>
 
-        <button type="button"
-            id="btnBackAdd"
-            class="back-btn">
-            ❮ နောက်သို့
-        </button>
+    <div style="margin-top:15px">
+        <small>SAK OFFICE • STUDENT REGISTRATION</small>
+    </div>
 
-        <div class="header-caption">
-            STUDENT REGISTRATION
-        </div>
+    <h1>ကျောင်းသားအချက်အလက် ထည့်ရန်</h1>
 
-        <h1>
-            ကျောင်းသားအချက်အလက် ထည့်ရန်
-        </h1>
+    <small>ကျောင်းသားမှတ်တမ်း အသစ်ဖန်တီးရန်</small>
 
-        <p>
-            ကျောင်းသားမှတ်တမ်း အသစ်ဖန်တီးရန်
+</header>
+
+<div class="connection">
+
+    <div class="dot" id="firebaseDot"></div>
+
+    <span id="firebaseStatus">
+        Firebase ချိတ်ဆက်နေပါသည်...
+    </span>
+
+</div>
+
+<form id="studentForm" autocomplete="off">
+
+<!-- PROFILE PHOTO -->
+
+<section class="card profile">
+
+    <div class="avatar">
+
+        <svg id="defaultAvatar"
+            viewBox="0 0 48 48"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5">
+
+            <circle cx="24" cy="15" r="8"/>
+
+            <path d="M8 42v-4a16 16 0 0 1 32 0v4"/>
+
+        </svg>
+
+        <img id="ivPickPhoto"
+            alt="ကျောင်းသားဓာတ်ပုံ"
+            hidden>
+
+    </div>
+
+    <div class="profile-info">
+
+        <h3>ကျောင်းသားဓာတ်ပုံ</h3>
+
+        <label id="btnChoosePhoto"
+            class="photo-btn"
+            for="photoInput">
+
+            ＋ လိုင်စင်ပုံ ရွေးချယ်ရန်
+
+        </label>
+
+        <input type="file"
+            id="photoInput"
+            accept="image/*"
+            hidden>
+
+        <p class="note" id="photoStatus">
+            JPG / PNG ဓာတ်ပုံ
         </p>
 
-    </header>
+    </div>
 
-    <form id="studentForm">
+</section>
 
-        <!-- 01 PHOTO -->
+<!-- PROGRESS -->
 
-        <section class="card">
+<div class="card">
 
-            <div class="section-header">
-                <div class="section-number">01</div>
-                <div class="section-title">
-                    <h2>ကျောင်းသားဓာတ်ပုံ</h2>
-                    <small>STUDENT PROFILE</small>
-                </div>
-            </div>
+    <div class="progress-label">
 
-            <div class="photo-area">
+        <span>အချက်အလက် ဖြည့်သွင်းမှု</span>
 
-                <div class="avatar">
+        <strong id="progressPercent">0%</strong>
 
-                    <svg id="defaultAvatar"
-                        viewBox="0 0 48 48"
-                        fill="none"
-                        stroke="currentColor"
-                        stroke-width="2.5">
+    </div>
 
-                        <circle cx="24"
-                            cy="16" r="8"/>
+    <div class="progress-track">
+        <div id="progressFill"></div>
+    </div>
 
-                        <path d="M8 42v-4a16 16 0 0 1 32 0v4"/>
+    <div class="note">
+        အပိုအချက်အလက်များကို လိုအပ်သလို ဖြည့်နိုင်ပါသည်။
+    </div>
 
-                    </svg>
+</div>
 
-                    <img id="ivPickPhoto"
-                        alt="ကျောင်းသားဓာတ်ပုံ"
-                        hidden>
+<!-- 01 ACADEMIC INFORMATION -->
 
-                </div>
+<details class="card" open>
 
-                <label class="photo-btn"
-                    id="btnChoosePhoto"
-                    for="photoInput">
+    <summary>
 
-                    ＋ လိုင်စင်ပုံ ရွေးချယ်ရန်
+        <div class="number">01</div>
 
-                </label>
+        <div class="section-title">
+            ကျောင်းတက်ရောက်မှု
+            <small>ACADEMIC INFORMATION</small>
+        </div>
 
-                <input type="file"
-                    id="photoInput"
-                    accept="image/*"
-                    hidden>
+        <span class="arrow">⌄</span>
 
-                <div class="photo-note">
-                    JPG / PNG • Maximum 5 MB
-                </div>
+    </summary>
 
-            </div>
+    <div class="section-body">
 
-        </section>
+        <label class="field">
 
-        <!-- 02 ACADEMIC -->
+            <span>လက်ရှိတက်ရောက်နေသော နှစ် *</span>
 
-        <section class="card">
+            <select id="spinnerYear"
+                name="spinnerYear"
+                required>
 
-            <div class="section-header">
+                <option value="">ရွေးချယ်ပါ</option>
+                <option>ပထမနှစ်</option>
+                <option>ဒုတိယနှစ်</option>
+                <option>တတိယနှစ်</option>
+                <option>စတုတ္ထနှစ်</option>
+                <option>ပဉ္စမနှစ်</option>
+                <option>ဆဋ္ဌမနှစ်</option>
 
-                <div class="section-number">02</div>
+            </select>
 
-                <div class="section-title">
-                    <h2>ကျောင်းတက်ရောက်မှု</h2>
-                    <small>ACADEMIC INFORMATION</small>
-                </div>
+        </label>
 
-            </div>
+        <label class="field">
+
+            <span>မေဂျာ ရွေးချယ်ရန်</span>
+
+            <input id="spinnerMajor"
+                name="spinnerMajor"
+                list="majorOptions"
+                placeholder="မေဂျာ ရွေးချယ်ပါ">
+
+            <datalist id="majorOptions">
+
+                <option value="မြန်မာစာ">
+                <option value="English">
+                <option value="သမိုင်း">
+                <option value="ပထဝီဝင်">
+                <option value="ဒဿနိကဗေဒ">
+                <option value="စိတ်ပညာ">
+                <option value="ဥပဒေ">
+                <option value="စီးပွားရေး">
+                <option value="သင်္ချာ">
+                <option value="ရူပဗေဒ">
+                <option value="ဓာတုဗေဒ">
+                <option value="ရုက္ခဗေဒ">
+                <option value="သတ္တဗေဒ">
+                <option value="ဘူမိဗေဒ">
+                <option value="ကွန်ပျူတာသိပ္ပံ">
+
+            </datalist>
+
+        </label>
+
+        <label class="field">
+
+            <span>ပြောင်းလဲမှု ရွေးချယ်ရန်</span>
+
+            <select id="spinnerChangeType"
+                name="spinnerChangeType">
+
+                <option value="">မရှိပါ</option>
+                <option>Day မှ အဝေးသင်</option>
+                <option>အဝေးသင်မှ Day</option>
+                <option>မေဂျာပြောင်း</option>
+                <option>ကျောင်းပြောင်း</option>
+
+            </select>
+
+        </label>
+
+        <div id="tvSelectedChangeRed" hidden></div>
+
+    </div>
+
+</details>
+
+<!-- 02 PERSONAL INFORMATION -->
+
+<details class="card" open>
+
+    <summary>
+
+        <div class="number">02</div>
+
+        <div class="section-title">
+            ကျောင်းသား ကိုယ်ရေးအချက်အလက်
+            <small>PERSONAL INFORMATION</small>
+        </div>
+
+        <span class="arrow">⌄</span>
+
+    </summary>
+
+    <div class="section-body">
+
+        <label class="field">
+
+            <span>အမည် (မြန်မာလို) *</span>
+
+            <input type="text"
+                id="etNameMm"
+                name="etNameMm"
+                placeholder="ကျောင်းသားအမည်"
+                required>
+
+        </label>
+
+        <label class="field">
+
+            <span>အမည် (အင်္ဂလိပ်လို)</span>
+
+            <input type="text"
+                id="etNameEn"
+                name="etNameEn"
+                placeholder="English Name">
+
+        </label>
+
+        <div class="sub-title">မှတ်ပုံတင်အမှတ်</div>
+
+        <div id="studentNrcArea"></div>
+
+        <div class="grid-two">
 
             <label class="field">
 
-                <span>လက်ရှိတက်ရောက်နေသော နှစ်</span>
+                <span>မွေးနေ့သက္ကရာဇ်</span>
 
-                <select id="spinnerYear"
-                    name="spinnerYear">
+                <input type="date"
+                    id="etDob"
+                    name="etDob">
 
-                    <option value="">ရွေးချယ်ပါ</option>
-                    <option>ပထမနှစ်</option>
-                    <option>ဒုတိယနှစ်</option>
-                    <option>တတိယနှစ်</option>
-                    <option>စတုတ္ထနှစ်</option>
-                    <option>ပဉ္စမနှစ်</option>
-                    <option>ဆဋ္ဌမနှစ်</option>
+            </label>
+
+            <label class="field">
+
+                <span>သွေးအမျိုးအစား</span>
+
+                <select id="etBloodType"
+                    name="etBloodType">
+
+                    <option value="">ရွေးပါ</option>
+                    <option>A</option>
+                    <option>B</option>
+                    <option>AB</option>
+                    <option>O</option>
+                    <option>A+</option>
+                    <option>A-</option>
+                    <option>B+</option>
+                    <option>B-</option>
+                    <option>AB+</option>
+                    <option>AB-</option>
+                    <option>O+</option>
+                    <option>O-</option>
 
                 </select>
 
             </label>
 
-            <label class="field">
-
-                <span>မေဂျာ ရွေးချယ်ရန်</span>
-
-                <input id="spinnerMajor"
-                    name="spinnerMajor"
-                    list="spinnerMajorOptions"
-                    placeholder="ရွေးချယ် / ရိုက်ထည့်ပါ">
-
-                <datalist id="spinnerMajorOptions">
-                </datalist>
-
-            </label>
-
-            <label class="field">
-
-                <span>ပြောင်းလဲမှု ရွေးချယ်ရန်</span>
-
-                <input id="spinnerChangeType"
-                    name="spinnerChangeType"
-                    list="spinnerChangeTypeOptions"
-                    placeholder="ရွေးချယ် / ရိုက်ထည့်ပါ">
-
-                <datalist id="spinnerChangeTypeOptions">
-                </datalist>
-
-            </label>
-
-            <div id="tvSelectedChangeRed" hidden>
-            </div>
-
-        </section>
-
-        <!-- 03 PERSONAL DETAILS -->
-
-        <section class="card">
-
-            <div class="section-header">
-
-                <div class="section-number">03</div>
-
-                <div class="section-title">
-                    <h2>ကျောင်းသား ကိုယ်ရေးအချက်အလက်</h2>
-                    <small>PERSONAL DETAILS</small>
-                </div>
-
-            </div>
-
-            <label class="field">
-
-                <span>အမည် (မြန်မာလို) *</span>
-
-                <input type="text"
-                    id="etNameMm"
-                    name="etNameMm"
-                    placeholder="အမည် (မြန်မာလို)"
-                    required>
-
-            </label>
-
-            <label class="field">
-
-                <span>အမည် (အင်္ဂလိပ်လို)</span>
-
-                <input type="text"
-                    id="etNameEn"
-                    name="etNameEn"
-                    placeholder="English Name">
-
-            </label>
-
-            <div class="sub-title">
-                မှတ်ပုံတင်အမှတ်
-            </div>
-
-            <div id="studentNrcArea"></div>
-
-            <div class="grid-two">
-
-                <label class="field">
-
-                    <span>မွေးနေ့သက္ကရာဇ်</span>
-
-                    <input type="date"
-                        id="etDob"
-                        name="etDob">
-
-                </label>
-
-                <label class="field">
-
-                    <span>သွေးအမျိုးအစား</span>
-
-                    <input type="text"
-                        id="etBloodType"
-                        name="etBloodType"
-                        list="bloodOptions"
-                        placeholder="A, B, AB, O">
-
-                    <datalist id="bloodOptions">
-                        <option value="A+">
-                        <option value="A-">
-                        <option value="B+">
-                        <option value="B-">
-                        <option value="AB+">
-                        <option value="AB-">
-                        <option value="O+">
-                        <option value="O-">
-                    </datalist>
-
-                </label>
-
-            </div>
-
-            <label class="field">
-
-                <span>ကျောင်းသားအလုပ်အကိုင်</span>
-
-                <input type="text"
-                    id="etStudentJob"
-                    name="etStudentJob"
-                    placeholder="အလုပ်အကိုင်">
-
-            </label>
-
-        </section>
-
-        <!-- 04 PARENT INFORMATION -->
-
-        <section class="card">
-
-            <div class="section-header">
-
-                <div class="section-number">04</div>
-
-                <div class="section-title">
-                    <h2>မိဘ အချက်အလက်</h2>
-                    <small>PARENT INFORMATION</small>
-                </div>
-
-            </div>
-
-            <div class="sub-title">
-                အဖ အချက်အလက်
-            </div>
-
-            <label class="field">
-
-                <span>အဖအမည် (မြန်မာလို)</span>
-
-                <input type="text"
-                    id="etFatherNameMm"
-                    name="etFatherNameMm"
-                    placeholder="အဖအမည် (မြန်မာလို)">
-
-            </label>
-
-            <label class="field">
-
-                <span>အဖအမည် (အင်္ဂလိပ်လို)</span>
-
-                <input type="text"
-                    id="etFatherNameEn"
-                    name="etFatherNameEn"
-                    placeholder="Father English Name">
-
-            </label>
-
-            <div class="sub-title">
-                အဖ မှတ်ပုံတင်အမှတ်
-            </div>
-
-            <div id="fatherNrcArea"></div>
-
-            <div class="separator"></div>
-
-            <div class="sub-title">
-                အမိ အချက်အလက်
-            </div>
-
-            <label class="field">
-
-                <span>အမိအမည် (မြန်မာလို)</span>
-
-                <input type="text"
-                    id="etMotherNameMm"
-                    name="etMotherNameMm"
-                    placeholder="အမိအမည် (မြန်မာလို)">
-
-            </label>
-
-            <label class="field">
-
-                <span>အမိအမည် (အင်္ဂလိပ်လို)</span>
-
-                <input type="text"
-                    id="etMotherNameEn"
-                    name="etMotherNameEn"
-                    placeholder="Mother English Name">
-
-            </label>
-
-            <div class="sub-title">
-                အမိ မှတ်ပုံတင်အမှတ်
-            </div>
-
-            <div id="motherNrcArea"></div>
-
-            <label class="field">
-
-                <span>မိဘအလုပ်အကိုင်</span>
-
-                <input type="text"
-                    id="etParentJob"
-                    name="etParentJob"
-                    placeholder="မိဘအလုပ်အကိုင်">
-
-            </label>
-
-        </section>
-
-        <!-- 05 PARENT CONTACT -->
-
-        <section class="card">
-
-            <div class="section-header">
-
-                <div class="section-number">05</div>
-
-                <div class="section-title">
-                    <h2>မိဘ ဆက်သွယ်ရန်လိပ်စာ</h2>
-                    <small>PARENT CONTACT</small>
-                </div>
-
-            </div>
-
-            <div id="parentAddressArea"></div>
-
-        </section>
-
-        <!-- 06 STUDENT CONTACT -->
-
-        <section class="card">
-
-            <div class="section-header">
-
-                <div class="section-number">06</div>
-
-                <div class="section-title">
-                    <h2>ကျောင်းသား ဆက်သွယ်ရန်လိပ်စာ</h2>
-                    <small>STUDENT CONTACT</small>
-                </div>
-
-            </div>
-
-            <div id="studentAddressArea"></div>
-
-        </section>
-
-        <!-- 07 MATRICULATION -->
-
-        <section class="card">
-
-            <div class="section-header">
-
-                <div class="section-number">07</div>
-
-                <div class="section-title">
-                    <h2>အထက်တန်း ပညာရေးမှတ်တမ်း</h2>
-                    <small>MATRICULATION</small>
-                </div>
-
-            </div>
-
-            <label class="field">
-
-                <span>အထက်တန်းအောင်ခုနှစ်</span>
-
-                <input type="text"
-                    id="etMatricYear"
-                    name="etMatricYear"
-                    placeholder="အထက်တန်းအောင်ခုနှစ်">
-
-            </label>
-
-            <label class="field">
-
-                <span>စာစစ်ဌာန</span>
-
-                <input type="text"
-                    id="etMatricCenter"
-                    name="etMatricCenter"
-                    placeholder="စာစစ်ဌာန">
-
-            </label>
-
-            <label class="field">
-
-                <span>အထက်တန်းခုံအမှတ်</span>
-
-                <input type="text"
-                    id="etMatricSeatNo"
-                    name="etMatricSeatNo"
-                    placeholder="အထက်တန်းခုံအမှတ်">
-
-            </label>
-
-        </section>
-
-        <!-- 08 EDUCATION HISTORY -->
-
-        <section class="card">
-
-            <div class="section-header">
-
-                <div class="section-number">08</div>
-
-                <div class="section-title">
-                    <h2>အတန်းအလိုက် ပညာရေးမှတ်တမ်း</h2>
-                    <small>EDUCATION HISTORY</small>
-                </div>
-
-            </div>
-
-            <div id="educationHistory"></div>
-
-        </section>
-
-        <!-- SAVE BUTTON -->
-
-        <div class="bottom-bar">
-
-            <div id="status" hidden></div>
-
-            <button type="submit"
-                id="btnSaveStudent"
-                class="save-btn">
-
-                ✓ သိမ်းဆည်းမည်
-
-            </button>
-
         </div>
 
-    </form>
+        <label class="field">
+
+            <span>ကျောင်းသားအလုပ်အကိုင်</span>
+
+            <input id="etStudentJob"
+                name="etStudentJob"
+                placeholder="အလုပ်အကိုင်">
+
+        </label>
+
+    </div>
+
+</details>
+
+<!-- 03 PARENT INFORMATION -->
+
+<details class="card">
+
+    <summary>
+
+        <div class="number">03</div>
+
+        <div class="section-title">
+            မိဘ အချက်အလက်
+            <small>PARENT INFORMATION</small>
+        </div>
+
+        <span class="arrow">⌄</span>
+
+    </summary>
+
+    <div class="section-body">
+
+        <div class="sub-title">အဖ အချက်အလက်</div>
+
+        <label class="field">
+
+            <span>အဖအမည် (မြန်မာလို)</span>
+
+            <input id="etFatherNameMm"
+                name="etFatherNameMm"
+                placeholder="အဖအမည်">
+
+        </label>
+
+        <label class="field">
+
+            <span>အဖအမည် (အင်္ဂလိပ်လို)</span>
+
+            <input id="etFatherNameEn"
+                name="etFatherNameEn"
+                placeholder="Father English Name">
+
+        </label>
+
+        <div class="sub-title">အဖ မှတ်ပုံတင်အမှတ်</div>
+
+        <div id="fatherNrcArea"></div>
+
+        <div class="sub-title">အမိ အချက်အလက်</div>
+
+        <label class="field">
+
+            <span>အမိအမည် (မြန်မာလို)</span>
+
+            <input id="etMotherNameMm"
+                name="etMotherNameMm"
+                placeholder="အမိအမည်">
+
+        </label>
+
+        <label class="field">
+
+            <span>အမိအမည် (အင်္ဂလိပ်လို)</span>
+
+            <input id="etMotherNameEn"
+                name="etMotherNameEn"
+                placeholder="Mother English Name">
+
+        </label>
+
+        <div class="sub-title">အမိ မှတ်ပုံတင်အမှတ်</div>
+
+        <div id="motherNrcArea"></div>
+
+        <label class="field">
+
+            <span>မိဘအလုပ်အကိုင်</span>
+
+            <input id="etParentJob"
+                name="etParentJob"
+                placeholder="မိဘအလုပ်အကိုင်">
+
+        </label>
+
+    </div>
+
+</details>
+
+<!-- 04 PARENT ADDRESS -->
+
+<details class="card">
+
+    <summary>
+
+        <div class="number">04</div>
+
+        <div class="section-title">
+            မိဘ ဆက်သွယ်ရန်လိပ်စာ
+            <small>PARENT CONTACT</small>
+        </div>
+
+        <span class="arrow">⌄</span>
+
+    </summary>
+
+    <div class="section-body">
+
+        <div id="parentAddressArea"></div>
+
+    </div>
+
+</details>
+
+<!-- 05 STUDENT ADDRESS -->
+
+<details class="card">
+
+    <summary>
+
+        <div class="number">05</div>
+
+        <div class="section-title">
+            ကျောင်းသား ဆက်သွယ်ရန်လိပ်စာ
+            <small>STUDENT CONTACT</small>
+        </div>
+
+        <span class="arrow">⌄</span>
+
+    </summary>
+
+    <div class="section-body">
+
+        <button type="button"
+            class="copy-btn"
+            id="copyAddress">
+
+            မိဘလိပ်စာအတိုင်း ကူးယူမည်
+
+        </button>
+
+        <div id="studentAddressArea"></div>
+
+    </div>
+
+</details>
+
+<!-- 06 MATRICULATION -->
+
+<details class="card">
+
+    <summary>
+
+        <div class="number">06</div>
+
+        <div class="section-title">
+            အထက်တန်း ပညာရေးမှတ်တမ်း
+            <small>MATRICULATION</small>
+        </div>
+
+        <span class="arrow">⌄</span>
+
+    </summary>
+
+    <div class="section-body">
+
+        <label class="field">
+
+            <span>အထက်တန်းအောင်ခုနှစ်</span>
+
+            <input id="etMatricYear"
+                name="etMatricYear"
+                inputmode="numeric"
+                placeholder="ဥပမာ - 2026">
+
+        </label>
+
+        <label class="field">
+
+            <span>စာစစ်ဌာန</span>
+
+            <input id="etMatricCenter"
+                name="etMatricCenter"
+                placeholder="စာစစ်ဌာန">
+
+        </label>
+
+        <label class="field">
+
+            <span>အထက်တန်းခုံအမှတ်</span>
+
+            <input id="etMatricSeatNo"
+                name="etMatricSeatNo"
+                placeholder="ခုံအမှတ်">
+
+        </label>
+
+    </div>
+
+</details>
+
+<!-- 07 EDUCATION HISTORY -->
+
+<details class="card">
+
+    <summary>
+
+        <div class="number">07</div>
+
+        <div class="section-title">
+            အတန်းအလိုက် ပညာရေးမှတ်တမ်း
+            <small>EDUCATION HISTORY</small>
+        </div>
+
+        <span class="arrow">⌄</span>
+
+    </summary>
+
+    <div class="section-body">
+
+        <div id="educationHistory"></div>
+
+    </div>
+
+</details>
+
+<!-- SAVE -->
+
+<div class="bottom-bar">
+
+    <div id="status" role="status" hidden></div>
+
+    <button type="submit"
+        id="btnSaveStudent"
+        class="save-btn"
+        disabled>
+
+        ✓ သိမ်းဆည်းမည်
+
+    </button>
 
 </div>
 
-<script>
+</form>
 
-/* NRC NUMBER FORM */
+</div>
+
+<div id="loadingPage"
+    style="text-align:center;padding:60px 20px">
+
+    Firebase Login စစ်ဆေးနေပါသည်...
+
+</div>
+
+<datalist id="regionOptions">
+
+    <option value="ကချင်ပြည်နယ်">
+    <option value="ကယားပြည်နယ်">
+    <option value="ကရင်ပြည်နယ်">
+    <option value="ချင်းပြည်နယ်">
+    <option value="စစ်ကိုင်းတိုင်းဒေသကြီး">
+    <option value="တနင်္သာရီတိုင်းဒေသကြီး">
+    <option value="ပဲခူးတိုင်းဒေသကြီး">
+    <option value="မကွေးတိုင်းဒေသကြီး">
+    <option value="မန္တလေးတိုင်းဒေသကြီး">
+    <option value="မွန်ပြည်နယ်">
+    <option value="ရခိုင်ပြည်နယ်">
+    <option value="ရန်ကုန်တိုင်းဒေသကြီး">
+    <option value="ရှမ်းပြည်နယ်">
+    <option value="ဧရာဝတီတိုင်းဒေသကြီး">
+    <option value="နေပြည်တော်">
+
+</datalist>
+
+<script type="module">
+
+import {
+    auth,
+    db,
+    isAdmin,
+    requireLogin,
+    saveStudent
+} from "./firebase.js";
+
+import {
+    ref,
+    onValue
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+const $ = id => document.getElementById(id);
+
+let photoData = "";
+let photoProcessing = false;
+let saving = false;
+let connected = false;
+
+/* LOGIN PROTECTION */
+
+requireLogin(function(user) {
+
+    $("protectedPage").hidden = false;
+    $("loadingPage").hidden = true;
+
+    updateSaveButton();
+
+});
+
+/* FIREBASE CONNECTION */
+
+onValue(ref(db, ".info/connected"), snapshot => {
+
+    connected = snapshot.val() === true;
+
+    $("firebaseStatus").textContent = connected
+        ? "Firebase Online • Connected"
+        : "Firebase Offline • Disconnected";
+
+    $("firebaseDot").classList.toggle(
+        "online", connected
+    );
+
+    updateSaveButton();
+
+});
+
+function updateSaveButton() {
+
+    $("btnSaveStudent").disabled =
+        saving ||
+        photoProcessing ||
+        !connected ||
+        !isAdmin(auth.currentUser);
+
+}
+
+/* NRC FORM */
 
 function createNrc(containerId, prefix) {
 
-    var stateId = "sp" + prefix + "NrcState";
-    var townId = "sp" + prefix + "NrcTownship";
-    var typeId = "sp" + prefix + "NrcType";
-    var numberId = "et" + prefix + "Nrc";
+    const stateId = "sp" + prefix + "NrcState";
+    const townId = "sp" + prefix + "NrcTownship";
+    const typeId = "sp" + prefix + "NrcType";
+    const numberId = "et" + prefix + "Nrc";
 
-    var options = '<option value="">ရွေးပါ</option>';
+    let options = '<option value="">ရွေးပါ</option>';
 
-    for (var i = 1; i <= 14; i++) {
-        options += '<option value="' + i + '">' +
-                    i + '</option>';
+    for (let i = 1; i <= 14; i++) {
+
+        options += `<option value="${i}">${i}/</option>`;
+
     }
 
-    document.getElementById(containerId).innerHTML = `
+    $(containerId).innerHTML = `
 
         <div class="grid-three">
 
             <label class="field">
-
-                <span>တိုင်း/ပြည်နယ်ကုဒ်</span>
-
+                <span>ကုဒ်</span>
                 <select id="${stateId}" name="${stateId}">
                     ${options}
                 </select>
-
             </label>
 
             <label class="field">
-
                 <span>မြို့နယ်ကုဒ်</span>
-
-                <input
-                    id="${townId}"
+                <input id="${townId}"
                     name="${townId}"
-                    list="${townId}Options"
-                    placeholder="မြို့နယ်">
-
-                <datalist id="${townId}Options">
-                </datalist>
-
+                    placeholder="ဥပမာ - ပမန">
             </label>
 
             <label class="field">
-
                 <span>အမျိုးအစား</span>
-
                 <select id="${typeId}" name="${typeId}">
-
                     <option value="">ရွေးပါ</option>
                     <option>(နိုင်)</option>
                     <option>(ဧည့်)</option>
@@ -932,9 +1083,7 @@ function createNrc(containerId, prefix) {
                     <option>(စ)</option>
                     <option>(သ)</option>
                     <option>(သီ)</option>
-
                 </select>
-
             </label>
 
         </div>
@@ -943,19 +1092,28 @@ function createNrc(containerId, prefix) {
 
             <span>မှတ်ပုံတင် ဂဏန်း ၆ လုံး</span>
 
-            <input
-                type="text"
+            <input type="text"
                 id="${numberId}"
                 name="${numberId}"
-                inputmode="numeric"
                 maxlength="6"
+                inputmode="numeric"
                 pattern="[0-9]{6}"
-                placeholder="123456"
-                oninput="this.value=this.value.replace(/[^0-9]/g,'')">
+                placeholder="123456">
 
         </label>
 
     `;
+
+    $(numberId).addEventListener("input", function() {
+
+        const digits = "၀၁၂၃၄၅၆၇၈၉";
+
+        this.value = this.value
+            .replace(/[၀-၉]/g, d => digits.indexOf(d))
+            .replace(/[^0-9]/g, "")
+            .slice(0, 6);
+
+    });
 
 }
 
@@ -963,114 +1121,65 @@ createNrc("studentNrcArea", "");
 createNrc("fatherNrcArea", "Father");
 createNrc("motherNrcArea", "Mother");
 
-
 /* ADDRESS FORM */
 
 function createAddress(containerId, prefix) {
 
-    var regionId = "sp" + prefix + "Region";
-    var districtId = "sp" + prefix + "District";
-    var townshipId = "sp" + prefix + "Township";
-    var wardId = "sp" + prefix + "Ward";
-
-    var houseId = "et" + prefix + "HouseNo";
-    var villageId = "et" + prefix + "Village";
-    var phoneId = "et" + prefix + "Phone";
-
-    document.getElementById(containerId).innerHTML = `
+    $(containerId).innerHTML = `
 
         <div class="grid-two">
 
             <label class="field">
-
                 <span>တိုင်း/ပြည်နယ်</span>
-
-                <input
-                    id="${regionId}"
-                    name="${regionId}"
+                <input id="sp${prefix}Region"
+                    name="sp${prefix}Region"
                     list="regionOptions"
-                    placeholder="ရွေးချယ်ပါ">
-
+                    placeholder="တိုင်း/ပြည်နယ်">
             </label>
 
             <label class="field">
-
                 <span>ခရိုင်</span>
-
-                <input
-                    id="${districtId}"
-                    name="${districtId}"
-                    list="${districtId}Options"
+                <input id="sp${prefix}District"
+                    name="sp${prefix}District"
                     placeholder="ခရိုင်">
-
-                <datalist id="${districtId}Options">
-                </datalist>
-
             </label>
 
             <label class="field">
-
                 <span>မြို့နယ်</span>
-
-                <input
-                    id="${townshipId}"
-                    name="${townshipId}"
-                    list="${townshipId}Options"
+                <input id="sp${prefix}Township"
+                    name="sp${prefix}Township"
                     placeholder="မြို့နယ်">
-
-                <datalist id="${townshipId}Options">
-                </datalist>
-
             </label>
 
             <label class="field">
-
                 <span>ရပ်ကွက် / ကျေးရွာ</span>
-
-                <input
-                    id="${wardId}"
-                    name="${wardId}"
-                    list="${wardId}Options"
-                    placeholder="ရပ်ကွက် / ကျေးရွာ">
-
-                <datalist id="${wardId}Options">
-                </datalist>
-
+                <input id="sp${prefix}Ward"
+                    name="sp${prefix}Ward"
+                    placeholder="ရပ်ကွက်">
             </label>
 
             <label class="field">
-
                 <span>လမ်းအမည်</span>
-
-                <input type="text"
-                    id="${houseId}"
-                    name="${houseId}"
+                <input id="et${prefix}HouseNo"
+                    name="et${prefix}HouseNo"
                     placeholder="လမ်းအမည်">
-
             </label>
 
             <label class="field">
-
                 <span>အိမ်အမှတ်</span>
-
-                <input type="text"
-                    id="${villageId}"
-                    name="${villageId}"
+                <input id="et${prefix}Village"
+                    name="et${prefix}Village"
                     placeholder="အိမ်အမှတ်">
-
             </label>
 
         </div>
 
         <label class="field">
-
             <span>ဖုန်းနံပါတ်</span>
-
             <input type="tel"
-                id="${phoneId}"
-                name="${phoneId}"
+                id="et${prefix}Phone"
+                name="et${prefix}Phone"
                 placeholder="09xxxxxxxxx">
-
         </label>
 
     `;
@@ -1080,45 +1189,32 @@ function createAddress(containerId, prefix) {
 createAddress("parentAddressArea", "Parent");
 createAddress("studentAddressArea", "Student");
 
+/* COPY PARENT ADDRESS */
 
-/* REGION LIST */
+$("copyAddress").onclick = function() {
 
-var regions = [
-    "ကချင်ပြည်နယ်",
-    "ကယားပြည်နယ်",
-    "ကရင်ပြည်နယ်",
-    "ချင်းပြည်နယ်",
-    "စစ်ကိုင်းတိုင်းဒေသကြီး",
-    "တနင်္သာရီတိုင်းဒေသကြီး",
-    "ပဲခူးတိုင်းဒေသကြီး",
-    "မကွေးတိုင်းဒေသကြီး",
-    "မန္တလေးတိုင်းဒေသကြီး",
-    "မွန်ပြည်နယ်",
-    "ရခိုင်ပြည်နယ်",
-    "ရန်ကုန်တိုင်းဒေသကြီး",
-    "ရှမ်းပြည်နယ်",
-    "ဧရာဝတီတိုင်းဒေသကြီး",
-    "နေပြည်တော်"
-];
+    ["Region","District","Township","Ward"]
+        .forEach(key => {
 
-var regionList = document.createElement("datalist");
+            $("spStudent" + key).value =
+                $("spParent" + key).value;
 
-regionList.id = "regionOptions";
+        });
 
-regions.forEach(function(region) {
+    ["HouseNo","Village"].forEach(key => {
 
-    var option = document.createElement("option");
-    option.value = region;
-    regionList.appendChild(option);
+        $("etStudent" + key).value =
+            $("etParent" + key).value;
 
-});
+    });
 
-document.body.appendChild(regionList);
+    updateProgress();
 
+};
 
 /* EDUCATION HISTORY */
 
-var yearNames = [
+const yearNames = [
     "ပထမနှစ်",
     "ဒုတိယနှစ်",
     "တတိယနှစ်",
@@ -1127,70 +1223,42 @@ var yearNames = [
 
 function createYear(prefix, title, extra) {
 
-    var extraInput = "";
-
-    if (extra) {
-
-        extraInput = `
-
-            <label class="field">
-
-                <span>အတန်း / အမျိုးအစား</span>
-
-                <input type="text"
-                    id="et${prefix}Label"
-                    name="et${prefix}Label"
-                    placeholder="ဥပမာ - ပဉ္စမနှစ်">
-
-            </label>
-
-        `;
-
-    }
-
     return `
 
         <div class="year-card">
 
-            <div class="year-title">
-                ${title}
-            </div>
+            <div class="year-title">${title}</div>
 
-            ${extraInput}
+            ${extra ? `
+                <label class="field">
+                    <span>အတန်း / အမျိုးအစား</span>
+                    <input id="et${prefix}Label"
+                        name="et${prefix}Label"
+                        placeholder="ဥပမာ - ပဉ္စမနှစ်">
+                </label>
+            ` : ""}
 
             <div class="grid-two">
 
                 <label class="field">
-
                     <span>ခုံနံပါတ်</span>
-
-                    <input type="text"
-                        id="et${prefix}Seat"
+                    <input id="et${prefix}Seat"
                         name="et${prefix}Seat"
                         placeholder="ခုံနံပါတ်">
-
                 </label>
 
                 <label class="field">
-
                     <span>ပညာသင်နှစ်</span>
-
-                    <input type="text"
-                        id="et${prefix}Session"
+                    <input id="et${prefix}Session"
                         name="et${prefix}Session"
                         placeholder="2026 - 2027">
-
                 </label>
 
             </div>
 
             <div class="result-row">
 
-                <span class="result-label">
-                    စာမေးပွဲရလဒ်
-                </span>
-
-                <label class="check-card">
+                <label class="check-label">
 
                     <input type="checkbox"
                         id="cb${prefix}Pass"
@@ -1201,7 +1269,7 @@ function createYear(prefix, title, extra) {
 
                 </label>
 
-                <label class="check-card">
+                <label class="check-label">
 
                     <input type="checkbox"
                         id="cb${prefix}Fail"
@@ -1220,9 +1288,9 @@ function createYear(prefix, title, extra) {
 
 }
 
-var educationHTML = "";
+let educationHTML = "";
 
-for (var i = 1; i <= 4; i++) {
+for (let i = 1; i <= 4; i++) {
 
     educationHTML += createYear(
         "Y" + i,
@@ -1232,7 +1300,7 @@ for (var i = 1; i <= 4; i++) {
 
 }
 
-for (var i = 1; i <= 3; i++) {
+for (let i = 1; i <= 3; i++) {
 
     educationHTML += createYear(
         "Extra" + i,
@@ -1242,26 +1310,54 @@ for (var i = 1; i <= 3; i++) {
 
 }
 
-document.getElementById(
-    "educationHistory"
-).innerHTML = educationHTML;
+$("educationHistory").innerHTML = educationHTML;
 
+/* PASS / FAIL */
 
-/* PHOTO PREVIEW */
+$("studentForm").addEventListener("change", event => {
 
-var photoData = "";
+    const current = event.target;
+    const pair = current.dataset.pair;
 
-var photoInput = document.getElementById("photoInput");
+    if (pair && current.checked) {
 
-photoInput.addEventListener("change", function() {
+        document.querySelectorAll(
+            '[data-pair="' + pair + '"]'
+        ).forEach(item => {
 
-    var file = this.files[0];
+            if (item !== current) {
+                item.checked = false;
+            }
 
-    if (!file) {
-        return;
+        });
+
     }
 
-    if (!file.type.match(/^image\//)) {
+    updateProgress();
+
+});
+
+/* CHANGE TYPE */
+
+$("spinnerChangeType").onchange = function() {
+
+    $("tvSelectedChangeRed").textContent =
+        this.value;
+
+    $("tvSelectedChangeRed").hidden =
+        this.value === "";
+
+};
+
+/* PHOTO COMPRESSION */
+
+$("photoInput").addEventListener("change", function() {
+
+    const file = this.files[0];
+
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
 
         alert("ဓာတ်ပုံဖိုင်သာ ရွေးချယ်ပါ။");
         this.value = "";
@@ -1269,28 +1365,126 @@ photoInput.addEventListener("change", function() {
 
     }
 
-    if (file.size > 5 * 1024 * 1024) {
+    if (file.size > 20 * 1024 * 1024) {
 
-        alert("5 MB အောက် ဓာတ်ပုံ ရွေးချယ်ပါ။");
+        alert("20 MB အောက် ဓာတ်ပုံ ရွေးပါ။");
         this.value = "";
         return;
 
     }
 
-    var reader = new FileReader();
+    photoProcessing = true;
 
-    reader.onload = function(e) {
+    $("photoInput").disabled = true;
 
-        photoData = e.target.result;
+    updateSaveButton();
 
-        var image = document.getElementById("ivPickPhoto");
+    $("photoStatus").textContent =
+        "ဓာတ်ပုံ အရွယ်အစားချုံ့နေပါသည်...";
 
-        image.src = photoData;
-        image.hidden = false;
+    const reader = new FileReader();
 
-        document.getElementById(
-            "defaultAvatar"
-        ).hidden = true;
+    function photoError() {
+
+        photoProcessing = false;
+
+        $("photoInput").disabled = false;
+
+        $("photoInput").value = "";
+
+        $("photoStatus").textContent =
+            "ဓာတ်ပုံ ဖတ်၍မရပါ။";
+
+        updateSaveButton();
+
+    }
+
+    reader.onerror = photoError;
+
+    reader.onload = function(event) {
+
+        const image = new Image();
+
+        image.onerror = photoError;
+
+        image.onload = function() {
+
+            try {
+
+                const canvas =
+                    document.createElement("canvas");
+
+                const maxSize = 400;
+
+                const scale = Math.min(
+                    1,
+                    maxSize / Math.max(
+                        image.width,
+                        image.height
+                    )
+                );
+
+                canvas.width = Math.max(
+                    1, Math.round(image.width * scale)
+                );
+
+                canvas.height = Math.max(
+                    1, Math.round(image.height * scale)
+                );
+
+                const ctx = canvas.getContext("2d");
+
+                ctx.fillStyle = "#FFFFFF";
+
+                ctx.fillRect(
+                    0, 0, canvas.width, canvas.height
+                );
+
+                ctx.drawImage(
+                    image,
+                    0,
+                    0,
+                    canvas.width,
+                    canvas.height
+                );
+
+                const compressed =
+                    canvas.toDataURL("image/jpeg", 0.65);
+
+                if (compressed.length > 250000) {
+
+                    throw new Error("Photo too large");
+
+                }
+
+                photoData = compressed;
+
+                $("ivPickPhoto").src = photoData;
+
+                $("ivPickPhoto").hidden = false;
+
+                $("defaultAvatar").hidden = true;
+
+                $("photoStatus").textContent =
+                    "ဓာတ်ပုံ အဆင်သင့်ဖြစ်ပါပြီ။";
+
+                photoProcessing = false;
+
+                $("photoInput").disabled = false;
+
+                updateSaveButton();
+
+                updateProgress();
+
+            } catch (error) {
+
+                photoError();
+
+            }
+
+        };
+
+        image.src = event.target.result;
 
     };
 
@@ -1298,193 +1492,205 @@ photoInput.addEventListener("change", function() {
 
 });
 
+/* FORM PROGRESS */
 
-/* PASS / FAIL CHECKBOX */
+function updateProgress() {
 
-document.getElementById(
-    "studentForm"
-).addEventListener("change", function(e) {
-
-    var current = e.target;
-    var pair = current.getAttribute("data-pair");
-
-    if (pair && current.checked) {
-
-        var boxes = document.querySelectorAll(
-            '[data-pair="' + pair + '"]'
-        );
-
-        for (var i = 0; i < boxes.length; i++) {
-
-            if (boxes[i] !== current) {
-                boxes[i].checked = false;
-            }
-
-        }
-
-    }
-
-});
-
-
-/* BACK BUTTON */
-
-document.getElementById(
-    "btnBackAdd"
-).onclick = function() {
-
-    if (
-        window.Android &&
-        typeof Android.goBack === "function"
-    ) {
-
-        Android.goBack();
-
-    } else {
-
-        window.history.back();
-
-    }
-
-};
-
-
-/* SAVE STUDENT */
-
-document.getElementById(
-    "studentForm"
-).addEventListener("submit", function(e) {
-
-    e.preventDefault();
-
-    var name = document.getElementById(
-        "etNameMm"
-    ).value.trim();
-
-    if (name === "") {
-
-        alert("ကျောင်းသားအမည် ထည့်သွင်းပါ။");
-
-        document.getElementById(
-            "etNameMm"
-        ).focus();
-
-        return;
-
-    }
-
-    var studentData = {};
-
-    var fields = this.querySelectorAll(
-        "input[name], select[name]"
+    const fields = $("studentForm").querySelectorAll(
+        "input[name],select[name]"
     );
 
-    for (var i = 0; i < fields.length; i++) {
+    let completed = photoData ? 1 : 0;
+    let total = 1;
 
-        var field = fields[i];
+    fields.forEach(field => {
 
-        if (field.type === "checkbox") {
+        if (field.type === "checkbox") return;
 
-            studentData[field.name] = field.checked;
+        total++;
 
-        } else {
+        if (field.value.trim() !== "") {
 
-            studentData[field.name] = field.value;
-
-        }
-
-    }
-
-    studentData.photo = photoData;
-
-    var jsonData = JSON.stringify(studentData);
-
-    var status = document.getElementById("status");
-
-    status.hidden = false;
-
-    if (
-        window.Android &&
-        typeof Android.saveStudent === "function"
-    ) {
-
-        try {
-
-            Android.saveStudent(jsonData);
-
-            status.textContent =
-                "Android သို့ အချက်အလက် ပေးပို့ပြီးပါပြီ။";
-
-        } catch (error) {
-
-            status.textContent =
-                "အချက်အလက် ပေးပို့၍ မရပါ။";
+            completed++;
 
         }
-
-    } else {
-
-        status.textContent =
-            "Database ချိတ်ဆက်ထားခြင်း မရှိသေးပါ။";
-
-    }
-
-});
-
-
-/* ADD DROPDOWN OPTIONS FROM ANDROID */
-
-window.setStudentOptions = function(id, values) {
-
-    var element = document.getElementById(id);
-
-    if (!element || !Array.isArray(values)) {
-        return;
-    }
-
-    var target;
-
-    if (element.tagName === "SELECT") {
-
-        target = element;
-
-    } else {
-
-        target = document.getElementById(
-            element.getAttribute("list")
-        );
-
-    }
-
-    if (!target) {
-        return;
-    }
-
-    target.innerHTML = "";
-
-    if (element.tagName === "SELECT") {
-
-        var empty = document.createElement("option");
-
-        empty.value = "";
-        empty.textContent = "ရွေးချယ်ပါ";
-
-        target.appendChild(empty);
-
-    }
-
-    values.forEach(function(value) {
-
-        var option = document.createElement("option");
-
-        option.value = String(value);
-        option.textContent = String(value);
-
-        target.appendChild(option);
 
     });
 
+    document.querySelectorAll("[data-pair]")
+        .forEach(field => {
+
+            if (field.id.endsWith("Pass")) {
+
+                total++;
+
+                const pair = field.dataset.pair;
+
+                if (field.checked ||
+                    $("cb" + pair + "Fail").checked) {
+
+                    completed++;
+
+                }
+
+            }
+
+        });
+
+    const percent = Math.round(
+        completed / total * 100
+    );
+
+    $("progressPercent").textContent =
+        percent + "%";
+
+    $("progressFill").style.width =
+        percent + "%";
+
+}
+
+$("studentForm").addEventListener(
+    "input", updateProgress
+);
+
+/* OPEN INVALID SECTION */
+
+$("studentForm").addEventListener(
+    "invalid",
+    function(event) {
+
+        const section =
+            event.target.closest("details");
+
+        if (section) section.open = true;
+
+    },
+    true
+);
+
+/* BACK BUTTON */
+
+$("btnBackAdd").onclick = function() {
+
+    if (saving) return;
+
+    window.location.href = "main.html";
+
 };
+
+/* FIREBASE SAVE FUNCTION */
+
+$("studentForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        if (saving || photoProcessing) return;
+
+        if (!isAdmin(auth.currentUser)) {
+
+            window.location.replace("login.html");
+
+            return;
+
+        }
+
+        if (!connected) {
+
+            alert("Internet Connection ပြန်စစ်ပါ။");
+
+            return;
+
+        }
+
+        const name = $("etNameMm").value.trim();
+
+        const year = $("spinnerYear").value;
+
+        if (!name || !year) {
+
+            alert(
+                "ကျောင်းသားအမည်နှင့် အတန်း ဖြည့်ပေးပါ။"
+            );
+
+            return;
+
+        }
+
+        const studentData = {};
+
+        const fields = this.querySelectorAll(
+            "input[name],select[name]"
+        );
+
+        fields.forEach(field => {
+
+            studentData[field.name] =
+                field.type === "checkbox"
+                ? field.checked
+                : field.value.trim();
+
+        });
+
+        studentData.photo = photoData;
+
+        saving = true;
+
+        updateSaveButton();
+
+        $("btnSaveStudent").textContent =
+            "Firebase တွင် သိမ်းဆည်းနေပါသည်...";
+
+        $("status").hidden = false;
+
+        $("status").style.color = "#2563EB";
+
+        $("status").textContent =
+            "Database သို့ အချက်အလက် ပေးပို့နေပါသည်။";
+
+        try {
+
+            const studentId = await saveStudent(
+                studentData
+            );
+
+            console.log(
+                "Saved student ID:", studentId
+            );
+
+            $("status").style.color = "#15803D";
+
+            $("status").textContent =
+                "✓ Firebase တွင် သိမ်းဆည်းပြီးပါပြီ။";
+
+            window.location.replace(
+                "main.html?year=" +
+                encodeURIComponent(year)
+            );
+
+        } catch(error) {
+
+            console.error(error);
+
+            $("status").style.color = "#DC2626";
+
+            $("status").textContent =
+                "သိမ်းဆည်း၍မရပါ။ Database Rules နှင့် Internet ကို စစ်ဆေးပါ။";
+
+            saving = false;
+
+            $("btnSaveStudent").textContent =
+                "✓ သိမ်းဆည်းမည်";
+
+            updateSaveButton();
+
+        }
+
+    }
+);
+
+updateProgress();
 
 </script>
 
