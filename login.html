@@ -1,0 +1,490 @@
+
+<!DOCTYPE html>
+<html lang="my">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>SAK Office Login</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 20px;
+    background: linear-gradient(
+        145deg,
+        #DBEAFE,
+        #EFF7FF,
+        #E0F2FE
+    );
+    font-family: system-ui, sans-serif;
+    color: #173354;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.container {
+    width: 100%;
+    max-width: 420px;
+}
+
+.brand {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.logo {
+    width: 85px;
+    height: 85px;
+    border-radius: 25px;
+    background: linear-gradient(
+        125deg,
+        #2563EB,
+        #38BDF8
+    );
+    color: white;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 10px 25px #2563EB30;
+}
+
+.logo svg {
+    width: 48px;
+    height: 48px;
+}
+
+.brand h1 {
+    color: #2563EB;
+    margin: 17px 0 5px;
+    font-size: 27px;
+    letter-spacing: 2px;
+}
+
+.brand p {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: #7890A8;
+}
+
+.card {
+    background: white;
+    padding: 25px 20px;
+    border-radius: 25px;
+    border: 1px solid #D8E8F6;
+    box-shadow: 0 10px 30px #2563EB15;
+}
+
+.card h2 {
+    margin: 0;
+    font-size: 19px;
+}
+
+.subtitle {
+    color: #7890A8;
+    font-size: 12px;
+    margin: 5px 0 23px;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #F6FAFF;
+    border: 1px solid #D8E8F6;
+    border-radius: 13px;
+    padding: 0 13px;
+    margin-bottom: 17px;
+}
+
+.input-group:focus-within {
+    border-color: #38BDF8;
+    box-shadow: 0 0 0 3px #38BDF820;
+}
+
+.input-group svg {
+    width: 21px;
+    height: 21px;
+    color: #7890A8;
+    flex-shrink: 0;
+}
+
+.input-group input {
+    width: 100%;
+    min-width: 0;
+    height: 51px;
+    background: transparent;
+    color: #173354;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+.input-group input::placeholder {
+    color: #94A3B8;
+}
+
+.eye-btn {
+    border: none;
+    background: transparent;
+    color: #7890A8;
+    cursor: pointer;
+    padding: 4px;
+}
+
+.login-btn {
+    width: 100%;
+    min-height: 52px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(
+        115deg,
+        #2563EB,
+        #38BDF8
+    );
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 6px;
+    box-shadow: 0 5px 15px #2563EB25;
+}
+
+.login-btn:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+
+#message {
+    font-size: 12px;
+    text-align: center;
+    line-height: 1.7;
+    padding: 10px 0;
+}
+
+.footer {
+    text-align: center;
+    color: #7890A8;
+    font-size: 10px;
+    letter-spacing: 1px;
+    margin-top: 25px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="brand">
+
+        <div class="logo">
+
+            <svg viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round">
+
+                <path d="m2 10 10-5 10 5-10 5z"/>
+
+                <path d="M6 12v5c3 3 9 3 12 0v-5"/>
+
+                <path d="M22 10v7"/>
+
+            </svg>
+
+        </div>
+
+        <h1>SAK OFFICE</h1>
+
+        <p>STUDENT MANAGEMENT SYSTEM</p>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>အကောင့်ဝင်ရန်</h2>
+
+        <p class="subtitle">
+
+            ရုံးဝန်ထမ်းများအတွက်
+
+        </p>
+
+        <form id="loginForm">
+
+            <label for="email">
+
+                Email Address
+
+            </label>
+
+            <div class="input-group">
+
+                <svg viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7">
+
+                    <rect x="3" y="5"
+                        width="18" height="14"
+                        rx="3"/>
+
+                    <path d="m3 7 9 6 9-6"/>
+
+                </svg>
+
+                <input type="email"
+                    id="email"
+                    placeholder="Email ထည့်သွင်းပါ"
+                    autocomplete="username"
+                    required>
+
+            </div>
+
+            <label for="password">
+
+                Password
+
+            </label>
+
+            <div class="input-group">
+
+                <svg viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7">
+
+                    <rect x="5" y="10"
+                        width="14" height="11"
+                        rx="3"/>
+
+                    <path d="M8 10V6a4 4 0 0 1 8 0v4"/>
+
+                </svg>
+
+                <input type="password"
+                    id="password"
+                    placeholder="Password ထည့်သွင်းပါ"
+                    autocomplete="current-password"
+                    required>
+
+                <button type="button"
+                    class="eye-btn"
+                    id="togglePassword"
+                    aria-label="Password ပြရန်">
+
+                    <svg viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="1.7">
+
+                        <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/>
+
+                        <circle cx="12"
+                            cy="12" r="3"/>
+
+                    </svg>
+
+                </button>
+
+            </div>
+
+            <div id="message"
+                role="status"
+                hidden>
+            </div>
+
+            <button type="submit"
+                id="btnLogin"
+                class="login-btn"
+                disabled>
+
+                အကောင့်ဝင်မည်
+
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="footer">
+
+        SECURE FIREBASE AUTHENTICATION
+
+        <br><br>
+
+        SAK OFFICE SYSTEM
+
+    </div>
+
+</div>
+
+
+<script type="module">
+
+import {
+
+    auth,
+    login,
+    isAdmin,
+    onAuthStateChanged
+
+} from "./firebase.js";
+
+
+const form =
+    document.getElementById("loginForm");
+
+const email =
+    document.getElementById("email");
+
+const password =
+    document.getElementById("password");
+
+const button =
+    document.getElementById("btnLogin");
+
+const message =
+    document.getElementById("message");
+
+
+document.getElementById(
+    "togglePassword"
+).onclick = function() {
+
+    password.type =
+
+        password.type === "password"
+
+        ? "text"
+
+        : "password";
+
+    this.setAttribute(
+
+        "aria-label",
+
+        password.type === "password"
+
+        ? "Password ပြရန်"
+
+        : "Password ဖျောက်ရန်"
+
+    );
+
+};
+
+
+onAuthStateChanged(auth, function(user) {
+
+    if (isAdmin(user)) {
+
+        window.location.replace(
+            "main.html"
+        );
+
+    } else {
+
+        button.disabled = false;
+
+    }
+
+});
+
+
+form.addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        button.disabled = true;
+
+        button.textContent =
+            "စစ်ဆေးနေပါသည်...";
+
+        message.hidden = true;
+
+        try {
+
+            await login(
+
+                email.value.trim(),
+
+                password.value
+
+            );
+
+            message.hidden = false;
+
+            message.style.color = "#15803D";
+
+            message.textContent =
+                "Login အောင်မြင်ပါသည်။";
+
+            window.location.replace(
+                "main.html"
+            );
+
+        } catch(error) {
+
+            message.hidden = false;
+
+            message.style.color = "#DC2626";
+
+            message.textContent =
+                "Email၊ Password နှင့် အသုံးပြုခွင့်ကို ပြန်စစ်ပေးပါ။";
+
+            if (
+                error.code === "auth/network-request-failed"
+            ) {
+
+                message.textContent =
+                    "Internet Connection ပြန်စစ်ပေးပါ။";
+
+            }
+
+            button.disabled = false;
+
+            button.textContent =
+                "အကောင့်ဝင်မည်";
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+
+</html>
