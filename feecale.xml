@@ -1,0 +1,1689 @@
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Service Fee Management</title>
+
+<style>
+
+:root {
+    --primary: #2563EB;
+    --secondary: #38BDF8;
+    --background: #EFF7FF;
+    --white: #FFFFFF;
+    --text: #173354;
+    --muted: #7890A8;
+    --border: #D8E8F6;
+    --input: #F6FAFF;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: system-ui, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+button, input, select {
+    font-family: inherit;
+}
+
+.container {
+    max-width: 760px;
+    margin: auto;
+    padding: 14px;
+    padding-bottom: 35px;
+}
+
+/* HEADER */
+
+.header {
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(
+        125deg,
+        #2563EB,
+        #38BDF8
+    );
+    color: white;
+    padding: 22px 20px;
+    border-radius: 23px;
+    box-shadow: 0 8px 25px #2563EB30;
+}
+
+.header::after {
+    content: "";
+    position: absolute;
+    width: 180px;
+    height: 180px;
+    border: 30px solid #FFFFFF20;
+    border-radius: 50%;
+    right: -90px;
+    top: -80px;
+    pointer-events: none;
+}
+
+.back-btn {
+    border: 1px solid #FFFFFF60;
+    background: #FFFFFF25;
+    padding: 8px 15px;
+    color: white;
+    border-radius: 11px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.header small {
+    display: block;
+    margin-top: 22px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #E0F2FE;
+}
+
+.header h1 {
+    font-size: 22px;
+    margin: 5px 0;
+}
+
+.header p {
+    font-size: 12px;
+    margin: 0;
+    color: #E0F2FE;
+}
+
+/* SUMMARY */
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 12px;
+    margin-top: 15px;
+}
+
+.summary-card {
+    min-width: 0;
+    padding: 16px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 19px;
+    box-shadow: 0 4px 15px #174C830D;
+}
+
+.summary-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #2563EB;
+    background: #E0F2FE;
+    border-radius: 12px;
+    margin-bottom: 9px;
+}
+
+.summary-icon svg {
+    width: 22px;
+    height: 22px;
+}
+
+.summary-label {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.summary-value {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 22px;
+    overflow-wrap: anywhere;
+}
+
+/* MAIN CARD */
+
+.card {
+    background: white;
+    border: 1px solid #E0EDF8;
+    border-radius: 20px;
+    padding: 16px;
+    margin-top: 15px;
+    box-shadow: 0 5px 18px #174C8310;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.section-icon {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 13px;
+    background: linear-gradient(
+        145deg,
+        #DBEAFE,
+        #E0F2FE
+    );
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.section-title h2 {
+    font-size: 15px;
+    margin: 0;
+}
+
+.section-title small {
+    color: var(--muted);
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* RATE INPUTS */
+
+.rate-row {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px 0;
+    border-bottom: 1px solid #EDF3F9;
+}
+
+.rate-number {
+    min-width: 24px;
+    font-size: 11px;
+    color: #2563EB;
+    font-weight: bold;
+}
+
+.rate-name {
+    flex: 1;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.rate-input {
+    width: 112px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    border: 1px solid var(--border);
+    background: var(--input);
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.rate-input input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 5px 11px 9px;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.rate-input span {
+    padding-right: 8px;
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.rate-input:focus-within {
+    border-color: #38BDF8;
+    box-shadow: 0 0 0 3px #38BDF820;
+}
+
+/* FORM */
+
+.field {
+    display: block;
+    margin-bottom: 14px;
+}
+
+.field span {
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.field input,
+.field select {
+    width: 100%;
+    min-height: 49px;
+    padding: 11px 13px;
+    border: 1px solid var(--border);
+    outline: none;
+    border-radius: 12px;
+    background: var(--input);
+    color: var(--text);
+    font-size: 13px;
+}
+
+.field input:focus,
+.field select:focus {
+    background: white;
+    border-color: var(--secondary);
+    box-shadow: 0 0 0 3px #38BDF820;
+}
+
+.field input::placeholder {
+    color: #94A3B8;
+}
+
+.field-note {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+/* BUTTON */
+
+.primary-btn {
+    display: block;
+    width: 100%;
+    min-height: 49px;
+    padding: 13px 10px;
+    border: none;
+    border-radius: 13px;
+    background: linear-gradient(
+        110deg,
+        #2563EB,
+        #38BDF8
+    );
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 14px #2563EB25;
+}
+
+.primary-btn:active {
+    opacity: 0.8;
+    transform: scale(0.99);
+}
+
+#btnSaveAllRates {
+    margin-top: 16px;
+}
+
+/* PRICE PREVIEW */
+
+.price-preview {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    border: 1px solid #DBEAFE;
+    background: linear-gradient(
+        120deg,
+        #EFF6FF,
+        #F0F9FF
+    );
+    padding: 15px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+}
+
+.price-preview small {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.price-value {
+    font-size: 23px;
+    font-weight: bold;
+    color: var(--primary);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* PERSON LIST */
+
+.person-card {
+    border: 1px solid var(--border);
+    background: #F8FBFF;
+    border-radius: 15px;
+    padding: 13px;
+    margin-bottom: 10px;
+}
+
+.person-top {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.person-avatar {
+    width: 43px;
+    height: 43px;
+    min-width: 43px;
+    border-radius: 13px;
+    background: #DBEAFE;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.person-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.person-name {
+    font-size: 14px;
+    font-weight: bold;
+    overflow-wrap: anywhere;
+}
+
+.person-service {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.person-bottom {
+    margin-top: 13px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+}
+
+.person-amount {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+.person-date {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.delete-btn {
+    background: #FFF1F2;
+    color: #DC2626;
+    border: 1px solid #FECACA;
+    border-radius: 9px;
+    padding: 8px 12px;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+/* SEARCH */
+
+.search-box {
+    width: 100%;
+    padding: 12px;
+    background: var(--input);
+    border: 1px solid var(--border);
+    outline: none;
+    border-radius: 12px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.search-box:focus {
+    border-color: var(--secondary);
+}
+
+/* EMPTY VIEW */
+
+.empty-view {
+    text-align: center;
+    padding: 35px 10px;
+    color: var(--muted);
+}
+
+.empty-view svg {
+    width: 55px;
+    height: 55px;
+    color: #A9C5E5;
+}
+
+.empty-view p {
+    font-size: 12px;
+}
+
+/* TOTAL */
+
+.total-box {
+    padding: 17px;
+    background: linear-gradient(
+        125deg,
+        #2563EB,
+        #38BDF8
+    );
+    color: white;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+.total-box small {
+    font-size: 12px;
+    color: #E0F2FE;
+}
+
+.total-box strong {
+    display: block;
+    font-size: 25px;
+    margin-top: 4px;
+    overflow-wrap: anywhere;
+}
+
+/* TOAST */
+
+.toast {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 90%;
+    padding: 13px 20px;
+    background: #173354;
+    color: white;
+    font-size: 12px;
+    text-align: center;
+    border-radius: 13px;
+    box-shadow: 0 5px 20px #00000025;
+    z-index: 1000;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.footer {
+    text-align: center;
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    padding: 25px 0 5px;
+}
+
+@media(max-width: 360px) {
+
+    .container {
+        padding: 10px;
+    }
+
+    .card {
+        padding: 12px;
+    }
+
+    .rate-input {
+        width: 93px;
+    }
+
+    .summary-value {
+        font-size: 18px;
+    }
+
+    .header h1 {
+        font-size: 19px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- HEADER -->
+
+    <header class="header">
+
+        <button type="button"
+            id="btnBackFeeCalc"
+            class="back-btn">
+
+            ❮ နောက်သို့
+
+        </button>
+
+        <small>
+            SERVICE FEE MANAGEMENT
+        </small>
+
+        <h1>
+            ဝန်ဆောင်ခ စီမံခန့်ခွဲမှု
+        </h1>
+
+        <p>
+            နှုန်းထားသတ်မှတ်ခြင်းနှင့်
+            တစ်ဦးချင်းတွက်ချက်မှု
+        </p>
+
+    </header>
+
+
+    <!-- SUMMARY DASHBOARD -->
+
+    <div class="summary-grid">
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+
+                <svg viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7">
+
+                    <rect x="3" y="5"
+                        width="18" height="15"
+                        rx="3"/>
+
+                    <path d="M3 9h18"/>
+
+                    <path d="M16 14h5"/>
+
+                </svg>
+
+            </div>
+
+            <div class="summary-label">
+                စုစုပေါင်းဝန်ဆောင်ခ
+            </div>
+
+            <div class="summary-value"
+                id="summaryTotal">
+
+                0 ကျပ်
+
+            </div>
+
+        </div>
+
+        <div class="summary-card">
+
+            <div class="summary-icon">
+
+                <svg viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.7">
+
+                    <circle cx="9" cy="7" r="3"/>
+
+                    <path d="M3 20v-3a6 6 0 0 1 12 0v3"/>
+
+                    <path d="M16 4a3 3 0 0 1 0 6"/>
+
+                    <path d="M17 13a5 5 0 0 1 4 5v2"/>
+
+                </svg>
+
+            </div>
+
+            <div class="summary-label">
+                စာရင်းသွင်းထားသူ
+            </div>
+
+            <div class="summary-value"
+                id="summaryCount">
+
+                0 ဦး
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SERVICE RATES -->
+
+    <section class="card">
+
+        <div class="section-header">
+
+            <div class="section-icon">01</div>
+
+            <div class="section-title">
+
+                <h2>
+                    ဝန်ဆောင်ခ နှုန်းထားများ
+                </h2>
+
+                <small>
+                    SERVICE RATES • 11 ITEMS
+                </small>
+
+            </div>
+
+        </div>
+
+        <div id="serviceRates"></div>
+
+        <button type="button"
+            id="btnSaveAllRates"
+            class="primary-btn">
+
+            ✓ ဝန်ဆောင်ခ နှုန်းထားများ သိမ်းဆည်းမည်
+
+        </button>
+
+    </section>
+
+
+    <!-- PERSONAL CALCULATION -->
+
+    <section class="card">
+
+        <div class="section-header">
+
+            <div class="section-icon">02</div>
+
+            <div class="section-title">
+
+                <h2>
+                    တစ်ဦးချင်း ဝန်ဆောင်ခတွက်ချက်မှု
+                </h2>
+
+                <small>
+                    PERSONAL FEE CALCULATION
+                </small>
+
+            </div>
+
+        </div>
+
+        <form id="personFeeForm">
+
+            <label class="field">
+
+                <span>အမည် *</span>
+
+                <input type="text"
+                    id="etPersonNameCalc"
+                    placeholder="အမည် ထည့်သွင်းပါ"
+                    required>
+
+            </label>
+
+            <label class="field">
+
+                <span>
+                    ဝန်ဆောင်မှု အမျိုးအစား
+                </span>
+
+                <select id="spinnerFeeType"
+                    required>
+
+                    <option value="">
+                        ဝန်ဆောင်မှု ရွေးချယ်ပါ
+                    </option>
+
+                </select>
+
+            </label>
+
+            <label class="field">
+
+                <span>
+                    သီးသန့် ဝန်ဆောင်ခ (ကျပ်)
+                </span>
+
+                <input type="number"
+                    id="etCustomFeeAmount"
+                    min="0"
+                    max="1000000000000"
+                    step="1"
+                    inputmode="numeric"
+                    placeholder="သီးသန့်တန်ဖိုး">
+
+                <small class="field-note">
+                    လွတ်ထားပါက သတ်မှတ်နှုန်းအတိုင်း
+                    အလိုအလျောက် တွက်ချက်ပေးမည်။
+                </small>
+
+            </label>
+
+
+            <!-- AUTO CALCULATED PRICE -->
+
+            <div class="price-preview">
+
+                <div>
+
+                    <strong>ကျသင့်ငွေ</strong>
+
+                    <small id="priceSource">
+                        သတ်မှတ်ထားသော နှုန်းထား
+                    </small>
+
+                </div>
+
+                <div class="price-value"
+                    id="previewAmount">
+
+                    0 ကျပ်
+
+                </div>
+
+            </div>
+
+
+            <button type="submit"
+                id="btnAddPersonFee"
+                class="primary-btn">
+
+                ＋ တစ်ဦးချင်းစာရင်း ထည့်တွက်မည်
+
+            </button>
+
+        </form>
+
+    </section>
+
+
+    <!-- PERSON FEE LIST -->
+
+    <section class="card">
+
+        <div class="section-header">
+
+            <div class="section-icon">03</div>
+
+            <div class="section-title">
+
+                <h2>
+                    ဝန်ဆောင်ခ စာရင်းများ
+                </h2>
+
+                <small>
+                    SERVICE FEE RECORDS
+                </small>
+
+            </div>
+
+        </div>
+
+        <input type="search"
+            id="searchPerson"
+            class="search-box"
+            placeholder="အမည် / ဝန်ဆောင်မှု ရှာဖွေရန်">
+
+        <div id="containerPersonFees"></div>
+
+        <div class="total-box">
+
+            <small>
+                ဝန်ဆောင်ခ စုစုပေါင်း
+            </small>
+
+            <strong id="grandTotal">
+                0 ကျပ်
+            </strong>
+
+        </div>
+
+    </section>
+
+    <div class="footer">
+        STUDENT SERVICE MANAGEMENT SYSTEM
+    </div>
+
+</div>
+
+
+<div id="toast"
+    class="toast"
+    role="status"
+    hidden>
+</div>
+
+
+<script>
+
+/* ==========================
+   SERVICE TYPES
+========================== */
+
+var services = [
+
+    {
+        key: "MarkSheet",
+        id: "etR_MarkSheet",
+        name: "အမှတ်စာရင်း"
+    },
+
+    {
+        key: "Cert",
+        id: "etR_Cert",
+        name: "အောင်လက်မှတ်"
+    },
+
+    {
+        key: "Enroll",
+        id: "etR_Enroll",
+        name: "ကျောင်းအပ်ဝန်ဆောင်ခ"
+    },
+
+    {
+        key: "UniMarkSheet",
+        id: "etR_UniMarkSheet",
+        name: "တက္ကသိုလ်အမှတ်စာရင်း"
+    },
+
+    {
+        key: "Support",
+        id: "etR_Support",
+        name: "ထ.ခ.စာ ဝန်ဆောင်ခ"
+    },
+
+    {
+        key: "SchoolTransfer",
+        id: "etR_SchoolTransfer",
+        name: "ကျောင်းပြောင်းဝန်ဆောင်ခ"
+    },
+
+    {
+        key: "MajorApply",
+        id: "etR_MajorApply",
+        name: "မေဂျာလျှောက်ဝန်ဆောင်ခ"
+    },
+
+    {
+        key: "MajorChange",
+        id: "etR_MajorChange",
+        name: "မေဂျာပြောင်းဝန်ဆောင်ခ"
+    },
+
+    {
+        key: "DayDist",
+        id: "etR_DayDist",
+        name: "Day-အဝေးသင်ဝန်ဆောင်ခ"
+    },
+
+    {
+        key: "DegreeCert",
+        id: "etR_DegreeCert",
+        name: "ဘွဲ့လက်မှတ်ဝန်ဆောင်ခ"
+    },
+
+    {
+        key: "DegreeForm",
+        id: "etR_DegreeForm",
+        name: "ဘွဲ့ဖောင်တင်ဝန်ဆောင်ခ"
+    }
+
+];
+
+
+/* ==========================
+   LOCAL STORAGE
+========================== */
+
+var RATE_KEY = "nasai_service_rates";
+var RECORD_KEY = "nasai_person_fees";
+
+function readStorage(key, fallback) {
+
+    try {
+
+        var value = localStorage.getItem(key);
+
+        return value
+            ? JSON.parse(value)
+            : fallback;
+
+    } catch (error) {
+
+        return fallback;
+
+    }
+
+}
+
+var savedRates = readStorage(RATE_KEY, {});
+var personFees = readStorage(RECORD_KEY, []);
+
+if (!savedRates ||
+    typeof savedRates !== "object") {
+
+    savedRates = {};
+
+}
+
+if (!Array.isArray(personFees)) {
+
+    personFees = [];
+
+}
+
+
+/* ==========================
+   HELPERS
+========================== */
+
+function money(amount) {
+
+    return Number(amount || 0)
+        .toLocaleString("en-US") + " ကျပ်";
+
+}
+
+function validAmount(amount) {
+
+    return Number.isSafeInteger(amount)
+        && amount >= 0
+        && amount <= 1000000000000;
+
+}
+
+function escapeHtml(value) {
+
+    return String(value).replace(
+        /[&<>"']/g,
+        function(character) {
+
+            return {
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            }[character];
+
+        }
+    );
+
+}
+
+var toastTimer;
+
+function showToast(message) {
+
+    var toast = document.getElementById("toast");
+
+    toast.textContent = message;
+    toast.hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(function() {
+
+        toast.hidden = true;
+
+    }, 2800);
+
+}
+
+
+/* ==========================
+   CREATE SERVICE RATE INPUTS
+========================== */
+
+function createRateInputs() {
+
+    var container = document.getElementById(
+        "serviceRates"
+    );
+
+    container.innerHTML = "";
+
+    services.forEach(function(service, index) {
+
+        var row = document.createElement("div");
+
+        row.className = "rate-row";
+
+        var number = String(index + 1)
+            .padStart(2, "0");
+
+        var value = Number(
+            savedRates[service.key] || 0
+        );
+
+        if (!validAmount(value)) {
+            value = 0;
+        }
+
+        row.innerHTML = `
+
+            <span class="rate-number">
+
+                ${number}
+
+            </span>
+
+            <label
+                class="rate-name"
+                for="${service.id}">
+
+                ${service.name}
+
+            </label>
+
+            <div class="rate-input">
+
+                <input type="number"
+                    id="${service.id}"
+                    min="0"
+                    max="1000000000000"
+                    step="1"
+                    inputmode="numeric"
+                    value="${value}"
+                    placeholder="0">
+
+                <span>ကျပ်</span>
+
+            </div>
+
+        `;
+
+        container.appendChild(row);
+
+    });
+
+}
+
+createRateInputs();
+
+
+/* ==========================
+   CREATE SERVICE DROPDOWN
+========================== */
+
+var feeSelect = document.getElementById(
+    "spinnerFeeType"
+);
+
+services.forEach(function(service) {
+
+    var option = document.createElement("option");
+
+    option.value = service.key;
+    option.textContent = service.name;
+
+    feeSelect.appendChild(option);
+
+});
+
+
+/* ==========================
+   SAVE ALL SERVICE RATES
+========================== */
+
+document.getElementById(
+    "btnSaveAllRates"
+).onclick = function() {
+
+    var newRates = {};
+
+    for (var i = 0; i < services.length; i++) {
+
+        var service = services[i];
+
+        var input = document.getElementById(
+            service.id
+        );
+
+        var amount = Number(input.value || 0);
+
+        if (!validAmount(amount) ||
+            !input.checkValidity()) {
+
+            showToast(
+                "မှန်ကန်သော ဝန်ဆောင်ခ ထည့်ပါ။"
+            );
+
+            input.focus();
+            return;
+
+        }
+
+        newRates[service.key] = amount;
+
+    }
+
+    try {
+
+        localStorage.setItem(
+            RATE_KEY,
+            JSON.stringify(newRates)
+        );
+
+        savedRates = newRates;
+
+        updatePrice();
+
+        showToast(
+            "ဝန်ဆောင်ခ နှုန်းထားများ သိမ်းဆည်းပြီးပါပြီ။"
+        );
+
+    } catch (error) {
+
+        showToast(
+            "နှုန်းထားများ သိမ်းဆည်း၍ မရပါ။"
+        );
+
+    }
+
+};
+
+
+/* ==========================
+   GET SELECTED FEE AMOUNT
+========================== */
+
+function getCurrentAmount() {
+
+    var key = feeSelect.value;
+
+    var customInput = document.getElementById(
+        "etCustomFeeAmount"
+    );
+
+    var customValue = customInput.value.trim();
+
+    if (!key) {
+        return 0;
+    }
+
+    if (customValue !== "") {
+
+        return Number(customValue);
+
+    }
+
+    return Number(savedRates[key] || 0);
+
+}
+
+
+/* ==========================
+   AUTOMATIC PRICE PREVIEW
+========================== */
+
+function updatePrice() {
+
+    var amount = getCurrentAmount();
+
+    var customInput = document.getElementById(
+        "etCustomFeeAmount"
+    );
+
+    var preview = document.getElementById(
+        "previewAmount"
+    );
+
+    var source = document.getElementById(
+        "priceSource"
+    );
+
+    if (!validAmount(amount)) {
+
+        preview.textContent = "မှားယွင်းနေသည်";
+        return;
+
+    }
+
+    preview.textContent = money(amount);
+
+    if (customInput.value.trim() !== "") {
+
+        source.textContent =
+            "သီးသန့် သတ်မှတ်နှုန်း";
+
+    } else {
+
+        source.textContent =
+            "သိမ်းဆည်းထားသော နှုန်းထား";
+
+    }
+
+}
+
+feeSelect.addEventListener(
+    "change",
+    updatePrice
+);
+
+document.getElementById(
+    "etCustomFeeAmount"
+).addEventListener(
+    "input",
+    updatePrice
+);
+
+
+/* ==========================
+   ADD PERSON FEE
+========================== */
+
+document.getElementById(
+    "personFeeForm"
+).addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    var nameInput = document.getElementById(
+        "etPersonNameCalc"
+    );
+
+    var name = nameInput.value.trim();
+
+    var serviceKey = feeSelect.value;
+
+    var amount = getCurrentAmount();
+
+    if (name === "") {
+
+        showToast("အမည် ထည့်သွင်းပေးပါ။");
+
+        nameInput.focus();
+        return;
+
+    }
+
+    if (serviceKey === "") {
+
+        showToast("ဝန်ဆောင်မှု ရွေးချယ်ပေးပါ။");
+
+        feeSelect.focus();
+        return;
+
+    }
+
+    if (!validAmount(amount)) {
+
+        showToast("မှန်ကန်သော ငွေပမာဏ ထည့်ပါ။");
+
+        return;
+
+    }
+
+    var selectedService = services.find(
+        function(service) {
+
+            return service.key === serviceKey;
+
+        }
+    );
+
+    if (!selectedService) {
+        return;
+    }
+
+    var record = {
+
+        id: Date.now().toString() +
+            Math.random().toString(36).slice(2, 9),
+
+        name: name,
+
+        serviceKey: serviceKey,
+
+        serviceName: selectedService.name,
+
+        amount: amount,
+
+        date: new Date().toISOString()
+
+    };
+
+    var newRecords = [record].concat(personFees);
+
+    try {
+
+        localStorage.setItem(
+            RECORD_KEY,
+            JSON.stringify(newRecords)
+        );
+
+        personFees = newRecords;
+
+    } catch (error) {
+
+        showToast("စာရင်း သိမ်းဆည်း၍ မရပါ။");
+
+        return;
+
+    }
+
+    this.reset();
+
+    document.getElementById(
+        "searchPerson"
+    ).value = "";
+
+    updatePrice();
+    renderRecords();
+
+    showToast(
+        "ဝန်ဆောင်ခ စာရင်း ထည့်သွင်းပြီးပါပြီ။"
+    );
+
+});
+
+
+/* ==========================
+   RENDER RECORD LIST
+========================== */
+
+function renderRecords() {
+
+    var container = document.getElementById(
+        "containerPersonFees"
+    );
+
+    var search = document.getElementById(
+        "searchPerson"
+    ).value.trim().toLowerCase();
+
+    container.innerHTML = "";
+
+    var filtered = personFees.filter(
+        function(record) {
+
+            return String(record.name)
+                .toLowerCase()
+                .includes(search)
+
+                ||
+
+                String(record.serviceName)
+                .toLowerCase()
+                .includes(search);
+
+        }
+    );
+
+    if (filtered.length === 0) {
+
+        container.innerHTML = `
+
+            <div class="empty-view">
+
+                <svg viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.4">
+
+                    <rect x="5" y="4"
+                        width="14"
+                        height="18"
+                        rx="2"/>
+
+                    <rect x="9" y="2"
+                        width="6"
+                        height="4"
+                        rx="1"/>
+
+                    <path d="M9 11h6"/>
+
+                    <path d="M9 15h6"/>
+
+                </svg>
+
+                <p>
+                    ${search
+                        ? "ရှာဖွေထားသော စာရင်း မတွေ့ပါ"
+                        : "စာရင်းများ မရှိသေးပါ"}
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+    filtered.forEach(function(record, index) {
+
+        var card = document.createElement("div");
+
+        card.className = "person-card";
+
+        var dateText = new Date(record.date)
+            .toLocaleString("en-GB");
+
+        card.innerHTML = `
+
+            <div class="person-top">
+
+                <div class="person-avatar">
+
+                    ${String(index + 1)
+                        .padStart(2, "0")}
+
+                </div>
+
+                <div class="person-info">
+
+                    <div class="person-name">
+
+                        ${escapeHtml(record.name)}
+
+                    </div>
+
+                    <div class="person-service">
+
+                        ${escapeHtml(record.serviceName)}
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="person-bottom">
+
+                <div>
+
+                    <div class="person-amount">
+
+                        ${money(record.amount)}
+
+                    </div>
+
+                    <div class="person-date">
+
+                        ${escapeHtml(dateText)}
+
+                    </div>
+
+                </div>
+
+                <button type="button"
+                    class="delete-btn">
+
+                    ဖျက်မည်
+
+                </button>
+
+            </div>
+
+        `;
+
+        card.querySelector(
+            ".delete-btn"
+        ).onclick = function() {
+
+            deleteRecord(record.id);
+
+        };
+
+        container.appendChild(card);
+
+    });
+
+    updateSummary();
+
+}
+
+
+/* ==========================
+   DELETE RECORD
+========================== */
+
+function deleteRecord(id) {
+
+    if (!confirm(
+        "ယခု ဝန်ဆောင်ခစာရင်းကို ဖျက်မည်လား။"
+    )) {
+
+        return;
+
+    }
+
+    var newRecords = personFees.filter(
+        function(record) {
+
+            return record.id !== id;
+
+        }
+    );
+
+    try {
+
+        localStorage.setItem(
+            RECORD_KEY,
+            JSON.stringify(newRecords)
+        );
+
+        personFees = newRecords;
+
+        renderRecords();
+
+        showToast(
+            "စာရင်း ဖျက်ပြီးပါပြီ။"
+        );
+
+    } catch (error) {
+
+        showToast(
+            "စာရင်း ဖျက်၍မရပါ။"
+        );
+
+    }
+
+}
+
+
+/* ==========================
+   SUMMARY CALCULATION
+========================== */
+
+function updateSummary() {
+
+    var total = 0;
+
+    var uniqueNames = new Set();
+
+    personFees.forEach(function(record) {
+
+        total += Number(record.amount || 0);
+
+        uniqueNames.add(
+            String(record.name)
+                .trim()
+                .toLowerCase()
+        );
+
+    });
+
+    document.getElementById(
+        "summaryTotal"
+    ).textContent = money(total);
+
+    document.getElementById(
+        "grandTotal"
+    ).textContent = money(total);
+
+    document.getElementById(
+        "summaryCount"
+    ).textContent =
+        uniqueNames.size + " ဦး";
+
+}
+
+
+/* ==========================
+   SEARCH FUNCTION
+========================== */
+
+document.getElementById(
+    "searchPerson"
+).addEventListener(
+    "input",
+    renderRecords
+);
+
+
+/* ==========================
+   BACK BUTTON
+========================== */
+
+document.getElementById(
+    "btnBackFeeCalc"
+).onclick = function() {
+
+    if (
+        window.Android &&
+        typeof Android.goBack === "function"
+    ) {
+
+        Android.goBack();
+
+    } else if (window.history.length > 1) {
+
+        window.history.back();
+
+    } else {
+
+        showToast(
+            "နောက်သို့ ပြန်သွားရန် စာမျက်နှာမရှိပါ။"
+        );
+
+    }
+
+};
+
+
+/* ==========================
+   INITIALIZE
+========================== */
+
+updatePrice();
+renderRecords();
+
+</script>
+
+</body>
+</html>
