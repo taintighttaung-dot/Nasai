@@ -2,7 +2,9 @@
 <!DOCTYPE html>
 <html lang="my">
 <head>
+
 <meta charset="UTF-8">
+
 <meta name="viewport"
 content="width=device-width, initial-scale=1.0">
 
@@ -34,7 +36,8 @@ body {
     line-height: 1.7;
 }
 
-button, input {
+button,
+input {
     font-family: inherit;
 }
 
@@ -46,10 +49,12 @@ button {
 .container {
     max-width: 800px;
     margin: auto;
-    padding: 13px 13px 110px;
+    padding: 13px 13px 115px;
 }
 
-/* HEADER */
+/* =========================
+   HEADER
+========================= */
 
 .header {
     position: relative;
@@ -136,7 +141,9 @@ button {
     color: #E0F2FE;
 }
 
-/* SEARCH */
+/* =========================
+   SEARCH BOX
+========================= */
 
 .search-area {
     display: flex;
@@ -173,10 +180,12 @@ button {
     border: none;
     background: transparent;
     color: var(--muted);
-    font-size: 19px;
+    font-size: 22px;
 }
 
-/* SUMMARY CARDS */
+/* =========================
+   SUMMARY CARDS
+========================= */
 
 .summary-grid {
     display: grid;
@@ -222,7 +231,9 @@ button {
     font-size: 17px;
 }
 
-/* MAIN CARDS */
+/* =========================
+   MAIN CARD
+========================= */
 
 .card {
     background: white;
@@ -252,7 +263,9 @@ button {
     letter-spacing: .5px;
 }
 
-/* QUICK ACTIONS */
+/* =========================
+   QUICK ACTION BUTTONS
+========================= */
 
 .quick-grid {
     display: grid;
@@ -288,7 +301,7 @@ button {
 
 .quick-btn:active {
     transform: scale(.96);
-    background: #DBEAFE;
+    opacity: .8;
 }
 
 .quick-primary {
@@ -309,7 +322,9 @@ button {
     grid-column: span 2;
 }
 
-/* YEAR FILTER */
+/* =========================
+   YEAR TABS
+========================= */
 
 .year-tabs {
     display: grid;
@@ -370,7 +385,9 @@ button {
     white-space: nowrap;
 }
 
-/* STUDENT LIST */
+/* =========================
+   STUDENT CARD
+========================= */
 
 .student-card {
     display: flex;
@@ -434,7 +451,9 @@ button {
     color: #7890A8;
 }
 
-/* EMPTY STUDENT LIST */
+/* =========================
+   EMPTY VIEW
+========================= */
 
 .empty {
     text-align: center;
@@ -469,7 +488,9 @@ button {
     margin: 0;
 }
 
-/* BOTTOM NAVIGATION */
+/* =========================
+   BOTTOM BAR
+========================= */
 
 .bottom-bar {
     position: fixed;
@@ -524,7 +545,9 @@ button {
     box-shadow: 0 4px 15px #38BDF840;
 }
 
-/* DRAWER OVERLAY */
+/* =========================
+   DRAWER OVERLAY
+========================= */
 
 .drawer-overlay {
     position: fixed;
@@ -541,7 +564,9 @@ button {
     visibility: visible;
 }
 
-/* SIDE DRAWER */
+/* =========================
+   SIDE DRAWER
+========================= */
 
 .drawer {
     position: fixed;
@@ -554,12 +579,14 @@ button {
     transform: translateX(-105%);
     transition: transform .3s ease;
     overflow-y: auto;
+    visibility: hidden;
     z-index: 201;
     box-shadow: 10px 0 35px #00000020;
 }
 
 .drawer.open {
     transform: translateX(0);
+    visibility: visible;
 }
 
 .drawer-header {
@@ -663,7 +690,9 @@ button {
     font-size: 10px;
 }
 
-/* DIALOG */
+/* =========================
+   MODAL DIALOG
+========================= */
 
 .modal-overlay {
     position: fixed;
@@ -713,7 +742,9 @@ button {
     border: none;
 }
 
-/* TOAST */
+/* =========================
+   TOAST MESSAGE
+========================= */
 
 .toast {
     position: fixed;
@@ -743,7 +774,7 @@ svg {
 @media(max-width: 350px) {
 
     .container {
-        padding: 9px 9px 110px;
+        padding: 9px 9px 115px;
     }
 
     .card {
@@ -795,6 +826,7 @@ svg {
 }
 
 </style>
+
 </head>
 
 <body>
@@ -803,7 +835,9 @@ svg {
 
 <div class="container">
 
-    <!-- HEADER -->
+    <!-- =====================
+         HEADER
+    ====================== -->
 
     <header class="header">
 
@@ -812,10 +846,12 @@ svg {
             <button
                 id="btnOpenMainDrawer"
                 class="menu-btn"
-                aria-label="Menu">
+                aria-label="Menu"
+                aria-expanded="false">
 
                 <svg viewBox="0 0 24 24"
-                    width="23" height="23"
+                    width="23"
+                    height="23"
                     fill="none"
                     stroke="currentColor"
                     stroke-width="2">
@@ -855,13 +891,15 @@ svg {
         <div class="search-area">
 
             <svg viewBox="0 0 24 24"
-                width="20" height="20"
+                width="20"
+                height="20"
                 fill="none"
                 stroke="currentColor"
                 stroke-width="1.8">
 
                 <circle cx="10.5"
-                    cy="10.5" r="6.5"/>
+                    cy="10.5"
+                    r="6.5"/>
 
                 <path d="m16 16 4 4"/>
 
@@ -872,7 +910,8 @@ svg {
                 aria-label="ကျောင်းသားရှာရန်"
                 placeholder="အမည် သို့မဟုတ် ခုံနံပါတ် ရှာရန်...">
 
-            <button class="clear-search"
+            <button
+                class="clear-search"
                 id="clearSearch"
                 aria-label="ရှာဖွေမှု ရှင်းရန်"
                 hidden>
@@ -886,7 +925,9 @@ svg {
     </header>
 
 
-    <!-- SUMMARY DASHBOARD -->
+    <!-- =====================
+         SUMMARY DASHBOARD
+    ====================== -->
 
     <div class="summary-grid">
 
@@ -897,7 +938,9 @@ svg {
             </div>
 
             <div class="summary-label">
+
                 စုစုပေါင်း ကျောင်းသား
+
             </div>
 
             <div class="summary-value"
@@ -916,7 +959,9 @@ svg {
             </div>
 
             <div class="summary-label">
+
                 လက်ရှိရွေးချယ်ထားသောနှစ်
+
             </div>
 
             <div class="summary-value"
@@ -931,7 +976,9 @@ svg {
     </div>
 
 
-    <!-- QUICK ACTIONS -->
+    <!-- =====================
+         QUICK ACTIONS
+    ====================== -->
 
     <section class="card quick-actions">
 
@@ -964,7 +1011,11 @@ svg {
 
             </button>
 
-            <button class="quick-btn quick-primary"
+
+            <!-- ကျောင်းအပ်ရန် -->
+
+            <button
+                class="quick-btn quick-primary"
                 id="btnEnrollWeb">
 
                 <span data-icon="userplus"></span>
@@ -972,6 +1023,7 @@ svg {
                 ကျောင်းအပ်ရန်
 
             </button>
+
 
             <button class="quick-btn"
                 id="btnGoDayDist">
@@ -1009,7 +1061,8 @@ svg {
 
             </button>
 
-            <button class="quick-btn quick-wide"
+            <button
+                class="quick-btn quick-wide"
                 id="btnServiceLedger">
 
                 <span data-icon="briefcase"></span>
@@ -1023,7 +1076,9 @@ svg {
     </section>
 
 
-    <!-- STUDENT LIST -->
+    <!-- =====================
+         STUDENT LIST
+    ====================== -->
 
     <section class="card">
 
@@ -1126,7 +1181,9 @@ svg {
 </div>
 
 
-<!-- BOTTOM BAR -->
+<!-- =====================
+     BOTTOM BAR
+====================== -->
 
 <div class="bottom-bar">
 
@@ -1135,11 +1192,15 @@ svg {
         <div class="bottom-text">
 
             <small>
+
                 ကျောင်းသားအသစ် ထည့်ရန်
+
             </small>
 
             <strong>
+
                 SAK Office System
+
             </strong>
 
         </div>
@@ -1156,14 +1217,18 @@ svg {
 </div>
 
 
-<!-- DRAWER OVERLAY -->
+<!-- =====================
+     DRAWER OVERLAY
+====================== -->
 
 <div class="drawer-overlay"
     id="drawerOverlay">
 </div>
 
 
-<!-- SIDE NAVIGATION DRAWER -->
+<!-- =====================
+     SIDE NAVIGATION
+====================== -->
 
 <aside class="drawer"
     id="drawerPanelMain"
@@ -1191,8 +1256,10 @@ svg {
         <h2>SAK OFFICE</h2>
 
         <p>
+
             ဝန်ဆောင်ခ၊ အသုံးစရိတ် နှင့်
             ရုံးလုပ်ငန်းစာရင်းများ
+
         </p>
 
     </div>
@@ -1200,8 +1267,13 @@ svg {
     <div class="drawer-body">
 
         <div class="drawer-category">
+
             ငွေစာရင်းနှင့် ဝန်ဆောင်မှုများ
+
         </div>
+
+
+        <!-- Fee Calculator -->
 
         <button class="drawer-btn highlight"
             id="btnDrawerSetRatesAndCalc">
@@ -1209,12 +1281,15 @@ svg {
             <i data-icon="wallet"></i>
 
             <span>
+
                 ဝန်ဆောင်ခသတ်မှတ် နှင့် တွက်ရန်
+
             </span>
 
             <i data-icon="chevron"></i>
 
         </button>
+
 
         <button class="drawer-btn"
             id="btnDrawerExpenses">
@@ -1222,7 +1297,9 @@ svg {
             <i data-icon="receipt"></i>
 
             <span>
+
                 အသုံးစရိတ် မှတ်တမ်း
+
             </span>
 
             <i data-icon="chevron"></i>
@@ -1235,7 +1312,9 @@ svg {
             <i data-icon="calendar"></i>
 
             <span>
+
                 အပတ်စဉ် စာရင်း (ရငွေ/ကုန်ငွေ)
+
             </span>
 
             <i data-icon="chevron"></i>
@@ -1248,7 +1327,9 @@ svg {
             <i data-icon="calendar"></i>
 
             <span>
+
                 လချုပ် စာရင်း (ရငွေ/ကုန်ငွေ)
+
             </span>
 
             <i data-icon="chevron"></i>
@@ -1261,7 +1342,9 @@ svg {
             <i data-icon="chart"></i>
 
             <span>
+
                 တစ်နှစ်စာ ဝန်ဆောင်ခစာရင်း
+
             </span>
 
             <i data-icon="chevron"></i>
@@ -1269,7 +1352,9 @@ svg {
         </button>
 
         <div class="drawer-category">
+
             လျှောက်ထားမှုနှင့် ထောက်ခံစာများ
+
         </div>
 
         <button class="drawer-btn"
@@ -1278,7 +1363,9 @@ svg {
             <i data-icon="graduation"></i>
 
             <span>
+
                 နှစ်သစ်မေဂျာလျှောက်ထားခြင်း
+
             </span>
 
             <i data-icon="chevron"></i>
@@ -1291,7 +1378,9 @@ svg {
             <i data-icon="book"></i>
 
             <span>
+
                 နှစ်ချို့မေဂျာလျှောက်ထားခြင်း
+
             </span>
 
             <i data-icon="chevron"></i>
@@ -1304,7 +1393,9 @@ svg {
             <i data-icon="logout"></i>
 
             <span>
+
                 ကျောင်းနုတ်ထွက်
+
             </span>
 
             <i data-icon="chevron"></i>
@@ -1317,7 +1408,9 @@ svg {
             <i data-icon="file"></i>
 
             <span>
+
                 ကျောင်းမအပ်ထားကြောင်းထောက်ခံစာ
+
             </span>
 
             <i data-icon="chevron"></i>
@@ -1341,7 +1434,9 @@ svg {
 </div>
 
 
-<!-- EXPORT DIALOG -->
+<!-- =====================
+     EXPORT DIALOG
+====================== -->
 
 <div class="modal-overlay"
     id="exportModal"
@@ -1357,7 +1452,8 @@ svg {
         <p style="font-size:12px;color:#7890A8">
 
             လက်ရှိရွေးချယ်ထားသော အတန်းနှင့်
-            ရှာဖွေထားသော စာရင်းများကို ထုတ်ယူနိုင်ပါသည်။
+            ရှာဖွေထားသော စာရင်းများကို
+            ထုတ်ယူနိုင်ပါသည်။
 
         </p>
 
@@ -1398,9 +1494,20 @@ svg {
 
 <script>
 
-/* ==========================
+/* =========================
+   HELPER
+========================= */
+
+function $(id) {
+
+    return document.getElementById(id);
+
+}
+
+
+/* =========================
    SVG ICONS
-========================== */
+========================= */
 
 var icons = {
 
@@ -1493,15 +1600,9 @@ document.querySelectorAll(
 });
 
 
-/* ==========================
-   HELPER FUNCTIONS
-========================== */
-
-function $(id) {
-
-    return document.getElementById(id);
-
-}
+/* =========================
+   TOAST MESSAGE
+========================= */
 
 var toastTimer;
 
@@ -1522,9 +1623,9 @@ function showToast(message) {
 }
 
 
-/* ==========================
-   OPEN / CLOSE DRAWER
-========================== */
+/* =========================
+   OPEN DRAWER
+========================= */
 
 function openDrawer() {
 
@@ -1540,13 +1641,23 @@ function openDrawer() {
     $("drawerOverlay")
         .classList.add("open");
 
+    $("btnOpenMainDrawer")
+        .setAttribute("aria-expanded", "true");
+
     document.body.style.overflow = "hidden";
 
     $("btnMainDrawerClose").focus();
 
 }
 
+
+/* =========================
+   CLOSE DRAWER
+========================= */
+
 function closeDrawer() {
+
+    $("btnOpenMainDrawer").focus();
 
     $("drawerPanelMain")
         .classList.remove("open");
@@ -1560,9 +1671,10 @@ function closeDrawer() {
     $("drawerOverlay")
         .classList.remove("open");
 
-    document.body.style.overflow = "";
+    $("btnOpenMainDrawer")
+        .setAttribute("aria-expanded", "false");
 
-    $("btnOpenMainDrawer").focus();
+    document.body.style.overflow = "";
 
 }
 
@@ -1574,39 +1686,22 @@ $("drawerOverlay").onclick = closeDrawer;
 
 $("btnServiceLedger").onclick = openDrawer;
 
-document.addEventListener(
-    "keydown",
-    function(event) {
 
-        if (event.key === "Escape") {
-
-            if (
-                $("drawerPanelMain")
-                    .classList.contains("open")
-            ) {
-
-                closeDrawer();
-
-            }
-
-            $("exportModal").hidden = true;
-
-        }
-
-    }
-);
-
-
-/* ==========================
-   PAGE NAVIGATION
-========================== */
+/* =========================
+   PAGE CONNECTIONS
+========================= */
 
 /*
-   လက်ရှိ GitHub တွင် တင်ထားသော
-   HTML စာမျက်နှာများ
+    ကျောင်းအပ်ရန်
+    + ထည့်ရန်
+    ဝန်ဆောင်ခတွက်ရန်
+
+    HTML စာမျက်နှာများ ချိတ်ဆက်မှု
 */
 
 var pages = {
+
+    btnEnrollWeb: "addstudents.html",
 
     fabAddStudent: "addstudents.html",
 
@@ -1614,14 +1709,10 @@ var pages = {
 
 };
 
-/*
-   နောက်ပိုင်း HTML ဖိုင်အသစ်များ
-   ရေးပြီးပါက အောက်ပါ Object ထဲတွင်
-   ဖိုင်နာမည် ထည့်နိုင်ပါသည်။
 
-   Example:
-   pages.btnDrawerExpenses = "expenses.html";
-*/
+/* =========================
+   OPEN PAGE FUNCTION
+========================= */
 
 function openPage(actionId) {
 
@@ -1653,7 +1744,9 @@ function openPage(actionId) {
 
         } catch (error) {
 
-            showToast("စာမျက်နှာ ဖွင့်၍မရပါ။");
+            showToast(
+                "စာမျက်နှာ ဖွင့်၍မရပါ။"
+            );
 
         }
 
@@ -1667,15 +1760,20 @@ function openPage(actionId) {
 
 }
 
+
+/* =========================
+   BUTTON NAVIGATION
+========================= */
+
 var navigationButtons = [
+
+    "btnEnrollWeb",
 
     "fabAddStudent",
 
     "btnDrawerSetRatesAndCalc",
 
     "btnOpenSeatPage",
-
-    "btnEnrollWeb",
 
     "btnGoDayDist",
 
@@ -1714,9 +1812,36 @@ navigationButtons.forEach(function(id) {
 });
 
 
-/* ==========================
+/* =========================
+   ESCAPE KEY
+========================= */
+
+document.addEventListener(
+    "keydown",
+    function(event) {
+
+        if (event.key === "Escape") {
+
+            if (
+                $("drawerPanelMain")
+                    .classList.contains("open")
+            ) {
+
+                closeDrawer();
+
+            }
+
+            $("exportModal").hidden = true;
+
+        }
+
+    }
+);
+
+
+/* =========================
    STUDENT DATA
-========================== */
+========================= */
 
 var students = [];
 
@@ -1735,20 +1860,25 @@ var yearNames = [
 ];
 
 
-/* YEAR CONVERSION */
+/* =========================
+   YEAR CONVERSION
+========================= */
 
 function getStudentYear(student) {
 
     var value = String(
+
         student.spinnerYear ||
         student.year ||
         ""
+
     ).trim();
 
     var burmeseDigits = "၀၁၂၃၄၅၆၇၈၉";
 
     value = value.replace(
         /[၀-၉]/g,
+
         function(digit) {
 
             return String(
@@ -1756,6 +1886,7 @@ function getStudentYear(student) {
             );
 
         }
+
     );
 
     if (/^[1-6]$/.test(value)) {
@@ -1764,7 +1895,11 @@ function getStudentYear(student) {
 
     }
 
-    for (var i = 1; i < yearNames.length; i++) {
+    for (
+        var i = 1;
+        i < yearNames.length;
+        i++
+    ) {
 
         if (value === yearNames[i]) {
 
@@ -1779,45 +1914,63 @@ function getStudentYear(student) {
 }
 
 
-/* STUDENT NAME */
+/* =========================
+   STUDENT NAME
+========================= */
 
 function getName(student) {
 
     return String(
+
         student.etNameMm ||
         student.nameMm ||
         student.name ||
         "အမည်မရှိ"
+
     );
 
 }
+
+
+/* =========================
+   STUDENT MAJOR
+========================= */
 
 function getMajor(student) {
 
     return String(
+
         student.spinnerMajor ||
         student.major ||
         ""
+
     );
 
 }
+
+
+/* =========================
+   STUDENT SEAT NUMBER
+========================= */
 
 function getSeat(student) {
 
     var year = getStudentYear(student);
 
     return String(
+
         student["etY" + year + "Seat"] ||
         student.seatNo ||
         ""
+
     );
 
 }
 
 
-/* ==========================
-   YEAR TAB BUTTONS
-========================== */
+/* =========================
+   YEAR BUTTONS
+========================= */
 
 document.querySelectorAll(
     ".year-btn"
@@ -1826,7 +1979,9 @@ document.querySelectorAll(
     button.onclick = function() {
 
         selectedYear = Number(
+
             this.getAttribute("data-year")
+
         );
 
         document.querySelectorAll(
@@ -1856,9 +2011,9 @@ document.querySelectorAll(
 });
 
 
-/* ==========================
-   SEARCH AND FILTER
-========================== */
+/* =========================
+   SEARCH STUDENTS
+========================= */
 
 function getFilteredStudents() {
 
@@ -1911,6 +2066,7 @@ function getFilteredStudents() {
 
 $("etSearchStudent").addEventListener(
     "input",
+
     function() {
 
         $("clearSearch").hidden =
@@ -1919,6 +2075,7 @@ $("etSearchStudent").addEventListener(
         renderStudents();
 
     }
+
 );
 
 $("clearSearch").onclick = function() {
@@ -1932,9 +2089,9 @@ $("clearSearch").onclick = function() {
 };
 
 
-/* ==========================
-   STUDENT PROFILE CARDS
-========================== */
+/* =========================
+   CREATE STUDENT CARD
+========================= */
 
 function createStudentCard(student) {
 
@@ -1959,23 +2116,22 @@ function createStudentCard(student) {
 
     var photo = String(student.photo || "");
 
-    /*
-       Base64 image သို့မဟုတ် HTTPS
-       image များသာ လက်ခံမည်။
-    */
-
     if (
+
         /^data:image\/(png|jpeg|webp|gif);base64,/i
             .test(photo)
+
         ||
+
         /^https:\/\//i.test(photo)
+
     ) {
 
         var img = document.createElement("img");
 
         img.alt = "ကျောင်းသားဓာတ်ပုံ";
 
-        img.src = photo;
+        img.referrerPolicy = "no-referrer";
 
         img.onerror = function() {
 
@@ -1986,6 +2142,8 @@ function createStudentCard(student) {
         avatar.innerHTML = "";
 
         avatar.appendChild(img);
+
+        img.src = photo;
 
     }
 
@@ -2004,14 +2162,19 @@ function createStudentCard(student) {
     major.className = "student-major";
 
     major.textContent =
-        getMajor(student) || "မေဂျာ မသတ်မှတ်ရသေးပါ";
+
+        getMajor(student) ||
+
+        "မေဂျာ မသတ်မှတ်ရသေးပါ";
 
     var seat = document.createElement("span");
 
     seat.className = "student-seat";
 
     seat.textContent = getSeat(student)
+
         ? "ခုံနံပါတ် - " + getSeat(student)
+
         : "ခုံနံပါတ် မရှိသေးပါ";
 
     info.appendChild(name);
@@ -2035,9 +2198,13 @@ function createStudentCard(student) {
     function openStudent() {
 
         if (
+
             window.Android &&
+
             typeof Android.openStudent === "function"
+
             && student.id != null
+
         ) {
 
             Android.openStudent(
@@ -2059,8 +2226,11 @@ function createStudentCard(student) {
     card.onkeydown = function(event) {
 
         if (
+
             event.key === "Enter" ||
+
             event.key === " "
+
         ) {
 
             event.preventDefault();
@@ -2076,9 +2246,9 @@ function createStudentCard(student) {
 }
 
 
-/* ==========================
-   RENDER STUDENT LIST
-========================== */
+/* =========================
+   RENDER STUDENTS
+========================= */
 
 function renderStudents() {
 
@@ -2089,19 +2259,25 @@ function renderStudents() {
     container.innerHTML = "";
 
     $("tvSelectedYearTitle").textContent =
+
         yearNames[selectedYear] +
+
         " ကျောင်းသားစာရင်း";
 
     $("summarySelectedYear").textContent =
+
         yearNames[selectedYear];
 
     $("totalStudentCount").textContent =
+
         students.length + " ဦး";
 
     $("tvStudentCount").textContent =
+
         filtered.length + " ဦး";
 
     $("tvEmptyStudents").hidden =
+
         filtered.length > 0;
 
     if (filtered.length === 0) {
@@ -2109,18 +2285,23 @@ function renderStudents() {
         if ($("etSearchStudent").value.trim()) {
 
             $("emptyTitle").textContent =
+
                 "ရှာဖွေထားသော ကျောင်းသား မတွေ့ပါ";
 
             $("emptyMessage").textContent =
+
                 "အမည် သို့မဟုတ် ခုံနံပါတ် ပြန်စစ်ပါ။";
 
         } else {
 
             $("emptyTitle").textContent =
+
                 "ကျောင်းသားစာရင်း မရှိသေးပါ";
 
             $("emptyMessage").textContent =
+
                 "အောက်မှ + ထည့်ရန် ခလုတ်ဖြင့် " +
+
                 "ကျောင်းသားအသစ် ထည့်သွင်းနိုင်ပါသည်။";
 
         }
@@ -2130,7 +2311,9 @@ function renderStudents() {
     filtered.forEach(function(student) {
 
         container.appendChild(
+
             createStudentCard(student)
+
         );
 
     });
@@ -2138,9 +2321,10 @@ function renderStudents() {
 }
 
 
-/* ==========================
-   RECEIVE DATA FROM ANDROID
-========================== */
+/* =========================
+   RECEIVE STUDENT DATA
+   FROM ANDROID
+========================= */
 
 window.setStudents = function(data) {
 
@@ -2154,14 +2338,18 @@ window.setStudents = function(data) {
 
         if (!Array.isArray(data)) {
 
-            throw new Error("Invalid student data");
+            throw new Error(
+                "Invalid student data"
+            );
 
         }
 
         students = data.filter(function(item) {
 
             return item &&
+
                 typeof item === "object" &&
+
                 !Array.isArray(item);
 
         });
@@ -2171,7 +2359,9 @@ window.setStudents = function(data) {
     } catch (error) {
 
         showToast(
+
             "ကျောင်းသားစာရင်း ဖတ်၍မရပါ။"
+
         );
 
     }
@@ -2179,19 +2369,23 @@ window.setStudents = function(data) {
 };
 
 
-/* ==========================
-   CSV / PDF EXPORT
-========================== */
+/* =========================
+   CSV / PDF DIALOG
+========================= */
 
 $("btnExportCsv").onclick = function() {
 
     $("exportModal").hidden = false;
+
+    $("downloadCsv").focus();
 
 };
 
 $("closeExport").onclick = function() {
 
     $("exportModal").hidden = true;
+
+    $("btnExportCsv").focus();
 
 };
 
@@ -2201,33 +2395,44 @@ $("exportModal").onclick = function(event) {
 
         this.hidden = true;
 
+        $("btnExportCsv").focus();
+
     }
 
 };
 
 
-/* CSV SAFETY AND FORMATTING */
+/* =========================
+   CSV CELL FORMAT
+========================= */
 
 function csvCell(value) {
 
     var text = String(
+
         value == null ? "" : value
+
     );
 
-    if (/^\s*[=+\-@]/.test(text)) {
+    if (/^[\s\uFEFF]*[=+\-@]/.test(text)
+        || /^[\t\r\n]/.test(text)) {
 
         text = "'" + text;
 
     }
 
     return '"' +
+
         text.replace(/"/g, '""') +
+
         '"';
 
 }
 
 
-/* CSV DOWNLOAD */
+/* =========================
+   DOWNLOAD CSV
+========================= */
 
 $("downloadCsv").onclick = function() {
 
@@ -2236,7 +2441,9 @@ $("downloadCsv").onclick = function() {
     if (filtered.length === 0) {
 
         showToast(
+
             "ထုတ်ယူရန် ကျောင်းသားစာရင်း မရှိပါ။"
+
         );
 
         return;
@@ -2246,12 +2453,19 @@ $("downloadCsv").onclick = function() {
     var rows = [
 
         [
+
             "စဉ်",
+
             "အမည်",
+
             "English Name",
+
             "အတန်း",
+
             "မေဂျာ",
+
             "ခုံနံပါတ်"
+
         ]
 
     ];
@@ -2265,6 +2479,7 @@ $("downloadCsv").onclick = function() {
             getName(student),
 
             student.etNameEn ||
+
             student.nameEn || "",
 
             yearNames[getStudentYear(student)],
@@ -2284,27 +2499,40 @@ $("downloadCsv").onclick = function() {
     }).join("\r\n");
 
     var filename =
+
         "SAK_Students_Year_" +
+
         selectedYear +
+
         ".csv";
 
     if (
+
         window.Android &&
+
         typeof Android.exportCsv === "function"
+
     ) {
 
         try {
 
             Android.exportCsv(
+
                 filename,
+
                 "\uFEFF" + csv
+
             );
 
             $("exportModal").hidden = true;
 
         } catch (error) {
 
-            showToast("CSV ထုတ်ယူ၍ မရပါ။");
+            showToast(
+
+                "CSV ထုတ်ယူ၍ မရပါ။"
+
+            );
 
         }
 
@@ -2317,7 +2545,9 @@ $("downloadCsv").onclick = function() {
         ["\uFEFF" + csv],
 
         {
+
             type: "text/csv;charset=utf-8;"
+
         }
 
     );
@@ -2347,14 +2577,18 @@ $("downloadCsv").onclick = function() {
 };
 
 
-/* PRINT / SAVE AS PDF */
+/* =========================
+   PRINT / PDF
+========================= */
 
 $("printPdf").onclick = function() {
 
     if (getFilteredStudents().length === 0) {
 
         showToast(
+
             "ထုတ်ယူရန် စာရင်းမရှိပါ။"
+
         );
 
         return;
@@ -2364,8 +2598,11 @@ $("printPdf").onclick = function() {
     $("exportModal").hidden = true;
 
     if (
+
         window.Android &&
+
         typeof Android.printPdf === "function"
+
     ) {
 
         Android.printPdf();
@@ -2379,20 +2616,55 @@ $("printPdf").onclick = function() {
 };
 
 
-/* ==========================
+/* =========================
    INITIALIZE
-========================== */
+========================= */
 
 renderStudents();
 
-if (
-    window.Android &&
-    typeof Android.requestStudents === "function"
-) {
+function requestStudentData() {
 
-    Android.requestStudents();
+    if (
+
+        window.Android &&
+
+        typeof Android.requestStudents === "function"
+
+    ) {
+
+        try {
+
+            Android.requestStudents();
+
+        } catch (error) {
+
+            showToast(
+
+                "ကျောင်းသားစာရင်း ရယူ၍မရပါ။"
+
+            );
+
+        }
+
+    }
 
 }
+
+requestStudentData();
+
+window.addEventListener(
+    "pageshow",
+
+    function(event) {
+
+        if (event.persisted) {
+
+            requestStudentData();
+
+        }
+
+    }
+);
 
 </script>
 
