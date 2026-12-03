@@ -15,10 +15,15 @@ import {
     ref,
     push,
     set,
+    get,
+    remove,
+    runTransaction,
     onValue,
     serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
+
+/* FIREBASE CONFIGURATION */
 
 const firebaseConfig = {
 
@@ -40,7 +45,6 @@ const firebaseConfig = {
 
 };
 
-
 const app = initializeApp(firebaseConfig);
 
 const auth = getAuth(app);
@@ -54,12 +58,43 @@ const STUDENTS_PATH =
     "sak_office/students";
 
 
+/* ADMIN SECURITY */
+
 function isAdmin(user) {
 
-    return user && user.uid === ADMIN_UID;
+    return !!user && user.uid === ADMIN_UID;
 
 }
 
+function checkAdmin() {
+
+    if (!isAdmin(auth.currentUser)) {
+
+        throw new Error(
+            "အသုံးပြုခွင့်မရှိပါ။ Login ပြန်ဝင်ပါ။"
+        );
+
+    }
+
+}
+
+function getStudentRef(id) {
+
+    if (
+        typeof id !== "string" ||
+        !/^[A-Za-z0-9_-]+$/.test(id)
+    ) {
+
+        throw new Error("Invalid Student ID");
+
+    }
+
+    return ref(db, STUDENTS_PATH + "/" + id);
+
+}
+
+
+/* LOGIN */
 
 async function login(email, password) {
 
@@ -84,54 +119,49 @@ async function login(email, password) {
 }
 
 
+/* LOGIN PROTECTION */
+
 function requireLogin(callback) {
 
-    return onAuthStateChanged(
-        auth,
-        function(user) {
+    return onAuthStateChanged(auth, user => {
 
-            if (!isAdmin(user)) {
+        if (!isAdmin(user)) {
 
-                window.location.replace(
-                    "login.html"
-                );
+            document.body.style.visibility = "hidden";
 
-                return;
+            window.location.replace("login.html");
 
-            }
-
-            if (callback) {
-
-                callback(user);
-
-            }
+            return;
 
         }
-    );
+
+        if (callback) {
+
+            callback(user);
+
+        }
+
+    });
 
 }
 
+
+/* LOGOUT */
 
 async function logout() {
 
     await signOut(auth);
 
-    window.location.replace(
-        "login.html"
-    );
+    window.location.replace("login.html");
 
 }
 
 
+/* SAVE NEW STUDENT */
+
 async function saveStudent(studentData) {
 
-    if (!isAdmin(auth.currentUser)) {
-
-        throw new Error(
-            "Login ပြန်ဝင်ပေးပါ။"
-        );
-
-    }
+    checkAdmin();
 
     const studentRef = push(
         ref(db, STUDENTS_PATH)
@@ -156,25 +186,158 @@ async function saveStudent(studentData) {
 }
 
 
+/* GET STUDENT */
+
+async function getStudent(studentId) {
+
+    checkAdmin();
+
+    const snapshot = await get(
+        getStudentRef(studentId)
+    );
+
+    if (!snapshot.exists()) {
+
+        return null;
+
+    }
+
+    return {
+
+        ...snapshot.val(),
+
+        id: snapshot.key
+
+    };
+
+}
+
+
+/* UPDATE STUDENT */
+
+async function updateStudent(
+    studentId,
+    studentData
+) {
+
+    checkAdmin();
+
+    const studentRef =
+        getStudentRef(studentId);
+
+    const existing = await get(studentRef);
+
+    if (!existing.exists()) {
+
+        throw new Error(
+            "ပြင်ဆင်မည့် ကျောင်းသားစာရင်း မရှိတော့ပါ။"
+        );
+
+    }
+
+    checkAdmin();
+
+    const uid = auth.currentUser.uid;
+
+    const result = await runTransaction(
+
+        studentRef,
+
+        current => {
+
+            if (current === null) {
+
+                return null;
+
+            }
+
+            return {
+
+                ...current,
+
+                ...studentData,
+
+                id: studentId,
+
+                createdAt: current.createdAt || 0,
+
+                createdBy: current.createdBy || uid,
+
+                updatedAt: serverTimestamp(),
+
+                updatedBy: uid
+
+            };
+
+        },
+
+        {
+            applyLocally: false
+        }
+
+    );
+
+    if (
+        !result.committed ||
+        !result.snapshot.exists()
+    ) {
+
+        throw new Error(
+            "ကျောင်းသားစာရင်း မရှိတော့ပါ။"
+        );
+
+    }
+
+    return studentId;
+
+}
+
+
+/* DELETE STUDENT */
+
+async function deleteStudent(studentId) {
+
+    checkAdmin();
+
+    await remove(
+        getStudentRef(studentId)
+    );
+
+}
+
+
+/* REALTIME STUDENT LIST */
+
 function listenStudents(callback, onError) {
+
+    checkAdmin();
 
     return onValue(
 
         ref(db, STUDENTS_PATH),
 
-        function(snapshot) {
+        snapshot => {
 
             const students = [];
 
-            snapshot.forEach(function(child) {
+            snapshot.forEach(child => {
 
-                students.push({
+                const value = child.val();
 
-                    ...child.val(),
+                if (
+                    value &&
+                    typeof value === "object"
+                ) {
 
-                    id: child.key
+                    students.push({
 
-                });
+                        ...value,
+
+                        id: child.key
+
+                    });
+
+                }
 
             });
 
@@ -188,6 +351,8 @@ function listenStudents(callback, onError) {
 
 }
 
+
+/* EXPORT FUNCTIONS */
 
 export {
 
@@ -203,6 +368,9 @@ export {
     requireLogin,
 
     saveStudent,
+    getStudent,
+    updateStudent,
+    deleteStudent,
     listenStudents,
 
     onAuthStateChanged
