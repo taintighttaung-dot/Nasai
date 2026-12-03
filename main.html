@@ -1,26 +1,23 @@
 
 <!DOCTYPE html>
 <html lang="my">
+
 <head>
 
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-
-<title>SAK Office System</title>
+<title>SAK OFFICE SYSTEM</title>
 
 <style>
 
 :root {
-    --primary: #2563EB;
-    --secondary: #38BDF8;
-    --background: #EFF7FF;
-    --white: #FFFFFF;
+    --blue: #2563EB;
+    --sky: #38BDF8;
+    --bg: #EFF7FF;
     --text: #173354;
-    --muted: #7890A8;
     --border: #D8E8F6;
-    --input: #F6FAFF;
+    --muted: #7890A8;
 }
 
 * {
@@ -29,75 +26,56 @@ content="width=device-width, initial-scale=1.0">
 
 body {
     margin: 0;
-    background: var(--background);
+    background: var(--bg);
     color: var(--text);
     font-family: system-ui, sans-serif;
     font-size: 14px;
     line-height: 1.7;
 }
 
-button,
-input {
+button, input {
     font-family: inherit;
 }
 
 button {
     cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+    display: none !important;
 }
 
 .container {
     max-width: 800px;
     margin: auto;
-    padding: 13px 13px 115px;
+    padding: 13px 13px 110px;
 }
 
-/* =========================
-   HEADER
-========================= */
+/* HEADER */
 
 .header {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(
-        125deg,
-        #2563EB,
-        #38BDF8
-    );
+    background: linear-gradient(125deg,#2563EB,#38BDF8);
     color: white;
-    border-radius: 24px;
     padding: 19px;
-    box-shadow: 0 8px 25px #2563EB30;
-}
-
-.header::after {
-    content: "";
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    border: 30px solid #FFFFFF20;
-    border-radius: 50%;
-    right: -95px;
-    top: -85px;
-    pointer-events: none;
+    border-radius: 23px;
+    box-shadow: 0 8px 24px #2563EB30;
 }
 
 .header-top {
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 10px;
 }
 
-.menu-btn {
-    width: 43px;
-    height: 43px;
-    border-radius: 13px;
+.menu-btn,
+.logout-btn {
+    min-width: 41px;
+    height: 41px;
+    border: 1px solid #FFFFFF60;
+    border-radius: 12px;
     background: #FFFFFF25;
-    border: 1px solid #FFFFFF55;
     color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    font-size: 18px;
 }
 
 .brand {
@@ -105,55 +83,39 @@ button {
 }
 
 .brand h2 {
-    font-size: 19px;
     margin: 0;
+    font-size: 19px;
     letter-spacing: 1px;
 }
 
 .brand small {
-    font-size: 10px;
+    font-size: 9px;
     color: #E0F2FE;
 }
 
-.brand-icon {
-    width: 43px;
-    height: 43px;
-    background: #FFFFFF25;
+.header h1 {
+    margin: 20px 0 12px;
+    font-size: 23px;
+}
+
+.search-area {
+    background: white;
     border-radius: 13px;
     display: flex;
     align-items: center;
-    justify-content: center;
+    gap: 9px;
+    padding: 0 12px;
 }
 
-.header-title {
-    margin-top: 22px;
-}
-
-.header-title h1 {
-    font-size: 23px;
-    margin: 0;
-}
-
-.header-title p {
-    margin: 4px 0 17px;
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: #E0F2FE;
-}
-
-/* =========================
-   SEARCH BOX
-========================= */
-
-.search-area {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    background: white;
-    border-radius: 14px;
-    padding: 0 13px;
-    position: relative;
-    z-index: 1;
+.search-area input {
+    height: 48px;
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text);
+    font-size: 12px;
 }
 
 .search-area svg {
@@ -161,58 +123,68 @@ button {
     flex-shrink: 0;
 }
 
-.search-area input {
-    width: 100%;
-    min-width: 0;
-    height: 48px;
-    background: transparent;
+#clearSearch {
     border: none;
-    outline: none;
-    font-size: 12px;
-    color: var(--text);
-}
-
-.search-area input::placeholder {
+    background: transparent;
     color: #7890A8;
+    font-size: 21px;
 }
 
-.clear-search {
-    border: none;
-    background: transparent;
-    color: var(--muted);
-    font-size: 22px;
+/* CONNECTION */
+
+.connection {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 13px 3px;
+    font-size: 11px;
+    color: #64748B;
 }
 
-/* =========================
-   SUMMARY CARDS
-========================= */
+.dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #94A3B8;
+    flex-shrink: 0;
+}
+
+.dot.online {
+    background: #22C55E;
+    box-shadow: 0 0 8px #22C55E70;
+}
+
+#currentUserEmail {
+    margin-left: auto;
+    font-size: 10px;
+    overflow-wrap: anywhere;
+}
+
+/* SUMMARY */
 
 .summary-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 11px;
-    margin-top: 14px;
 }
 
 .summary-card {
     background: white;
     border: 1px solid var(--border);
-    border-radius: 19px;
     padding: 15px;
-    min-width: 0;
-    box-shadow: 0 4px 16px #174C8310;
+    border-radius: 18px;
 }
 
 .summary-icon {
-    background: #E0F2FE;
-    width: 40px;
-    height: 40px;
-    border-radius: 12px;
-    color: var(--primary);
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-bottom: 10px;
+    width: 40px;
+    height: 40px;
+    background: #E0F2FE;
+    color: var(--blue);
+    border-radius: 12px;
+    margin-bottom: 9px;
 }
 
 .summary-label {
@@ -223,95 +195,74 @@ button {
 .summary-value {
     font-size: 23px;
     font-weight: bold;
-    color: var(--primary);
-    margin-top: 3px;
+    color: var(--blue);
 }
 
 #summarySelectedYear {
     font-size: 17px;
 }
 
-/* =========================
-   MAIN CARD
-========================= */
+/* CARDS */
 
 .card {
     background: white;
-    border: 1px solid #E0EDF8;
-    border-radius: 20px;
+    border: 1px solid var(--border);
+    border-radius: 19px;
     padding: 15px;
     margin-top: 14px;
-    box-shadow: 0 4px 16px #174C8310;
+    box-shadow: 0 4px 15px #2563EB0D;
 }
 
-.section-heading {
+.heading {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
-    margin-bottom: 15px;
+    margin-bottom: 13px;
 }
 
-.section-heading h2 {
+.heading h2 {
     margin: 0;
     font-size: 15px;
 }
 
-.section-heading small {
+.heading small {
     color: var(--muted);
     font-size: 9px;
-    letter-spacing: .5px;
+    letter-spacing: 1px;
 }
 
-/* =========================
-   QUICK ACTION BUTTONS
-========================= */
+/* QUICK ACTIONS */
 
 .quick-grid {
     display: grid;
-    grid-template-columns: repeat(
-        3, minmax(0, 1fr)
-    );
-    gap: 9px;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 8px;
 }
 
 .quick-btn {
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 8px;
-    min-height: 85px;
-    padding: 10px 5px;
-    border-radius: 15px;
+    min-height: 83px;
     border: 1px solid #DFECFA;
     background: #F1F7FF;
+    border-radius: 14px;
     color: var(--text);
-    font-size: 10.5px;
-    font-weight: 600;
-    text-align: center;
-    transition: .2s;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 9px 4px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
 }
 
 .quick-btn svg {
-    color: #2563EB;
-    width: 25px;
-    height: 25px;
-}
-
-.quick-btn:active {
-    transform: scale(.96);
-    opacity: .8;
+    color: var(--blue);
 }
 
 .quick-primary {
-    background: linear-gradient(
-        135deg,
-        #2563EB,
-        #38BDF8
-    );
-    border: none;
+    background: linear-gradient(125deg,#2563EB,#38BDF8);
     color: white;
+    border: none;
 }
 
 .quick-primary svg {
@@ -322,92 +273,81 @@ button {
     grid-column: span 2;
 }
 
-/* =========================
-   YEAR TABS
-========================= */
+/* YEAR FILTER */
 
 .year-tabs {
-    display: grid;
-    grid-template-columns: repeat(
-        4, minmax(0, 1fr)
-    );
+    display: flex;
     gap: 5px;
+    overflow-x: auto;
     background: #EFF6FF;
     padding: 5px;
-    border-radius: 13px;
+    border-radius: 12px;
 }
 
 .year-btn {
+    flex-shrink: 0;
+    min-width: 76px;
     border: none;
-    min-width: 0;
-    min-height: 39px;
     background: transparent;
     color: #607894;
-    font-size: 11px;
     border-radius: 9px;
-    padding: 8px 3px;
-    transition: .2s;
+    font-size: 11px;
+    min-height: 40px;
+    padding: 8px;
 }
 
 .year-btn.active {
+    background: linear-gradient(125deg,#2563EB,#38BDF8);
     color: white;
-    background: linear-gradient(
-        120deg,
-        #2563EB,
-        #38BDF8
-    );
     font-weight: bold;
-    box-shadow: 0 3px 9px #2563EB25;
 }
 
 .list-heading {
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
     gap: 8px;
-    margin-top: 19px;
-    margin-bottom: 13px;
+    margin: 17px 0 13px;
 }
 
 .list-heading h3 {
-    font-size: 13px;
     margin: 0;
+    font-size: 13px;
 }
 
 .count-pill {
-    display: inline-block;
     background: #DBEAFE;
-    color: #2563EB;
-    padding: 5px 13px;
+    color: var(--blue);
     font-size: 12px;
     font-weight: bold;
     border-radius: 30px;
+    padding: 5px 12px;
     white-space: nowrap;
 }
 
-/* =========================
-   STUDENT CARD
-========================= */
+/* STUDENT CARDS */
 
 .student-card {
     display: flex;
     align-items: center;
+    width: 100%;
     gap: 12px;
-    padding: 13px;
+    padding: 12px;
     background: #F8FBFF;
     border: 1px solid var(--border);
     border-radius: 15px;
     margin-bottom: 10px;
-    cursor: pointer;
+    text-align: left;
+    color: var(--text);
 }
 
 .student-avatar {
-    width: 53px;
-    height: 59px;
-    min-width: 53px;
-    border-radius: 13px;
+    width: 55px;
+    height: 65px;
+    flex-shrink: 0;
+    border-radius: 12px;
     background: #DBEAFE;
-    color: #2563EB;
+    color: var(--blue);
     overflow: hidden;
     display: flex;
     align-items: center;
@@ -434,76 +374,59 @@ button {
 .student-major {
     color: var(--muted);
     font-size: 11px;
-    margin-top: 2px;
 }
 
 .student-seat {
     display: inline-block;
     background: #E0F2FE;
-    color: #2563EB;
-    padding: 3px 9px;
-    border-radius: 7px;
+    color: var(--blue);
     font-size: 10px;
-    margin-top: 6px;
+    border-radius: 7px;
+    padding: 3px 8px;
+    margin-top: 5px;
 }
 
 .student-arrow {
-    color: #7890A8;
+    color: var(--muted);
 }
-
-/* =========================
-   EMPTY VIEW
-========================= */
 
 .empty {
     text-align: center;
-    padding: 35px 12px;
+    padding: 30px 10px;
 }
 
 .empty-icon {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 82px;
-    height: 82px;
-    margin: auto auto 15px;
+    width: 75px;
+    height: 75px;
     background: #EFF6FF;
-    border-radius: 50%;
     color: #93B9F4;
-}
-
-.empty-icon svg {
-    width: 40px;
-    height: 40px;
+    margin: auto;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .empty h3 {
-    margin: 0 0 8px;
     font-size: 14px;
+    margin-bottom: 5px;
 }
 
 .empty p {
     color: var(--muted);
     font-size: 12px;
-    margin: 0;
 }
 
-/* =========================
-   BOTTOM BAR
-========================= */
+/* BOTTOM BAR */
 
 .bottom-bar {
     position: fixed;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 50;
+    padding: 13px 16px;
     background: #173354;
-    padding: 13px 17px;
-    padding-bottom: calc(
-        13px + env(safe-area-inset-bottom)
-    );
-    box-shadow: 0 -5px 22px #17335420;
+    z-index: 100;
 }
 
 .bottom-content {
@@ -511,77 +434,53 @@ button {
     margin: auto;
     display: flex;
     align-items: center;
-    gap: 13px;
+    gap: 12px;
 }
 
 .bottom-text {
     flex: 1;
+    color: white;
 }
 
 .bottom-text small {
     display: block;
-    color: #A8C5E5;
+    color: #B9D5F5;
     font-size: 10px;
-}
-
-.bottom-text strong {
-    color: white;
-    font-size: 14px;
 }
 
 .add-btn {
     border: none;
-    padding: 12px 18px;
-    min-height: 47px;
-    border-radius: 13px;
+    border-radius: 12px;
     color: white;
+    background: linear-gradient(125deg,#2563EB,#38BDF8);
     font-size: 13px;
     font-weight: bold;
-    background: linear-gradient(
-        115deg,
-        #2563EB,
-        #38BDF8
-    );
-    box-shadow: 0 4px 15px #38BDF840;
+    min-height: 46px;
+    padding: 10px 18px;
 }
 
-/* =========================
-   DRAWER OVERLAY
-========================= */
+/* DRAWER */
 
 .drawer-overlay {
     position: fixed;
     inset: 0;
     background: #0F172A85;
-    opacity: 0;
-    visibility: hidden;
-    transition: .25s;
     z-index: 200;
 }
-
-.drawer-overlay.open {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* =========================
-   SIDE DRAWER
-========================= */
 
 .drawer {
     position: fixed;
     top: 0;
-    bottom: 0;
     left: 0;
+    bottom: 0;
     width: 310px;
     max-width: 88vw;
     background: white;
-    transform: translateX(-105%);
-    transition: transform .3s ease;
-    overflow-y: auto;
-    visibility: hidden;
     z-index: 201;
-    box-shadow: 10px 0 35px #00000020;
+    overflow-y: auto;
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition: transform .25s;
 }
 
 .drawer.open {
@@ -590,210 +489,162 @@ button {
 }
 
 .drawer-header {
-    padding: 25px 18px;
+    padding: 22px 17px;
     color: white;
-    background: linear-gradient(
-        125deg,
-        #2563EB,
-        #38BDF8
-    );
-}
-
-.drawer-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.drawer-logo {
-    width: 55px;
-    height: 55px;
-    border-radius: 17px;
-    background: #FFFFFF25;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.drawer-close {
-    background: #FFFFFF25;
-    border: none;
-    color: white;
-    font-size: 23px;
-    border-radius: 10px;
-    width: 35px;
-    height: 35px;
+    background: linear-gradient(125deg,#2563EB,#38BDF8);
 }
 
 .drawer-header h2 {
-    margin: 15px 0 3px;
-    font-size: 22px;
+    margin: 10px 0;
 }
 
 .drawer-header p {
-    margin: 0;
-    color: #E0F2FE;
     font-size: 11px;
+    margin: 0;
+}
+
+.drawer-close {
+    float: right;
+    border: none;
+    background: #FFFFFF25;
+    color: white;
+    border-radius: 9px;
+    width: 36px;
+    height: 36px;
+    font-size: 21px;
 }
 
 .drawer-body {
-    padding: 16px 13px;
+    padding: 13px;
 }
 
 .drawer-category {
-    font-size: 11px;
+    color: var(--muted);
     font-weight: bold;
-    color: #7890A8;
-    margin: 14px 5px 10px;
+    font-size: 11px;
+    margin: 14px 4px 10px;
 }
 
 .drawer-btn {
+    width: 100%;
     display: flex;
     align-items: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 52px;
-    border-radius: 12px;
-    padding: 9px;
-    margin-bottom: 7px;
+    gap: 9px;
+    padding: 12px 10px;
+    margin-bottom: 8px;
+    border: 1px solid var(--border);
+    border-radius: 11px;
     background: #F5F9FF;
-    border: 1px solid #E3EDFA;
-    color: #173354;
     text-align: left;
-    font-size: 11.5px;
-    font-weight: 600;
+    color: var(--text);
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.drawer-btn svg {
+    color: var(--blue);
+    flex-shrink: 0;
 }
 
 .drawer-btn span {
     flex: 1;
 }
 
-.drawer-btn svg {
-    color: #2563EB;
-    flex-shrink: 0;
-}
-
-.drawer-btn:active {
-    background: #DBEAFE;
-}
-
 .drawer-btn.highlight {
-    background: #E0EDFF;
-    border-color: #BFDBFE;
-    color: #2563EB;
+    background: #DBEAFE;
+    color: var(--blue);
 }
 
-.drawer-footer {
-    padding: 20px;
-    text-align: center;
-    color: #7890A8;
-    font-size: 10px;
-}
-
-/* =========================
-   MODAL DIALOG
-========================= */
+/* MODALS */
 
 .modal-overlay {
     position: fixed;
     inset: 0;
-    padding: 20px;
     background: #0F172A85;
     z-index: 300;
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
+    padding: 17px;
 }
 
 .modal {
-    background: white;
     width: 100%;
-    max-width: 370px;
-    border-radius: 22px;
-    padding: 22px;
-    max-height: 80vh;
+    max-width: 460px;
+    max-height: 85vh;
     overflow-y: auto;
+    background: white;
+    border-radius: 22px;
+    padding: 19px;
 }
 
 .modal h3 {
+    font-size: 17px;
     margin-top: 0;
-    font-size: 16px;
 }
 
 .modal-btn {
     width: 100%;
-    padding: 13px;
-    border-radius: 12px;
     border: 1px solid var(--border);
+    border-radius: 11px;
     background: #EFF6FF;
-    color: #2563EB;
-    font-size: 13px;
+    color: var(--blue);
+    padding: 12px;
+    margin-top: 9px;
     font-weight: bold;
-    margin-top: 10px;
 }
 
 .modal-btn.primary {
-    background: linear-gradient(
-        125deg,
-        #2563EB,
-        #38BDF8
-    );
+    background: linear-gradient(125deg,#2563EB,#38BDF8);
     color: white;
     border: none;
 }
 
-/* =========================
-   TOAST MESSAGE
-========================= */
+.detail-photo {
+    display: block;
+    width: 100px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 13px;
+    margin: 0 auto 16px;
+}
+
+.detail-row {
+    padding: 10px 0;
+    border-bottom: 1px solid #E6EEF7;
+}
+
+.detail-label {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.detail-value {
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
 
 .toast {
     position: fixed;
     bottom: 95px;
     left: 50%;
     transform: translateX(-50%);
-    width: max-content;
-    max-width: 90%;
-    padding: 12px 18px;
     background: #173354;
     color: white;
-    border-radius: 12px;
+    max-width: 90%;
+    width: max-content;
+    padding: 12px 17px;
+    border-radius: 11px;
     font-size: 12px;
     text-align: center;
     z-index: 500;
 }
 
-[hidden] {
-    display: none !important;
-}
-
-svg {
-    stroke-linecap: round;
-    stroke-linejoin: round;
-}
-
-@media(max-width: 350px) {
-
-    .container {
-        padding: 9px 9px 115px;
-    }
-
-    .card {
-        padding: 11px;
-    }
-
-    .quick-btn {
-        font-size: 10px;
-    }
-
-    .year-btn {
-        font-size: 10px;
-    }
-
-}
-
 @media print {
 
     .header,
+    .connection,
     .summary-grid,
     .quick-actions,
     .year-tabs,
@@ -810,8 +661,8 @@ svg {
     }
 
     .container {
-        padding: 0;
         max-width: 100%;
+        padding: 0;
     }
 
     .card {
@@ -826,364 +677,258 @@ svg {
 }
 
 </style>
-
 </head>
 
 <body>
+
+<div id="loadingPage"
+    style="padding:60px 20px;text-align:center">
+
+    Firebase Login စစ်ဆေးနေပါသည်...
+
+</div>
+
+<div id="protectedPage" hidden>
 
 <div id="drawerLayoutMain">
 
 <div class="container">
 
-    <!-- =====================
-         HEADER
-    ====================== -->
+<!-- HEADER -->
 
-    <header class="header">
+<header class="header">
 
-        <div class="header-top">
+    <div class="header-top">
 
-            <button
-                id="btnOpenMainDrawer"
-                class="menu-btn"
-                aria-label="Menu"
-                aria-expanded="false">
+        <button id="btnOpenMainDrawer"
+            class="menu-btn"
+            aria-label="Menu">
 
-                <svg viewBox="0 0 24 24"
-                    width="23"
-                    height="23"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2">
+            ☰
 
-                    <path d="M4 6h16M4 12h16M4 18h16"/>
+        </button>
 
-                </svg>
+        <div class="brand">
 
-            </button>
+            <h2>SAK OFFICE</h2>
 
-            <div class="brand">
-
-                <h2>SAK OFFICE</h2>
-
-                <small>
-                    Student Management System
-                </small>
-
-            </div>
-
-            <div class="brand-icon"
-                data-icon="graduation">
-            </div>
+            <small>STUDENT MANAGEMENT SYSTEM</small>
 
         </div>
 
-        <div class="header-title">
+        <button id="btnLogout"
+            class="logout-btn"
+            aria-label="Logout"
+            data-icon="logout">
+        </button>
 
-            <h1>ကျောင်းသားစာရင်း</h1>
+    </div>
 
-            <p>
-                STUDENT DATABASE &amp; OFFICE SERVICES
-            </p>
+    <h1>ကျောင်းသားစာရင်း</h1>
 
+    <div class="search-area">
+
+        <span data-icon="search"></span>
+
+        <input type="search"
+            id="etSearchStudent"
+            placeholder="အမည် သို့မဟုတ် ခုံနံပါတ် ရှာရန်...">
+
+        <button id="clearSearch" hidden>×</button>
+
+    </div>
+
+</header>
+
+<!-- FIREBASE STATUS -->
+
+<div class="connection">
+
+    <div class="dot" id="firebaseDot"></div>
+
+    <span id="firebaseStatus">
+        Firebase Connecting...
+    </span>
+
+    <span id="currentUserEmail"></span>
+
+</div>
+
+<!-- SUMMARY -->
+
+<div class="summary-grid">
+
+    <div class="summary-card">
+
+        <div class="summary-icon"
+            data-icon="users">
         </div>
 
-        <div class="search-area">
-
-            <svg viewBox="0 0 24 24"
-                width="20"
-                height="20"
-                fill="none"
-                stroke="currentColor"
-                stroke-width="1.8">
-
-                <circle cx="10.5"
-                    cy="10.5"
-                    r="6.5"/>
-
-                <path d="m16 16 4 4"/>
-
-            </svg>
-
-            <input type="search"
-                id="etSearchStudent"
-                aria-label="ကျောင်းသားရှာရန်"
-                placeholder="အမည် သို့မဟုတ် ခုံနံပါတ် ရှာရန်...">
-
-            <button
-                class="clear-search"
-                id="clearSearch"
-                aria-label="ရှာဖွေမှု ရှင်းရန်"
-                hidden>
-
-                ×
-
-            </button>
-
+        <div class="summary-label">
+            စုစုပေါင်း ကျောင်းသား
         </div>
 
-    </header>
+        <div class="summary-value"
+            id="totalStudentCount">
 
-
-    <!-- =====================
-         SUMMARY DASHBOARD
-    ====================== -->
-
-    <div class="summary-grid">
-
-        <div class="summary-card">
-
-            <div class="summary-icon"
-                data-icon="users">
-            </div>
-
-            <div class="summary-label">
-
-                စုစုပေါင်း ကျောင်းသား
-
-            </div>
-
-            <div class="summary-value"
-                id="totalStudentCount">
-
-                0 ဦး
-
-            </div>
-
-        </div>
-
-        <div class="summary-card">
-
-            <div class="summary-icon"
-                data-icon="book">
-            </div>
-
-            <div class="summary-label">
-
-                လက်ရှိရွေးချယ်ထားသောနှစ်
-
-            </div>
-
-            <div class="summary-value"
-                id="summarySelectedYear">
-
-                ပထမနှစ်
-
-            </div>
+            —
 
         </div>
 
     </div>
 
+    <div class="summary-card">
 
-    <!-- =====================
-         QUICK ACTIONS
-    ====================== -->
+        <div class="summary-icon"
+            data-icon="graduation">
+        </div>
 
-    <section class="card quick-actions">
+        <div class="summary-label">
+            လက်ရှိရွေးချယ်ထားသောနှစ်
+        </div>
 
-        <div class="section-heading">
+        <div class="summary-value"
+            id="summarySelectedYear">
 
-            <h2>ရုံးလုပ်ငန်းများ</h2>
-
-            <small>QUICK ACTIONS</small>
+            ပထမနှစ်
 
         </div>
 
-        <div class="quick-grid"
-            id="rightActionButtons">
-
-            <button class="quick-btn"
-                id="btnOpenSeatPage">
-
-                <span data-icon="hash"></span>
-
-                ခုံနံပါတ်
-
-            </button>
-
-            <button class="quick-btn"
-                id="btnExportCsv">
-
-                <span data-icon="download"></span>
-
-                CSV/PDF
-
-            </button>
-
-
-            <!-- ကျောင်းအပ်ရန် -->
-
-            <button
-                class="quick-btn quick-primary"
-                id="btnEnrollWeb">
-
-                <span data-icon="userplus"></span>
-
-                ကျောင်းအပ်ရန်
-
-            </button>
-
-
-            <button class="quick-btn"
-                id="btnGoDayDist">
-
-                <span data-icon="repeat"></span>
-
-                Day/အဝေးသင်
-
-            </button>
-
-            <button class="quick-btn"
-                id="btnGoMajorChange">
-
-                <span data-icon="book"></span>
-
-                မေဂျာပြောင်း
-
-            </button>
-
-            <button class="quick-btn"
-                id="btnGoSchoolTransfer">
-
-                <span data-icon="building"></span>
-
-                ကျောင်းပြောင်း
-
-            </button>
-
-            <button class="quick-btn"
-                id="btnGoGraduationFiling">
-
-                <span data-icon="graduation"></span>
-
-                ဘွဲ့ဖောင်စာရင်း
-
-            </button>
-
-            <button
-                class="quick-btn quick-wide"
-                id="btnServiceLedger">
-
-                <span data-icon="briefcase"></span>
-
-                Office
-
-            </button>
-
-        </div>
-
-    </section>
-
-
-    <!-- =====================
-         STUDENT LIST
-    ====================== -->
-
-    <section class="card">
-
-        <div class="section-heading">
-
-            <h2>အတန်းအလိုက် စာရင်းများ</h2>
-
-            <small>STUDENTS</small>
-
-        </div>
-
-        <div class="year-tabs">
-
-            <button class="year-btn active"
-                id="btnYear1"
-                data-year="1"
-                aria-pressed="true">
-
-                ပထမနှစ်
-
-            </button>
-
-            <button class="year-btn"
-                id="btnYear2"
-                data-year="2"
-                aria-pressed="false">
-
-                ဒုတိယနှစ်
-
-            </button>
-
-            <button class="year-btn"
-                id="btnYear3"
-                data-year="3"
-                aria-pressed="false">
-
-                တတိယနှစ်
-
-            </button>
-
-            <button class="year-btn"
-                id="btnYear4"
-                data-year="4"
-                aria-pressed="false">
-
-                စတုတ္ထနှစ်
-
-            </button>
-
-        </div>
-
-        <div id="scrollViewStudents">
-
-            <div class="list-heading">
-
-                <h3 id="tvSelectedYearTitle">
-
-                    ပထမနှစ် ကျောင်းသားစာရင်း
-
-                </h3>
-
-                <span class="count-pill"
-                    id="tvStudentCount">
-
-                    0 ဦး
-
-                </span>
-
-            </div>
-
-            <div id="recyclerViewStudents">
-            </div>
-
-            <div class="empty"
-                id="tvEmptyStudents">
-
-                <div class="empty-icon"
-                    data-icon="users">
-                </div>
-
-                <h3 id="emptyTitle">
-
-                    ကျောင်းသားစာရင်း မရှိသေးပါ
-
-                </h3>
-
-                <p id="emptyMessage">
-
-                    အောက်မှ + ထည့်ရန် ခလုတ်ဖြင့်
-                    ကျောင်းသားအသစ် ထည့်သွင်းနိုင်ပါသည်။
-
-                </p>
-
-            </div>
-
-        </div>
-
-    </section>
+    </div>
 
 </div>
 
+<!-- QUICK ACTIONS -->
 
-<!-- =====================
-     BOTTOM BAR
-====================== -->
+<section class="card quick-actions">
+
+    <div class="heading">
+        <h2>ရုံးလုပ်ငန်းများ</h2>
+        <small>QUICK ACTIONS</small>
+    </div>
+
+    <div class="quick-grid"
+        id="rightActionButtons">
+
+        <button class="quick-btn"
+            id="btnOpenSeatPage">
+
+            <span data-icon="hash"></span>
+            ခုံနံပါတ်
+
+        </button>
+
+        <button class="quick-btn"
+            id="btnExportCsv">
+
+            <span data-icon="download"></span>
+            CSV/PDF
+
+        </button>
+
+        <button class="quick-btn quick-primary"
+            id="btnEnrollWeb">
+
+            <span data-icon="userplus"></span>
+            ကျောင်းအပ်ရန်
+
+        </button>
+
+        <button class="quick-btn"
+            id="btnGoDayDist">
+
+            <span data-icon="repeat"></span>
+            Day/အဝေးသင်
+
+        </button>
+
+        <button class="quick-btn"
+            id="btnGoMajorChange">
+
+            <span data-icon="book"></span>
+            မေဂျာပြောင်း
+
+        </button>
+
+        <button class="quick-btn"
+            id="btnGoSchoolTransfer">
+
+            <span data-icon="building"></span>
+            ကျောင်းပြောင်း
+
+        </button>
+
+        <button class="quick-btn"
+            id="btnGoGraduationFiling">
+
+            <span data-icon="graduation"></span>
+            ဘွဲ့ဖောင်စာရင်း
+
+        </button>
+
+        <button class="quick-btn quick-wide"
+            id="btnServiceLedger">
+
+            <span data-icon="briefcase"></span>
+            Office
+
+        </button>
+
+    </div>
+
+</section>
+
+<!-- STUDENT LIST -->
+
+<section class="card">
+
+    <div class="heading">
+        <h2>အတန်းအလိုက် စာရင်းများ</h2>
+        <small>STUDENTS</small>
+    </div>
+
+    <div class="year-tabs" id="yearTabs"></div>
+
+    <div id="scrollViewStudents">
+
+        <div class="list-heading">
+
+            <h3 id="tvSelectedYearTitle">
+                ပထမနှစ် ကျောင်းသားစာရင်း
+            </h3>
+
+            <span class="count-pill"
+                id="tvStudentCount">
+
+                —
+
+            </span>
+
+        </div>
+
+        <div id="recyclerViewStudents"></div>
+
+        <div class="empty" id="tvEmptyStudents">
+
+            <div class="empty-icon"
+                data-icon="users">
+            </div>
+
+            <h3 id="emptyTitle">
+                စာရင်းများ ရယူနေပါသည်...
+            </h3>
+
+            <p id="emptyMessage"></p>
+
+        </div>
+
+    </div>
+
+</section>
+
+</div>
+
+<!-- BOTTOM BAR -->
 
 <div class="bottom-bar">
 
@@ -1191,22 +936,14 @@ svg {
 
         <div class="bottom-text">
 
-            <small>
+            <small>ကျောင်းသားအသစ် ထည့်ရန်</small>
 
-                ကျောင်းသားအသစ် ထည့်ရန်
-
-            </small>
-
-            <strong>
-
-                SAK Office System
-
-            </strong>
+            <strong>SAK Office System</strong>
 
         </div>
 
-        <button id="fabAddStudent"
-            class="add-btn">
+        <button class="add-btn"
+            id="fabAddStudent">
 
             ＋ ထည့်ရန်
 
@@ -1216,19 +953,14 @@ svg {
 
 </div>
 
-
-<!-- =====================
-     DRAWER OVERLAY
-====================== -->
+<!-- DRAWER OVERLAY -->
 
 <div class="drawer-overlay"
-    id="drawerOverlay">
+    id="drawerOverlay"
+    hidden>
 </div>
 
-
-<!-- =====================
-     SIDE NAVIGATION
-====================== -->
+<!-- DRAWER -->
 
 <aside class="drawer"
     id="drawerPanelMain"
@@ -1237,29 +969,19 @@ svg {
 
     <div class="drawer-header">
 
-        <div class="drawer-top">
+        <button class="drawer-close"
+            id="btnMainDrawerClose">
 
-            <div class="drawer-logo"
-                data-icon="graduation">
-            </div>
+            ×
 
-            <button class="drawer-close"
-                id="btnMainDrawerClose"
-                aria-label="Menu ပိတ်ရန်">
+        </button>
 
-                ×
-
-            </button>
-
-        </div>
+        <span data-icon="graduation"></span>
 
         <h2>SAK OFFICE</h2>
 
         <p>
-
-            ဝန်ဆောင်ခ၊ အသုံးစရိတ် နှင့်
-            ရုံးလုပ်ငန်းစာရင်းများ
-
+            ဝန်ဆောင်ခ၊ အသုံးစရိတ်နှင့် ရုံးလုပ်ငန်းစာရင်းများ
         </p>
 
     </div>
@@ -1267,42 +989,24 @@ svg {
     <div class="drawer-body">
 
         <div class="drawer-category">
-
             ငွေစာရင်းနှင့် ဝန်ဆောင်မှုများ
-
         </div>
-
-
-        <!-- Fee Calculator -->
 
         <button class="drawer-btn highlight"
             id="btnDrawerSetRatesAndCalc">
 
             <i data-icon="wallet"></i>
 
-            <span>
-
-                ဝန်ဆောင်ခသတ်မှတ် နှင့် တွက်ရန်
-
-            </span>
-
-            <i data-icon="chevron"></i>
+            <span>ဝန်ဆောင်ခသတ်မှတ် နှင့် တွက်ရန်</span>
 
         </button>
-
 
         <button class="drawer-btn"
             id="btnDrawerExpenses">
 
-            <i data-icon="receipt"></i>
+            <i data-icon="file"></i>
 
-            <span>
-
-                အသုံးစရိတ် မှတ်တမ်း
-
-            </span>
-
-            <i data-icon="chevron"></i>
+            <span>အသုံးစရိတ် မှတ်တမ်း</span>
 
         </button>
 
@@ -1311,13 +1015,7 @@ svg {
 
             <i data-icon="calendar"></i>
 
-            <span>
-
-                အပတ်စဉ် စာရင်း (ရငွေ/ကုန်ငွေ)
-
-            </span>
-
-            <i data-icon="chevron"></i>
+            <span>အပတ်စဉ် စာရင်း (ရငွေ/ကုန်ငွေ)</span>
 
         </button>
 
@@ -1326,13 +1024,7 @@ svg {
 
             <i data-icon="calendar"></i>
 
-            <span>
-
-                လချုပ် စာရင်း (ရငွေ/ကုန်ငွေ)
-
-            </span>
-
-            <i data-icon="chevron"></i>
+            <span>လချုပ် စာရင်း (ရငွေ/ကုန်ငွေ)</span>
 
         </button>
 
@@ -1341,20 +1033,12 @@ svg {
 
             <i data-icon="chart"></i>
 
-            <span>
-
-                တစ်နှစ်စာ ဝန်ဆောင်ခစာရင်း
-
-            </span>
-
-            <i data-icon="chevron"></i>
+            <span>တစ်နှစ်စာ ဝန်ဆောင်ခစာရင်း</span>
 
         </button>
 
         <div class="drawer-category">
-
             လျှောက်ထားမှုနှင့် ထောက်ခံစာများ
-
         </div>
 
         <button class="drawer-btn"
@@ -1362,13 +1046,7 @@ svg {
 
             <i data-icon="graduation"></i>
 
-            <span>
-
-                နှစ်သစ်မေဂျာလျှောက်ထားခြင်း
-
-            </span>
-
-            <i data-icon="chevron"></i>
+            <span>နှစ်သစ်မေဂျာလျှောက်ထားခြင်း</span>
 
         </button>
 
@@ -1377,13 +1055,7 @@ svg {
 
             <i data-icon="book"></i>
 
-            <span>
-
-                နှစ်ချို့မေဂျာလျှောက်ထားခြင်း
-
-            </span>
-
-            <i data-icon="chevron"></i>
+            <span>နှစ်ချို့မေဂျာလျှောက်ထားခြင်း</span>
 
         </button>
 
@@ -1392,13 +1064,7 @@ svg {
 
             <i data-icon="logout"></i>
 
-            <span>
-
-                ကျောင်းနုတ်ထွက်
-
-            </span>
-
-            <i data-icon="chevron"></i>
+            <span>ကျောင်းနုတ်ထွက်</span>
 
         </button>
 
@@ -1407,25 +1073,18 @@ svg {
 
             <i data-icon="file"></i>
 
-            <span>
-
-                ကျောင်းမအပ်ထားကြောင်းထောက်ခံစာ
-
-            </span>
-
-            <i data-icon="chevron"></i>
+            <span>ကျောင်းမအပ်ထားကြောင်းထောက်ခံစာ</span>
 
         </button>
 
-    </div>
+        <button class="drawer-btn"
+            id="drawerLogout">
 
-    <div class="drawer-footer">
+            <i data-icon="logout"></i>
 
-        SAK OFFICE MANAGEMENT SYSTEM
+            <span>အကောင့်ထွက်ရန်</span>
 
-        <br>
-
-        VERSION 1.0
+        </button>
 
     </div>
 
@@ -1433,27 +1092,50 @@ svg {
 
 </div>
 
-
-<!-- =====================
-     EXPORT DIALOG
-====================== -->
+<!-- STUDENT DETAIL DIALOG -->
 
 <div class="modal-overlay"
-    id="exportModal"
+    id="detailModal"
     hidden>
 
     <div class="modal"
         role="dialog"
         aria-modal="true"
-        aria-label="Export">
+        aria-label="Student Details">
+
+        <h3>ကျောင်းသား အသေးစိတ်အချက်အလက်</h3>
+
+        <img id="detailPhoto"
+            class="detail-photo"
+            alt="ကျောင်းသားဓာတ်ပုံ"
+            hidden>
+
+        <div id="detailContent"></div>
+
+        <button class="modal-btn"
+            id="closeDetail">
+
+            ပိတ်မည်
+
+        </button>
+
+    </div>
+
+</div>
+
+<!-- EXPORT DIALOG -->
+
+<div class="modal-overlay"
+    id="exportModal"
+    hidden>
+
+    <div class="modal">
 
         <h3>ကျောင်းသားစာရင်း ထုတ်ယူရန်</h3>
 
         <p style="font-size:12px;color:#7890A8">
 
-            လက်ရှိရွေးချယ်ထားသော အတန်းနှင့်
-            ရှာဖွေထားသော စာရင်းများကို
-            ထုတ်ယူနိုင်ပါသည်။
+            လက်ရှိရွေးချယ်ထားသော အတန်းစာရင်းကို ထုတ်ယူနိုင်ပါသည်။
 
         </p>
 
@@ -1482,8 +1164,7 @@ svg {
 
 </div>
 
-
-<!-- TOAST -->
+</div>
 
 <div class="toast"
     id="toast"
@@ -1491,25 +1172,31 @@ svg {
     hidden>
 </div>
 
+<script type="module">
 
-<script>
+import {
+    auth,
+    db,
+    isAdmin,
+    requireLogin,
+    listenStudents,
+    logout
+} from "./firebase.js";
 
-/* =========================
-   HELPER
-========================= */
+import {
+    ref,
+    onValue
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
-function $(id) {
+const $ = id => document.getElementById(id);
 
-    return document.getElementById(id);
+/* SVG ICONS */
 
-}
+const icons = {
 
-
-/* =========================
-   SVG ICONS
-========================= */
-
-var icons = {
+    search:
+        '<circle cx="10.5" cy="10.5" r="6.5"/>' +
+        '<path d="m16 16 4 4"/>',
 
     graduation:
         '<path d="m2 10 10-5 10 5-10 5z"/>' +
@@ -1542,22 +1229,19 @@ var icons = {
 
     building:
         '<rect x="4" y="3" width="16" height="19" rx="2"/>' +
-        '<path d="M8 7h2m4 0h2M8 11h2m4 0h2M8 15h2m4 0h2M10 22v-4h4v4"/>',
+        '<path d="M8 7h2m4 0h2M8 11h2m4 0h2M8 15h2m4 0h2"/>',
 
     briefcase:
         '<rect x="3" y="7" width="18" height="14" rx="3"/>' +
-        '<path d="M8 7V3h8v4M3 13h18M10 13v3h4v-3"/>',
+        '<path d="M8 7V3h8v4M3 13h18"/>',
 
     wallet:
         '<rect x="3" y="5" width="18" height="15" rx="3"/>' +
         '<path d="M3 9h18M16 13h5v4h-5z"/>',
 
-    receipt:
-        '<path d="M5 3h14v19l-3-2-4 2-4-2-3 2zM8 8h8M8 12h8M8 16h5"/>',
-
     calendar:
         '<rect x="3" y="5" width="18" height="16" rx="2"/>' +
-        '<path d="M7 3v4M17 3v4M3 10h18M8 15h2m4 0h2"/>',
+        '<path d="M7 3v4M17 3v4M3 10h18"/>',
 
     chart:
         '<path d="M3 3v18h19M7 17v-5M12 17V8M17 17V4"/>',
@@ -1573,38 +1257,64 @@ var icons = {
 
 };
 
-function icon(name, size) {
+function icon(name, size = 23) {
 
-    size = size || 23;
-
-    return '<svg viewBox="0 0 24 24"' +
-        ' width="' + size + '"' +
-        ' height="' + size + '"' +
-        ' fill="none"' +
-        ' stroke="currentColor"' +
-        ' stroke-width="1.8"' +
-        ' aria-hidden="true">' +
-        (icons[name] || '') +
-        '</svg>';
+    return `<svg viewBox="0 0 24 24"
+        width="${size}" height="${size}"
+        fill="none" stroke="currentColor"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true">
+        ${icons[name] || ""}
+        </svg>`;
 
 }
 
-document.querySelectorAll(
-    "[data-icon]"
-).forEach(function(element) {
+document.querySelectorAll("[data-icon]")
+    .forEach(element => {
 
-    element.innerHTML = icon(
-        element.getAttribute("data-icon")
+        element.innerHTML = icon(
+            element.dataset.icon
+        );
+
+    });
+
+/* VARIABLES */
+
+let students = [];
+let selectedYear = 1;
+let dataLoaded = false;
+let dataError = false;
+let unsubscribeStudents = null;
+
+const yearNames = [
+    "",
+    "ပထမနှစ်",
+    "ဒုတိယနှစ်",
+    "တတိယနှစ်",
+    "စတုတ္ထနှစ်",
+    "ပဉ္စမနှစ်",
+    "ဆဋ္ဌမနှစ်"
+];
+
+/* YEAR AFTER SAVE */
+
+const requestedYear = new URLSearchParams(
+    window.location.search
+).get("year");
+
+if (yearNames.indexOf(requestedYear) > 0) {
+
+    selectedYear = yearNames.indexOf(
+        requestedYear
     );
 
-});
+}
 
+/* TOAST */
 
-/* =========================
-   TOAST MESSAGE
-========================= */
-
-var toastTimer;
+let toastTimer;
 
 function showToast(message) {
 
@@ -1614,92 +1324,94 @@ function showToast(message) {
 
     clearTimeout(toastTimer);
 
-    toastTimer = setTimeout(function() {
+    toastTimer = setTimeout(() => {
 
         $("toast").hidden = true;
 
-    }, 2800);
+    }, 3000);
 
 }
 
+/* FIREBASE AUTHENTICATION */
 
-/* =========================
-   OPEN DRAWER
-========================= */
+requireLogin(function(user) {
 
-function openDrawer() {
+    $("loadingPage").hidden = true;
 
-    $("drawerPanelMain")
-        .classList.add("open");
+    $("protectedPage").hidden = false;
 
-    $("drawerPanelMain")
-        .removeAttribute("inert");
+    $("currentUserEmail").textContent =
+        user.email || "";
 
-    $("drawerPanelMain")
-        .setAttribute("aria-hidden", "false");
+    if (unsubscribeStudents) {
 
-    $("drawerOverlay")
-        .classList.add("open");
+        unsubscribeStudents();
 
-    $("btnOpenMainDrawer")
-        .setAttribute("aria-expanded", "true");
+    }
 
-    document.body.style.overflow = "hidden";
+    /* READ STUDENTS FROM FIREBASE */
 
-    $("btnMainDrawerClose").focus();
+    unsubscribeStudents = listenStudents(
 
-}
+        function(records) {
 
+            students = records.filter(item =>
+                item && typeof item === "object"
+            );
 
-/* =========================
-   CLOSE DRAWER
-========================= */
+            students.sort((a,b) =>
+                Number(b.createdAt || 0) -
+                Number(a.createdAt || 0)
+            );
 
-function closeDrawer() {
+            dataLoaded = true;
+            dataError = false;
 
-    $("btnOpenMainDrawer").focus();
+            renderStudents();
 
-    $("drawerPanelMain")
-        .classList.remove("open");
+        },
 
-    $("drawerPanelMain")
-        .setAttribute("inert", "");
+        function(error) {
 
-    $("drawerPanelMain")
-        .setAttribute("aria-hidden", "true");
+            console.error(error);
 
-    $("drawerOverlay")
-        .classList.remove("open");
+            students = [];
 
-    $("btnOpenMainDrawer")
-        .setAttribute("aria-expanded", "false");
+            dataLoaded = false;
 
-    document.body.style.overflow = "";
+            dataError = true;
 
-}
+            renderStudents();
 
-$("btnOpenMainDrawer").onclick = openDrawer;
+            showToast(
+                "Firebase စာရင်းဖတ်၍မရပါ။ Rules စစ်ဆေးပါ။"
+            );
 
-$("btnMainDrawerClose").onclick = closeDrawer;
+        }
 
-$("drawerOverlay").onclick = closeDrawer;
+    );
 
-$("btnServiceLedger").onclick = openDrawer;
+});
 
+/* FIREBASE CONNECTION */
 
-/* =========================
-   PAGE CONNECTIONS
-========================= */
+onValue(ref(db, ".info/connected"), snapshot => {
 
-/*
-    ကျောင်းအပ်ရန်
-    + ထည့်ရန်
-    ဝန်ဆောင်ခတွက်ရန်
+    const online = snapshot.val() === true;
 
-    HTML စာမျက်နှာများ ချိတ်ဆက်မှု
-*/
+    $("firebaseDot").classList.toggle(
+        "online", online
+    );
 
-var pages = {
+    $("firebaseStatus").textContent = online
+        ? "Firebase Online • Connected"
+        : "Firebase Offline";
+
+});
+
+/* PAGE NAVIGATION */
+
+const pages = {
 
     btnEnrollWeb: "addstudents.html",
 
@@ -1709,19 +1421,15 @@ var pages = {
 
 };
 
-
-/* =========================
-   OPEN PAGE FUNCTION
-========================= */
-
 function openPage(actionId) {
 
-    if (
-        $("drawerPanelMain")
-            .classList.contains("open")
-    ) {
+    closeDrawer();
 
-        closeDrawer();
+    if (!isAdmin(auth.currentUser)) {
+
+        window.location.replace("login.html");
+
+        return;
 
     }
 
@@ -1729,164 +1437,140 @@ function openPage(actionId) {
 
         window.location.href = pages[actionId];
 
-        return;
-
-    }
-
-    if (
-        window.Android &&
-        typeof Android.openPage === "function"
-    ) {
-
-        try {
-
-            Android.openPage(actionId);
-
-        } catch (error) {
-
-            showToast(
-                "စာမျက်နှာ ဖွင့်၍မရပါ။"
-            );
-
-        }
-
     } else {
 
         showToast(
-            "ဤစာမျက်နှာကို ချိတ်ဆက်ထားခြင်း မရှိသေးပါ။"
+            "ဤစာမျက်နှာ မချိတ်ဆက်ရသေးပါ။"
         );
 
     }
 
 }
 
-
-/* =========================
-   BUTTON NAVIGATION
-========================= */
-
-var navigationButtons = [
-
+[
     "btnEnrollWeb",
-
     "fabAddStudent",
-
     "btnDrawerSetRatesAndCalc",
-
-    "btnOpenSeatPage",
-
     "btnGoDayDist",
-
     "btnGoMajorChange",
-
     "btnGoSchoolTransfer",
-
     "btnGoGraduationFiling",
-
     "btnDrawerExpenses",
-
     "btnMainDrawerWeekly",
-
     "btnMainDrawerMonthly",
-
     "btnDrawerYearlyFees",
-
     "btnDrawerNewYearMajor",
-
     "btnDrawerSeniorYearMajor",
-
     "btnDrawerWithdrawSchool",
-
     "btnDrawerNotEnrolledCert"
 
-];
+].forEach(id => {
 
-navigationButtons.forEach(function(id) {
-
-    $(id).onclick = function() {
-
-        openPage(id);
-
-    };
+    $(id).onclick = () => openPage(id);
 
 });
 
+/* DRAWER */
 
-/* =========================
-   ESCAPE KEY
-========================= */
+function openDrawer() {
 
-document.addEventListener(
-    "keydown",
-    function(event) {
+    $("drawerPanelMain").classList.add("open");
 
-        if (event.key === "Escape") {
+    $("drawerPanelMain").removeAttribute("inert");
 
-            if (
-                $("drawerPanelMain")
-                    .classList.contains("open")
-            ) {
+    $("drawerPanelMain").setAttribute(
+        "aria-hidden", "false"
+    );
 
-                closeDrawer();
+    $("drawerOverlay").hidden = false;
 
-            }
+    document.body.style.overflow = "hidden";
 
-            $("exportModal").hidden = true;
+}
 
-        }
+function closeDrawer() {
+
+    $("drawerPanelMain").classList.remove("open");
+
+    $("drawerPanelMain").setAttribute(
+        "aria-hidden", "true"
+    );
+
+    $("drawerPanelMain").setAttribute("inert", "");
+
+    $("drawerOverlay").hidden = true;
+
+    document.body.style.overflow = "";
+
+}
+
+$("btnOpenMainDrawer").onclick = openDrawer;
+
+$("btnServiceLedger").onclick = openDrawer;
+
+$("btnMainDrawerClose").onclick = closeDrawer;
+
+$("drawerOverlay").onclick = closeDrawer;
+
+/* LOGOUT */
+
+async function performLogout() {
+
+    if (!confirm("အကောင့်ထွက်မည်လား။")) {
+
+        return;
 
     }
-);
 
+    if (unsubscribeStudents) {
 
-/* =========================
-   STUDENT DATA
-========================= */
+        unsubscribeStudents();
 
-var students = [];
+        unsubscribeStudents = null;
 
-var selectedYear = 1;
+    }
 
-var yearNames = [
+    students = [];
 
-    "",
-    "ပထမနှစ်",
-    "ဒုတိယနှစ်",
-    "တတိယနှစ်",
-    "စတုတ္ထနှစ်",
-    "ပဉ္စမနှစ်",
-    "ဆဋ္ဌမနှစ်"
+    $("detailContent").textContent = "";
 
-];
+    $("detailPhoto").removeAttribute("src");
 
+    $("protectedPage").hidden = true;
 
-/* =========================
-   YEAR CONVERSION
-========================= */
+    try {
+
+        await logout();
+
+    } catch(error) {
+
+        alert("Logout မအောင်မြင်ပါ။");
+
+        window.location.reload();
+
+    }
+
+}
+
+$("btnLogout").onclick = performLogout;
+
+$("drawerLogout").onclick = performLogout;
+
+/* STUDENT YEAR */
 
 function getStudentYear(student) {
 
-    var value = String(
-
+    let value = String(
         student.spinnerYear ||
         student.year ||
         ""
-
     ).trim();
 
-    var burmeseDigits = "၀၁၂၃၄၅၆၇၈၉";
+    const digits = "၀၁၂၃၄၅၆၇၈၉";
 
     value = value.replace(
         /[၀-၉]/g,
-
-        function(digit) {
-
-            return String(
-                burmeseDigits.indexOf(digit)
-            );
-
-        }
-
+        d => String(digits.indexOf(d))
     );
 
     if (/^[1-6]$/.test(value)) {
@@ -1895,168 +1579,130 @@ function getStudentYear(student) {
 
     }
 
-    for (
-        var i = 1;
-        i < yearNames.length;
-        i++
-    ) {
+    return Math.max(
+        0, yearNames.indexOf(value)
+    );
 
-        if (value === yearNames[i]) {
+}
 
-            return i;
+function getName(student) {
+
+    return student.etNameMm ||
+        student.nameMm ||
+        student.name ||
+        "အမည်မရှိ";
+
+}
+
+function getMajor(student) {
+
+    return student.spinnerMajor ||
+        student.major ||
+        "";
+
+}
+
+function getSeat(student) {
+
+    const year = getStudentYear(student);
+
+    let seat = student["etY" + year + "Seat"];
+
+    if (year === 5 || year === 6) {
+
+        for (let i = 1; i <= 3; i++) {
+
+            if (
+                student["etExtra" + i + "Label"]
+                === yearNames[year]
+            ) {
+
+                seat = student[
+                    "etExtra" + i + "Seat"
+                ];
+
+                break;
+
+            }
 
         }
 
     }
 
-    return 0;
+    return seat || student.seatNo || "";
 
 }
 
+/* YEAR TABS */
 
-/* =========================
-   STUDENT NAME
-========================= */
+for (let i = 1; i <= 6; i++) {
 
-function getName(student) {
+    const button = document.createElement("button");
 
-    return String(
+    button.id = "btnYear" + i;
 
-        student.etNameMm ||
-        student.nameMm ||
-        student.name ||
-        "အမည်မရှိ"
+    button.className = "year-btn";
 
-    );
+    button.dataset.year = i;
 
-}
-
-
-/* =========================
-   STUDENT MAJOR
-========================= */
-
-function getMajor(student) {
-
-    return String(
-
-        student.spinnerMajor ||
-        student.major ||
-        ""
-
-    );
-
-}
-
-
-/* =========================
-   STUDENT SEAT NUMBER
-========================= */
-
-function getSeat(student) {
-
-    var year = getStudentYear(student);
-
-    return String(
-
-        student["etY" + year + "Seat"] ||
-        student.seatNo ||
-        ""
-
-    );
-
-}
-
-
-/* =========================
-   YEAR BUTTONS
-========================= */
-
-document.querySelectorAll(
-    ".year-btn"
-).forEach(function(button) {
+    button.textContent = yearNames[i];
 
     button.onclick = function() {
 
-        selectedYear = Number(
-
-            this.getAttribute("data-year")
-
-        );
-
-        document.querySelectorAll(
-            ".year-btn"
-        ).forEach(function(item) {
-
-            item.classList.remove("active");
-
-            item.setAttribute(
-                "aria-pressed",
-                "false"
-            );
-
-        });
-
-        this.classList.add("active");
-
-        this.setAttribute(
-            "aria-pressed",
-            "true"
-        );
+        selectedYear = i;
 
         renderStudents();
 
     };
 
-});
+    $("yearTabs").appendChild(button);
 
+}
 
-/* =========================
-   SEARCH STUDENTS
-========================= */
+/* SEARCH */
+
+function normalize(value) {
+
+    const digits = "၀၁၂၃၄၅၆၇၈၉";
+
+    return String(value || "")
+        .trim()
+        .toLowerCase()
+        .replace(/[၀-၉]/g,
+            d => String(digits.indexOf(d))
+        );
+
+}
 
 function getFilteredStudents() {
 
-    var search = $("etSearchStudent")
-        .value.trim().toLowerCase();
+    const search = normalize(
+        $("etSearchStudent").value
+    );
 
-    return students.filter(function(student) {
+    return students.filter(student => {
 
-        if (
-            getStudentYear(student) !== selectedYear
-        ) {
+        if (getStudentYear(student) !== selectedYear) {
 
             return false;
 
         }
 
-        var searchText = [
+        const searchText = normalize([
 
             getName(student),
-
-            student.etNameEn || "",
-
-            student.nameEn || "",
-
+            student.etNameEn,
             getMajor(student),
-
             getSeat(student),
+            student.etY1Seat,
+            student.etY2Seat,
+            student.etY3Seat,
+            student.etY4Seat,
+            student.etExtra1Seat,
+            student.etExtra2Seat,
+            student.etExtra3Seat
 
-            student.etY1Seat || "",
-
-            student.etY2Seat || "",
-
-            student.etY3Seat || "",
-
-            student.etY4Seat || "",
-
-            student.etExtra1Seat || "",
-
-            student.etExtra2Seat || "",
-
-            student.etExtra3Seat || ""
-
-        ].join(" ").toLowerCase();
+        ].join(" "));
 
         return searchText.includes(search);
 
@@ -2064,19 +1710,13 @@ function getFilteredStudents() {
 
 }
 
-$("etSearchStudent").addEventListener(
-    "input",
+$("etSearchStudent").oninput = function() {
 
-    function() {
+    $("clearSearch").hidden = !this.value;
 
-        $("clearSearch").hidden =
-            this.value.length === 0;
+    renderStudents();
 
-        renderStudents();
-
-    }
-
-);
+};
 
 $("clearSearch").onclick = function() {
 
@@ -2088,54 +1728,51 @@ $("clearSearch").onclick = function() {
 
 };
 
+$("btnOpenSeatPage").onclick = function() {
 
-/* =========================
-   CREATE STUDENT CARD
-========================= */
+    $("etSearchStudent").focus();
+
+    showToast("ခုံနံပါတ် ရိုက်ထည့်၍ ရှာနိုင်ပါသည်။");
+
+};
+
+/* SAFE PHOTO */
+
+function validPhoto(photo) {
+
+    return typeof photo === "string" &&
+        /^data:image\/(jpeg|png|webp);base64,/i
+            .test(photo);
+
+}
+
+/* CREATE STUDENT CARD */
 
 function createStudentCard(student) {
 
-    var card = document.createElement("div");
+    const card = document.createElement("button");
+
+    card.type = "button";
 
     card.className = "student-card";
 
-    card.tabIndex = 0;
-
-    card.setAttribute("role", "button");
-
-    card.setAttribute(
-        "aria-label",
-        getName(student)
-    );
-
-    var avatar = document.createElement("div");
+    const avatar = document.createElement("div");
 
     avatar.className = "student-avatar";
 
-    avatar.innerHTML = icon("user", 28);
+    avatar.innerHTML = icon("user", 30);
 
-    var photo = String(student.photo || "");
+    if (validPhoto(student.photo)) {
 
-    if (
-
-        /^data:image\/(png|jpeg|webp|gif);base64,/i
-            .test(photo)
-
-        ||
-
-        /^https:\/\//i.test(photo)
-
-    ) {
-
-        var img = document.createElement("img");
+        const img = document.createElement("img");
 
         img.alt = "ကျောင်းသားဓာတ်ပုံ";
 
-        img.referrerPolicy = "no-referrer";
+        img.loading = "lazy";
 
-        img.onerror = function() {
+        img.onerror = () => {
 
-            avatar.innerHTML = icon("user", 28);
+            avatar.innerHTML = icon("user",30);
 
         };
 
@@ -2143,241 +1780,352 @@ function createStudentCard(student) {
 
         avatar.appendChild(img);
 
-        img.src = photo;
+        img.src = student.photo;
 
     }
 
-    var info = document.createElement("div");
+    const info = document.createElement("div");
 
     info.className = "student-info";
 
-    var name = document.createElement("div");
+    const name = document.createElement("div");
 
     name.className = "student-name";
 
     name.textContent = getName(student);
 
-    var major = document.createElement("div");
+    const major = document.createElement("div");
 
     major.className = "student-major";
 
     major.textContent =
+        getMajor(student) || "မေဂျာ မသတ်မှတ်ရသေးပါ";
 
-        getMajor(student) ||
-
-        "မေဂျာ မသတ်မှတ်ရသေးပါ";
-
-    var seat = document.createElement("span");
+    const seat = document.createElement("span");
 
     seat.className = "student-seat";
 
-    seat.textContent = getSeat(student)
+    seat.textContent =
+        "ခုံနံပါတ် - " + (getSeat(student) || "မရှိပါ");
 
-        ? "ခုံနံပါတ် - " + getSeat(student)
-
-        : "ခုံနံပါတ် မရှိသေးပါ";
-
-    info.appendChild(name);
-
-    info.appendChild(major);
-
-    info.appendChild(seat);
-
-    var arrow = document.createElement("div");
+    const arrow = document.createElement("div");
 
     arrow.className = "student-arrow";
 
-    arrow.innerHTML = icon("chevron", 20);
+    arrow.innerHTML = icon("chevron",20);
 
-    card.appendChild(avatar);
+    info.append(name, major, seat);
 
-    card.appendChild(info);
+    card.append(avatar, info, arrow);
 
-    card.appendChild(arrow);
-
-    function openStudent() {
-
-        if (
-
-            window.Android &&
-
-            typeof Android.openStudent === "function"
-
-            && student.id != null
-
-        ) {
-
-            Android.openStudent(
-                String(student.id)
-            );
-
-        } else {
-
-            showToast(
-                "ကျောင်းသားအသေးစိတ် စာမျက်နှာ မချိတ်ဆက်ရသေးပါ။"
-            );
-
-        }
-
-    }
-
-    card.onclick = openStudent;
-
-    card.onkeydown = function(event) {
-
-        if (
-
-            event.key === "Enter" ||
-
-            event.key === " "
-
-        ) {
-
-            event.preventDefault();
-
-            openStudent();
-
-        }
-
-    };
+    card.onclick = () => showStudentDetail(student);
 
     return card;
 
 }
 
-
-/* =========================
-   RENDER STUDENTS
-========================= */
+/* RENDER STUDENT LIST */
 
 function renderStudents() {
 
-    var filtered = getFilteredStudents();
+    document.querySelectorAll(".year-btn")
+        .forEach(button => {
 
-    var container = $("recyclerViewStudents");
+            const active =
+                Number(button.dataset.year)
+                === selectedYear;
 
-    container.innerHTML = "";
+            button.classList.toggle(
+                "active", active
+            );
 
-    $("tvSelectedYearTitle").textContent =
+            button.setAttribute(
+                "aria-pressed",
+                String(active)
+            );
 
-        yearNames[selectedYear] +
-
-        " ကျောင်းသားစာရင်း";
+        });
 
     $("summarySelectedYear").textContent =
-
         yearNames[selectedYear];
 
-    $("totalStudentCount").textContent =
+    $("tvSelectedYearTitle").textContent =
+        yearNames[selectedYear] + " ကျောင်းသားစာရင်း";
 
-        students.length + " ဦး";
+    $("totalStudentCount").textContent = dataLoaded
+        ? students.length + " ဦး"
+        : "—";
 
-    $("tvStudentCount").textContent =
+    const filtered = getFilteredStudents();
 
-        filtered.length + " ဦး";
+    $("tvStudentCount").textContent = dataLoaded
+        ? filtered.length + " ဦး"
+        : "—";
+
+    $("recyclerViewStudents").textContent = "";
 
     $("tvEmptyStudents").hidden =
+        dataLoaded && filtered.length > 0;
 
-        filtered.length > 0;
+    if (dataError) {
 
-    if (filtered.length === 0) {
+        $("emptyTitle").textContent =
+            "စာရင်းများ ဖတ်၍မရပါ။";
 
-        if ($("etSearchStudent").value.trim()) {
+        $("emptyMessage").textContent =
+            "Database Rules နှင့် Internet ကို စစ်ဆေးပါ။";
 
-            $("emptyTitle").textContent =
-
-                "ရှာဖွေထားသော ကျောင်းသား မတွေ့ပါ";
-
-            $("emptyMessage").textContent =
-
-                "အမည် သို့မဟုတ် ခုံနံပါတ် ပြန်စစ်ပါ။";
-
-        } else {
-
-            $("emptyTitle").textContent =
-
-                "ကျောင်းသားစာရင်း မရှိသေးပါ";
-
-            $("emptyMessage").textContent =
-
-                "အောက်မှ + ထည့်ရန် ခလုတ်ဖြင့် " +
-
-                "ကျောင်းသားအသစ် ထည့်သွင်းနိုင်ပါသည်။";
-
-        }
+        return;
 
     }
 
-    filtered.forEach(function(student) {
+    if (!dataLoaded) {
 
-        container.appendChild(
+        $("emptyTitle").textContent =
+            "Firebase မှ စာရင်းရယူနေပါသည်...";
 
+        $("emptyMessage").textContent = "";
+
+        return;
+
+    }
+
+    if (filtered.length === 0) {
+
+        $("emptyTitle").textContent =
+            $("etSearchStudent").value.trim()
+            ? "ရှာဖွေထားသော ကျောင်းသား မတွေ့ပါ"
+            : "ကျောင်းသားစာရင်း မရှိသေးပါ";
+
+        $("emptyMessage").textContent =
+            $("etSearchStudent").value.trim()
+            ? "အမည်နှင့် ခုံနံပါတ် ပြန်စစ်ပါ။"
+            : "အောက်မှ + ထည့်ရန် ခလုတ်ဖြင့် ထည့်သွင်းနိုင်ပါသည်။";
+
+    }
+
+    filtered.forEach(student => {
+
+        $("recyclerViewStudents").appendChild(
             createStudentCard(student)
-
         );
 
     });
 
 }
 
+/* STUDENT DETAILS */
 
-/* =========================
-   RECEIVE STUDENT DATA
-   FROM ANDROID
-========================= */
+function getNrc(student, prefix) {
 
-window.setStudents = function(data) {
+    const number = student["et" + prefix + "Nrc"];
 
-    try {
+    if (!number) return "";
 
-        if (typeof data === "string") {
+    return [
 
-            data = JSON.parse(data);
+        student["sp" + prefix + "NrcState"] || "",
 
-        }
+        "/",
 
-        if (!Array.isArray(data)) {
+        student["sp" + prefix + "NrcTownship"] || "",
 
-            throw new Error(
-                "Invalid student data"
-            );
+        student["sp" + prefix + "NrcType"] || "",
 
-        }
+        number
 
-        students = data.filter(function(item) {
+    ].join("");
 
-            return item &&
+}
 
-                typeof item === "object" &&
+function getAddress(student, prefix) {
 
-                !Array.isArray(item);
+    return [
 
-        });
+        student["et" + prefix + "Village"],
 
-        renderStudents();
+        student["et" + prefix + "HouseNo"],
 
-    } catch (error) {
+        student["sp" + prefix + "Ward"],
 
-        showToast(
+        student["sp" + prefix + "Township"],
 
-            "ကျောင်းသားစာရင်း ဖတ်၍မရပါ။"
+        student["sp" + prefix + "District"],
 
+        student["sp" + prefix + "Region"]
+
+    ].filter(Boolean).join("၊ ");
+
+}
+
+function addDetail(label, value) {
+
+    const row = document.createElement("div");
+
+    row.className = "detail-row";
+
+    const title = document.createElement("div");
+
+    title.className = "detail-label";
+
+    title.textContent = label;
+
+    const content = document.createElement("div");
+
+    content.className = "detail-value";
+
+    content.textContent =
+        value == null || value === ""
+        ? "—"
+        : String(value);
+
+    row.append(title,content);
+
+    $("detailContent").appendChild(row);
+
+}
+
+function showStudentDetail(student) {
+
+    if (!isAdmin(auth.currentUser)) return;
+
+    $("detailContent").textContent = "";
+
+    $("detailPhoto").hidden = true;
+
+    $("detailPhoto").removeAttribute("src");
+
+    if (validPhoto(student.photo)) {
+
+        $("detailPhoto").src = student.photo;
+
+        $("detailPhoto").hidden = false;
+
+    }
+
+    addDetail("အမည် (မြန်မာလို)", getName(student));
+
+    addDetail("အမည် (English)", student.etNameEn);
+
+    addDetail("အတန်း", yearNames[getStudentYear(student)]);
+
+    addDetail("မေဂျာ", getMajor(student));
+
+    addDetail("ခုံနံပါတ်", getSeat(student));
+
+    addDetail("ပြောင်းလဲမှု", student.spinnerChangeType);
+
+    addDetail("မှတ်ပုံတင်", getNrc(student,""));
+
+    addDetail("မွေးသက္ကရာဇ်", student.etDob);
+
+    addDetail("သွေးအမျိုးအစား", student.etBloodType);
+
+    addDetail("ကျောင်းသားအလုပ်အကိုင်", student.etStudentJob);
+
+    addDetail("အဖအမည်", student.etFatherNameMm);
+
+    addDetail("အဖအမည် (English)", student.etFatherNameEn);
+
+    addDetail("အဖ မှတ်ပုံတင်", getNrc(student,"Father"));
+
+    addDetail("အမိအမည်", student.etMotherNameMm);
+
+    addDetail("အမိအမည် (English)", student.etMotherNameEn);
+
+    addDetail("အမိ မှတ်ပုံတင်", getNrc(student,"Mother"));
+
+    addDetail("မိဘအလုပ်အကိုင်", student.etParentJob);
+
+    addDetail("မိဘလိပ်စာ", getAddress(student,"Parent"));
+
+    addDetail("မိဘဖုန်း", student.etParentPhone);
+
+    addDetail("ကျောင်းသားလိပ်စာ", getAddress(student,"Student"));
+
+    addDetail("ကျောင်းသားဖုန်း", student.etStudentPhone);
+
+    addDetail("အထက်တန်းအောင်ခုနှစ်", student.etMatricYear);
+
+    addDetail("စာစစ်ဌာန", student.etMatricCenter);
+
+    addDetail("အထက်တန်းခုံအမှတ်", student.etMatricSeatNo);
+
+    for (let i = 1; i <= 4; i++) {
+
+        addEducationDetail(
+            student,
+            "Y" + i,
+            yearNames[i]
         );
 
     }
 
+    for (let i = 1; i <= 3; i++) {
+
+        addEducationDetail(
+            student,
+            "Extra" + i,
+            student["etExtra" + i + "Label"] ||
+            "အပို (" + i + ")"
+        );
+
+    }
+
+    if (student.createdAt) {
+
+        addDetail(
+            "စာရင်းသွင်းသည့်အချိန်",
+            new Date(student.createdAt)
+                .toLocaleString("en-GB")
+        );
+
+    }
+
+    $("detailModal").hidden = false;
+
+}
+
+function addEducationDetail(student,prefix,title) {
+
+    const seat = student["et" + prefix + "Seat"];
+
+    const session = student["et" + prefix + "Session"];
+
+    const result = student["cb" + prefix + "Pass"]
+        ? "အောင်"
+        : student["cb" + prefix + "Fail"]
+        ? "ရှုံး"
+        : "";
+
+    if (!seat && !session && !result) return;
+
+    addDetail(
+        title,
+        [
+            "ခုံနံပါတ် - " + (seat || "—"),
+            "ပညာသင်နှစ် - " + (session || "—"),
+            result
+        ].filter(Boolean).join(" / ")
+    );
+
+}
+
+$("closeDetail").onclick = function() {
+
+    $("detailModal").hidden = true;
+
+    $("detailContent").textContent = "";
+
+    $("detailPhoto").removeAttribute("src");
+
 };
 
-
-/* =========================
-   CSV / PDF DIALOG
-========================= */
+/* EXPORT */
 
 $("btnExportCsv").onclick = function() {
 
     $("exportModal").hidden = false;
-
-    $("downloadCsv").focus();
 
 };
 
@@ -2385,92 +2133,53 @@ $("closeExport").onclick = function() {
 
     $("exportModal").hidden = true;
 
-    $("btnExportCsv").focus();
-
 };
-
-$("exportModal").onclick = function(event) {
-
-    if (event.target === this) {
-
-        this.hidden = true;
-
-        $("btnExportCsv").focus();
-
-    }
-
-};
-
-
-/* =========================
-   CSV CELL FORMAT
-========================= */
 
 function csvCell(value) {
 
-    var text = String(
+    let text = String(value ?? "");
 
-        value == null ? "" : value
-
-    );
-
-    if (/^[\s\uFEFF]*[=+\-@]/.test(text)
-        || /^[\t\r\n]/.test(text)) {
+    if (/^[\s\uFEFF]*[=+\-@]/.test(text) ||
+        /^[\t\r\n]/.test(text)) {
 
         text = "'" + text;
 
     }
 
     return '"' +
-
-        text.replace(/"/g, '""') +
-
+        text.replace(/"/g,'""') +
         '"';
 
 }
 
-
-/* =========================
-   DOWNLOAD CSV
-========================= */
-
 $("downloadCsv").onclick = function() {
 
-    var filtered = getFilteredStudents();
+    if (!isAdmin(auth.currentUser)) return;
 
-    if (filtered.length === 0) {
+    const filtered = getFilteredStudents();
 
-        showToast(
+    if (!filtered.length) {
 
-            "ထုတ်ယူရန် ကျောင်းသားစာရင်း မရှိပါ။"
-
-        );
+        showToast("ထုတ်ယူရန် စာရင်းမရှိပါ။");
 
         return;
 
     }
 
-    var rows = [
+    const rows = [
 
         [
-
             "စဉ်",
-
             "အမည်",
-
             "English Name",
-
             "အတန်း",
-
             "မေဂျာ",
-
             "ခုံနံပါတ်"
-
         ]
 
     ];
 
-    filtered.forEach(function(student, index) {
+    filtered.forEach((student,index) => {
 
         rows.push([
 
@@ -2478,9 +2187,7 @@ $("downloadCsv").onclick = function() {
 
             getName(student),
 
-            student.etNameEn ||
-
-            student.nameEn || "",
+            student.etNameEn || "",
 
             yearNames[getStudentYear(student)],
 
@@ -2492,73 +2199,25 @@ $("downloadCsv").onclick = function() {
 
     });
 
-    var csv = rows.map(function(row) {
+    const csv = rows.map(row =>
+        row.map(csvCell).join(",")
+    ).join("\r\n");
 
-        return row.map(csvCell).join(",");
-
-    }).join("\r\n");
-
-    var filename =
-
-        "SAK_Students_Year_" +
-
-        selectedYear +
-
-        ".csv";
-
-    if (
-
-        window.Android &&
-
-        typeof Android.exportCsv === "function"
-
-    ) {
-
-        try {
-
-            Android.exportCsv(
-
-                filename,
-
-                "\uFEFF" + csv
-
-            );
-
-            $("exportModal").hidden = true;
-
-        } catch (error) {
-
-            showToast(
-
-                "CSV ထုတ်ယူ၍ မရပါ။"
-
-            );
-
-        }
-
-        return;
-
-    }
-
-    var blob = new Blob(
-
+    const blob = new Blob(
         ["\uFEFF" + csv],
-
-        {
-
-            type: "text/csv;charset=utf-8;"
-
-        }
-
+        {type:"text/csv;charset=utf-8;"}
     );
 
-    var url = URL.createObjectURL(blob);
+    const url = URL.createObjectURL(blob);
 
-    var link = document.createElement("a");
+    const link = document.createElement("a");
 
     link.href = url;
 
-    link.download = filename;
+    link.download =
+        "SAK_Students_Year_" +
+        selectedYear +
+        ".csv";
 
     document.body.appendChild(link);
 
@@ -2566,30 +2225,23 @@ $("downloadCsv").onclick = function() {
 
     link.remove();
 
-    setTimeout(function() {
+    setTimeout(() => {
 
         URL.revokeObjectURL(url);
 
-    }, 1000);
+    },1000);
 
     $("exportModal").hidden = true;
 
 };
 
-
-/* =========================
-   PRINT / PDF
-========================= */
-
 $("printPdf").onclick = function() {
 
-    if (getFilteredStudents().length === 0) {
+    if (!isAdmin(auth.currentUser)) return;
 
-        showToast(
+    if (!getFilteredStudents().length) {
 
-            "ထုတ်ယူရန် စာရင်းမရှိပါ။"
-
-        );
+        showToast("ထုတ်ယူရန် စာရင်းမရှိပါ။");
 
         return;
 
@@ -2597,74 +2249,35 @@ $("printPdf").onclick = function() {
 
     $("exportModal").hidden = true;
 
-    if (
-
-        window.Android &&
-
-        typeof Android.printPdf === "function"
-
-    ) {
-
-        Android.printPdf();
-
-    } else {
-
-        window.print();
-
-    }
+    window.print();
 
 };
 
-
-/* =========================
-   INITIALIZE
-========================= */
+/* INITIALIZE */
 
 renderStudents();
 
-function requestStudentData() {
+window.addEventListener("pagehide", () => {
 
-    if (
+    if (unsubscribeStudents) {
 
-        window.Android &&
+        unsubscribeStudents();
 
-        typeof Android.requestStudents === "function"
-
-    ) {
-
-        try {
-
-            Android.requestStudents();
-
-        } catch (error) {
-
-            showToast(
-
-                "ကျောင်းသားစာရင်း ရယူ၍မရပါ။"
-
-            );
-
-        }
+        unsubscribeStudents = null;
 
     }
 
-}
+});
 
-requestStudentData();
+window.addEventListener("pageshow", event => {
 
-window.addEventListener(
-    "pageshow",
+    if (event.persisted) {
 
-    function(event) {
-
-        if (event.persisted) {
-
-            requestStudentData();
-
-        }
+        window.location.reload();
 
     }
-);
+
+});
 
 </script>
 
