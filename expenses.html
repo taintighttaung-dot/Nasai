@@ -1,0 +1,3209 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>SAK Office - Expenses</title>
+
+<style>
+
+:root {
+    --blue:#2563EB;
+    --sky:#38BDF8;
+    --bg:#EFF7FF;
+    --text:#173354;
+    --muted:#64748B;
+    --border:#D8E8F6;
+    --red:#DC2626;
+    --green:#16A34A;
+}
+
+* {
+    box-sizing:border-box;
+}
+
+body {
+    margin:0;
+    font-family:system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-size:14px;
+    line-height:1.8;
+}
+
+button,input,select,textarea {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+}
+
+[hidden] {
+    display:none !important;
+}
+
+/* FIXED HEADER */
+
+.header {
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:150;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    box-shadow:0 4px 15px #17335425;
+}
+
+.header-inner {
+    max-width:800px;
+    min-height:76px;
+    margin:auto;
+    padding:12px 17px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.back-btn {
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    border:1px solid #FFFFFF60;
+    border-radius:12px;
+    background:#FFFFFF25;
+    color:white;
+    font-size:24px;
+}
+
+.brand {
+    flex:1;
+}
+
+.brand h1 {
+    font-size:17px;
+    margin:0;
+}
+
+.brand small {
+    display:block;
+    font-size:9px;
+    letter-spacing:1px;
+    color:#E0F2FE;
+}
+
+/* CONTAINER */
+
+.container {
+    max-width:800px;
+    margin:auto;
+    padding:90px 13px 135px;
+}
+
+/* FIREBASE CONNECTION */
+
+.connection {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    font-size:11px;
+    color:var(--muted);
+    margin:3px 0 12px;
+    flex-wrap:wrap;
+}
+
+.dot {
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#94A3B8;
+}
+
+.dot.online {
+    background:#22C55E;
+    box-shadow:0 0 8px #22C55E70;
+}
+
+#userEmail {
+    margin-left:auto;
+    font-size:10px;
+    overflow-wrap:anywhere;
+}
+
+/* SUMMARY CARDS */
+
+.today-card {
+    border-radius:20px;
+    padding:21px;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    box-shadow:0 7px 22px #2563EB25;
+}
+
+.today-card small {
+    color:#E0F2FE;
+    font-size:12px;
+}
+
+.today-value {
+    font-size:32px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+
+.today-card p {
+    margin:4px 0 0;
+    font-size:11px;
+}
+
+.grid-two {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:10px;
+}
+
+.summary-grid {
+    margin-top:12px;
+}
+
+.summary-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:17px;
+    padding:15px;
+}
+
+.summary-icon {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:42px;
+    height:42px;
+    border-radius:12px;
+    background:#E0F2FE;
+    color:var(--blue);
+    margin-bottom:9px;
+}
+
+.summary-label {
+    color:var(--muted);
+    font-size:12px;
+}
+
+.summary-value {
+    font-size:20px;
+    color:var(--blue);
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+
+/* GENERAL CARD */
+
+.card {
+    margin-top:14px;
+    padding:16px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:19px;
+    box-shadow:0 4px 15px #2563EB0D;
+}
+
+.heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:15px;
+}
+
+.heading h2 {
+    margin:0;
+    font-size:14px;
+}
+
+.heading small {
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:.6px;
+}
+
+/* FORM */
+
+.field {
+    display:block;
+    min-width:0;
+    margin-bottom:13px;
+}
+
+.field span {
+    display:block;
+    font-size:12px;
+    font-weight:600;
+    margin-bottom:6px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    display:block;
+    width:100%;
+    min-width:0;
+    min-height:47px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    padding:10px 12px;
+    background:#F6FAFF;
+    color:var(--text);
+    outline:none;
+    font-size:13px;
+}
+
+.field textarea {
+    min-height:85px;
+    resize:vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    background:white;
+    border-color:var(--sky);
+    box-shadow:0 0 0 3px #38BDF820;
+}
+
+.amount-input {
+    color:var(--blue) !important;
+    font-size:24px !important;
+    font-weight:bold;
+}
+
+.note {
+    font-size:11px;
+    color:var(--muted);
+}
+
+/* PHOTO UPLOAD */
+
+.photo-area {
+    padding:13px;
+    background:#F6FAFF;
+    border:1px dashed #93C5FD;
+    border-radius:13px;
+    text-align:center;
+}
+
+.photo-label {
+    display:block;
+    cursor:pointer;
+    color:var(--blue);
+    font-size:12px;
+    font-weight:bold;
+    padding:12px;
+}
+
+#receiptPreview {
+    width:auto;
+    max-width:100%;
+    max-height:220px;
+    object-fit:contain;
+    border-radius:10px;
+    margin:10px auto;
+    display:block;
+}
+
+.remove-photo {
+    border:1px solid #FECACA;
+    border-radius:9px;
+    background:#FFF1F2;
+    color:var(--red);
+    padding:7px 12px;
+    font-size:11px;
+}
+
+.edit-banner {
+    padding:12px;
+    margin-bottom:13px;
+    background:#FEF3C7;
+    color:#92400E;
+    border:1px solid #FDE68A;
+    border-radius:11px;
+    font-size:12px;
+}
+
+.cancel-edit {
+    display:block;
+    width:100%;
+    margin-top:10px;
+    padding:11px;
+    border:1px solid var(--border);
+    background:#F1F5F9;
+    color:var(--text);
+    border-radius:11px;
+}
+
+/* SEARCH */
+
+.search-box {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    padding:0 11px;
+    background:#F6FAFF;
+    border:1px solid var(--border);
+    border-radius:12px;
+}
+
+.search-box input {
+    width:100%;
+    min-width:0;
+    height:46px;
+    border:none;
+    background:transparent;
+    outline:none;
+    color:var(--text);
+    font-size:12px;
+}
+
+#clearSearch {
+    border:none;
+    background:transparent;
+    color:var(--muted);
+    font-size:22px;
+}
+
+/* DATE FILTER */
+
+.filters {
+    display:flex;
+    gap:6px;
+    overflow-x:auto;
+    margin:12px 0;
+}
+
+.filter-btn {
+    flex-shrink:0;
+    border:1px solid var(--border);
+    background:#F1F7FF;
+    color:var(--text);
+    border-radius:10px;
+    padding:9px 12px;
+    font-size:11px;
+}
+
+.filter-btn.active {
+    background:var(--blue);
+    color:white;
+    border-color:var(--blue);
+}
+
+.list-summary {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    background:#EFF6FF;
+    border-radius:11px;
+    padding:11px;
+    margin:12px 0;
+    font-size:12px;
+}
+
+#filteredTotal {
+    color:var(--red);
+    font-size:15px;
+    font-weight:bold;
+}
+
+/* EXPENSE LIST */
+
+.expense-item {
+    display:flex;
+    gap:10px;
+    align-items:center;
+    padding:13px 10px;
+    margin-bottom:9px;
+    background:#F8FBFF;
+    border:1px solid var(--border);
+    border-radius:13px;
+}
+
+.expense-icon {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:40px;
+    height:44px;
+    flex-shrink:0;
+    border-radius:10px;
+    background:#E0F2FE;
+    color:var(--blue);
+}
+
+.expense-info {
+    flex:1;
+    min-width:0;
+    cursor:pointer;
+}
+
+.expense-title {
+    font-size:13px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+
+.expense-category {
+    color:var(--muted);
+    font-size:10px;
+}
+
+.expense-amount {
+    color:var(--red);
+    font-size:16px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+
+.expense-date {
+    color:var(--muted);
+    font-size:10px;
+}
+
+.item-actions {
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+}
+
+.icon-btn {
+    width:33px;
+    height:33px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border:1px solid #BFDBFE;
+    border-radius:9px;
+    background:#EFF6FF;
+    color:var(--blue);
+}
+
+.delete-btn {
+    background:#FFF1F2;
+    color:var(--red);
+    border-color:#FECACA;
+}
+
+.empty {
+    text-align:center;
+    color:var(--muted);
+    padding:30px 10px;
+    font-size:12px;
+}
+
+/* FIXED BOTTOM BAR */
+
+.bottom-bar {
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    background:#173354;
+    color:white;
+    padding:12px 15px;
+    padding-bottom:calc(
+        12px + env(safe-area-inset-bottom)
+    );
+    z-index:100;
+}
+
+.bottom-inner {
+    max-width:760px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.bottom-info {
+    flex:1;
+    min-width:0;
+}
+
+.bottom-info small {
+    display:block;
+    font-size:10px;
+    color:#B9D5F5;
+}
+
+.save-btn {
+    border:none;
+    border-radius:12px;
+    padding:13px 18px;
+    color:white;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    font-size:12px;
+    font-weight:bold;
+}
+
+#statusMessage {
+    font-size:11px;
+    text-align:center;
+    margin-bottom:7px;
+    overflow-wrap:anywhere;
+}
+
+/* DETAILS MODAL */
+
+.overlay {
+    position:fixed;
+    inset:0;
+    z-index:300;
+    background:#0F172A85;
+    padding:16px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.modal {
+    width:100%;
+    max-width:460px;
+    max-height:85vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:20px;
+    padding:19px;
+}
+
+.modal h3 {
+    font-size:16px;
+    margin:0;
+}
+
+.modal-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:14px;
+}
+
+.close-btn {
+    width:35px;
+    height:35px;
+    flex-shrink:0;
+    border:none;
+    border-radius:9px;
+    background:#EFF6FF;
+    color:var(--muted);
+    font-size:22px;
+}
+
+.detail-row {
+    padding:10px 0;
+    border-bottom:1px solid #E6EEF7;
+}
+
+.detail-row small {
+    display:block;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.detail-row strong {
+    display:block;
+    font-size:13px;
+    white-space:pre-wrap;
+    overflow-wrap:anywhere;
+}
+
+#detailReceipt {
+    display:block;
+    max-width:100%;
+    max-height:300px;
+    margin:15px auto;
+    border-radius:10px;
+}
+
+.modal-edit,
+.modal-delete {
+    padding:12px;
+    border-radius:11px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.modal-edit {
+    background:var(--blue);
+    color:white;
+    border:none;
+}
+
+.modal-delete {
+    background:#FFF1F2;
+    border:1px solid #FECACA;
+    color:var(--red);
+}
+
+.modal-actions {
+    margin-top:15px;
+}
+
+/* TOAST */
+
+.toast {
+    position:fixed;
+    bottom:95px;
+    left:50%;
+    transform:translateX(-50%);
+    width:max-content;
+    max-width:90%;
+    padding:12px 17px;
+    border-radius:12px;
+    background:#173354;
+    color:white;
+    text-align:center;
+    font-size:12px;
+    z-index:500;
+}
+
+.loading {
+    text-align:center;
+    padding:60px 20px;
+    color:var(--blue);
+}
+
+svg {
+    flex-shrink:0;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loadingPage" class="loading">
+    Firebase Login စစ်ဆေးနေပါသည်...
+</div>
+
+<div id="protectedPage" hidden>
+
+<!-- HEADER -->
+
+<header class="header">
+
+    <div class="header-inner">
+
+        <button id="btnBack"
+            class="back-btn"
+            aria-label="နောက်သို့">
+            ‹
+        </button>
+
+        <div class="brand">
+
+            <h1>အသုံးစရိတ်မှတ်တမ်း</h1>
+
+            <small>
+                SAK OFFICE • EXPENSES
+            </small>
+
+        </div>
+
+        <span data-icon="receipt"></span>
+
+    </div>
+
+</header>
+
+
+<div class="container" id="container">
+
+<!-- FIREBASE STATUS -->
+
+<div class="connection">
+
+    <span id="firebaseDot" class="dot"></span>
+
+    <span id="firebaseStatus">
+        Firebase Connecting...
+    </span>
+
+    <span id="userEmail"></span>
+
+</div>
+
+
+<!-- TODAY TOTAL -->
+
+<section class="today-card">
+
+    <small>
+        ယနေ့ စုစုပေါင်းအသုံးစရိတ်
+    </small>
+
+    <div id="todayTotal" class="today-value">
+        —
+    </div>
+
+    <p id="todayCount">
+        စာရင်းများ ရယူနေပါသည်...
+    </p>
+
+</section>
+
+
+<!-- WEEK AND MONTH SUMMARY -->
+
+<div class="grid-two summary-grid">
+
+    <div class="summary-card">
+
+        <div class="summary-icon"
+            data-icon="calendar">
+        </div>
+
+        <div class="summary-label">
+            ယခုအပတ် အသုံးစရိတ်
+        </div>
+
+        <div id="weekTotal"
+            class="summary-value">
+            —
+        </div>
+
+    </div>
+
+    <div class="summary-card">
+
+        <div class="summary-icon"
+            data-icon="chart">
+        </div>
+
+        <div class="summary-label">
+            ယခုလ အသုံးစရိတ်
+        </div>
+
+        <div id="monthTotal"
+            class="summary-value">
+            —
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- EXPENSE FORM -->
+
+<section class="card" id="formCard">
+
+    <div class="heading">
+
+        <h2 id="formTitle">
+            အသုံးစရိတ်အသစ် ထည့်ရန်
+        </h2>
+
+        <small>NEW EXPENSE</small>
+
+    </div>
+
+    <div id="editBanner"
+        class="edit-banner" hidden>
+
+        မူလအသုံးစရိတ်စာရင်းကို
+        ပြင်ဆင်နေပါသည်။
+
+    </div>
+
+    <form id="expenseForm" autocomplete="off">
+
+        <div class="grid-two">
+
+            <label class="field">
+
+                <span>ရက်စွဲ *</span>
+
+                <input type="date"
+                    id="expenseDate"
+                    required>
+
+            </label>
+
+            <label class="field">
+
+                <span>အချိန် *</span>
+
+                <input type="time"
+                    id="expenseTime"
+                    required>
+
+            </label>
+
+        </div>
+
+
+        <label class="field">
+
+            <span>အသုံးစရိတ်အမျိုးအစား *</span>
+
+            <select id="category" required>
+
+                <option value="">
+                    ရွေးချယ်ပါ
+                </option>
+
+                <option>စာရွက်စာတမ်းစရိတ်</option>
+
+                <option>မိတ္တူ / Printing စရိတ်</option>
+
+                <option>သွားလာစရိတ်</option>
+
+                <option>ရုံးသုံးပစ္စည်း</option>
+
+                <option>ဝန်ထမ်းလစာ</option>
+
+                <option>ရုံးခန်းငှားရမ်းခ</option>
+
+                <option>မီတာခ</option>
+
+                <option>ရေဖိုး</option>
+
+                <option>ဖုန်းဘေလ်</option>
+
+                <option>Internet စရိတ်</option>
+
+                <option>စားသောက်စရိတ်</option>
+
+                <option>ပြုပြင်ထိန်းသိမ်းစရိတ်</option>
+
+                <option>အထွေထွေအသုံးစရိတ်</option>
+
+                <option value="other">
+                    အခြားအမျိုးအစား
+                </option>
+
+            </select>
+
+        </label>
+
+
+        <label class="field"
+            id="otherCategoryArea"
+            hidden>
+
+            <span>အမျိုးအစားအမည် *</span>
+
+            <input id="otherCategory"
+                maxlength="100"
+                placeholder="အမျိုးအစား ရေးပါ">
+
+        </label>
+
+
+        <label class="field">
+
+            <span>အသုံးစရိတ်အကြောင်းအရာ *</span>
+
+            <input id="expenseTitle"
+                maxlength="200"
+                placeholder="ဥပမာ - A4 စာရွက်ဝယ်ယူခြင်း"
+                required>
+
+        </label>
+
+
+        <label class="field">
+
+            <span>ကုန်ကျငွေ (ကျပ်) *</span>
+
+            <input type="text"
+                inputmode="numeric"
+                id="amount"
+                class="amount-input"
+                placeholder="0"
+                required>
+
+        </label>
+
+
+        <label class="field">
+
+            <span>ငွေပေးချေမှုအမျိုးအစား</span>
+
+            <select id="paymentMethod">
+
+                <option>Cash</option>
+
+                <option>KBZPay</option>
+
+                <option>WavePay</option>
+
+                <option>AYA Pay</option>
+
+                <option>Bank Transfer</option>
+
+                <option>အခြား</option>
+
+            </select>
+
+        </label>
+
+
+        <label class="field">
+
+            <span>မှတ်ချက်</span>
+
+            <textarea id="expenseNote"
+                maxlength="1000"
+                placeholder="အသေးစိတ် မှတ်ချက်..."></textarea>
+
+        </label>
+
+
+        <!-- RECEIPT PHOTO -->
+
+        <div class="photo-area">
+
+            <label for="receiptInput"
+                class="photo-label">
+
+                📷 ဘောင်ချာဓာတ်ပုံ ထည့်ရန်
+
+            </label>
+
+            <input type="file"
+                id="receiptInput"
+                accept="image/*"
+                hidden>
+
+            <img id="receiptPreview"
+                alt="ဘောင်ချာဓာတ်ပုံ"
+                hidden>
+
+            <button type="button"
+                id="removeReceipt"
+                class="remove-photo"
+                hidden>
+
+                ဓာတ်ပုံဖယ်ရှားရန်
+
+            </button>
+
+            <div id="photoStatus" class="note">
+                JPG / PNG ဓာတ်ပုံ ရွေးနိုင်ပါသည်။
+            </div>
+
+        </div>
+
+
+        <button type="button"
+            id="cancelEdit"
+            class="cancel-edit"
+            hidden>
+
+            ပြင်ဆင်မှု ပယ်ဖျက်မည်
+
+        </button>
+
+    </form>
+
+</section>
+
+
+<!-- EXPENSE RECORDS -->
+
+<section id="listCard" class="card">
+
+    <div class="heading">
+
+        <h2>အသုံးစရိတ်စာရင်းများ</h2>
+
+        <small>EXPENSE RECORDS</small>
+
+    </div>
+
+
+    <!-- SEARCH BOX -->
+
+    <div class="search-box">
+
+        <span data-icon="search"></span>
+
+        <input type="search"
+            id="searchInput"
+            placeholder="အကြောင်းအရာ / ငွေပမာဏ ရှာရန်...">
+
+        <button id="clearSearch" hidden>
+            ×
+        </button>
+
+    </div>
+
+
+    <!-- FILTERS -->
+
+    <div class="filters">
+
+        <button class="filter-btn active"
+            data-filter="today">
+            ယနေ့
+        </button>
+
+        <button class="filter-btn"
+            data-filter="week">
+            ယခုအပတ်
+        </button>
+
+        <button class="filter-btn"
+            data-filter="month">
+            ယခုလ
+        </button>
+
+        <button class="filter-btn"
+            data-filter="all">
+            အားလုံး
+        </button>
+
+        <button class="filter-btn"
+            data-filter="custom">
+            ရက်စွဲရွေးရန်
+        </button>
+
+    </div>
+
+
+    <div id="customDateArea"
+        class="grid-two"
+        hidden>
+
+        <label class="field">
+
+            <span>စတင်ရက်စွဲ</span>
+
+            <input type="date"
+                id="filterStart">
+
+        </label>
+
+        <label class="field">
+
+            <span>ပြီးဆုံးရက်စွဲ</span>
+
+            <input type="date"
+                id="filterEnd">
+
+        </label>
+
+    </div>
+
+
+    <!-- LIST TOTAL -->
+
+    <div class="list-summary">
+
+        <span id="recordCount">
+            0 စောင်
+        </span>
+
+        <span id="filteredTotal">
+            0 ကျပ်
+        </span>
+
+    </div>
+
+    <div id="expenseList"></div>
+
+    <div id="emptyMessage" class="empty">
+
+        စာရင်းများ ရယူနေပါသည်...
+
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- FIXED SAVE BUTTON -->
+
+<div class="bottom-bar">
+
+    <div id="statusMessage" hidden></div>
+
+    <div class="bottom-inner">
+
+        <div class="bottom-info">
+
+            <small>ကုန်ကျငွေ</small>
+
+            <strong id="bottomAmount">
+                0 ကျပ်
+            </strong>
+
+        </div>
+
+        <button type="submit"
+            form="expenseForm"
+            id="saveButton"
+            class="save-btn"
+            disabled>
+
+            ✓ သိမ်းဆည်းမည်
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- EXPENSE DETAIL MODAL -->
+
+<div id="detailModal"
+    class="overlay"
+    hidden>
+
+    <div class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="အသုံးစရိတ်အသေးစိတ်">
+
+        <div class="modal-heading">
+
+            <h3>အသုံးစရိတ် အသေးစိတ်</h3>
+
+            <button id="closeDetail"
+                class="close-btn">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div id="detailContent"></div>
+
+        <img id="detailReceipt"
+            alt="ဘောင်ချာ"
+            hidden>
+
+        <div class="grid-two modal-actions">
+
+            <button id="detailEdit"
+                class="modal-edit">
+
+                ✎ ပြင်ဆင်ရန်
+
+            </button>
+
+            <button id="detailDelete"
+                class="modal-delete">
+
+                ဖျက်ရန်
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<div id="toast"
+    class="toast"
+    role="status"
+    hidden>
+</div>
+
+
+<script type="module">
+
+/* FIREBASE IMPORT */
+
+import {
+
+    auth,
+    db,
+    isAdmin,
+    requireLogin
+
+} from "./firebase.js";
+
+
+import {
+
+    ref,
+    push,
+    set,
+    remove,
+    runTransaction,
+    onValue,
+    serverTimestamp
+
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+
+const $ = id => document.getElementById(id);
+
+const EXPENSE_PATH = "sak_office/expenses";
+
+
+/* VARIABLES */
+
+let expenses = [];
+
+let connected = false;
+
+let dataLoaded = false;
+
+let dataError = false;
+
+let saving = false;
+
+let deleting = false;
+
+let photoProcessing = false;
+
+let receiptData = "";
+
+let editId = "";
+
+let selectedId = "";
+
+let currentFilter = "today";
+
+let dirty = false;
+
+let unsubscribeExpenses = null;
+
+
+/* SVG ICONS */
+
+const icons = {
+
+    receipt:
+        '<path d="M5 3l3 2 4-2 4 2 3-2v18l-3-2-4 2-4-2-3 2zM9 9h6M9 13h6"/>',
+
+    calendar:
+        '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4M17 3v4M3 10h18"/>',
+
+    chart:
+        '<path d="M3 3v18h19M7 17v-5M12 17V8M17 17V4"/>',
+
+    search:
+        '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
+
+    edit:
+        '<path d="m15 5 4 4M4 20l4-1L21 6l-4-4L4 15z"/>',
+
+    trash:
+        '<path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>'
+
+};
+
+
+function icon(name,size=23) {
+
+    return `<svg
+        viewBox="0 0 24 24"
+        width="${size}"
+        height="${size}"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="1.8"
+        aria-hidden="true">
+
+        ${icons[name] || ""}
+
+    </svg>`;
+
+}
+
+
+document.querySelectorAll("[data-icon]")
+.forEach(element=>{
+
+    element.innerHTML =
+        icon(element.dataset.icon);
+
+});
+
+
+/* MYANMAR DATE AND TIME */
+
+function myanmarNow() {
+
+    return new Date(
+        Date.now() + 390 * 60000
+    ).toISOString();
+
+}
+
+
+function todayString() {
+
+    return myanmarNow().slice(0,10);
+
+}
+
+
+function currentTime() {
+
+    return myanmarNow().slice(11,16);
+
+}
+
+
+function addDays(dateString,days) {
+
+    const date = new Date(
+        dateString+"T00:00:00Z"
+    );
+
+    date.setUTCDate(
+        date.getUTCDate()+days
+    );
+
+    return date.toISOString().slice(0,10);
+
+}
+
+
+function weekRange() {
+
+    const today = todayString();
+
+    const date = new Date(
+        today+"T00:00:00Z"
+    );
+
+    const day = date.getUTCDay();
+
+    const offset = (day+6)%7;
+
+    const start = addDays(today,-offset);
+
+    return {
+
+        start:start,
+
+        end:addDays(start,6)
+
+    };
+
+}
+
+
+function setCurrentDateTime() {
+
+    $("expenseDate").value = todayString();
+
+    $("expenseTime").value = currentTime();
+
+}
+
+
+setCurrentDateTime();
+
+$("filterStart").value = todayString();
+
+$("filterEnd").value = todayString();
+
+
+/* HEADER HEIGHT */
+
+function updateHeaderSize() {
+
+    const header =
+        document.querySelector(".header");
+
+    const height = header.offsetHeight;
+
+    if(height > 0) {
+
+        $("container").style.paddingTop =
+            (height+14)+"px";
+
+        document.documentElement.style
+            .scrollPaddingTop =
+            (height+14)+"px";
+
+    }
+
+}
+
+window.addEventListener(
+    "resize",updateHeaderSize
+);
+
+
+/* MONEY FORMAT */
+
+function money(value) {
+
+    const amount = Number(value);
+
+    return (
+        Number.isFinite(amount) ? amount : 0
+    ).toLocaleString("en-US");
+
+}
+
+
+function normalize(value) {
+
+    return String(value ?? "")
+
+        .normalize("NFC")
+
+        .toLowerCase()
+
+        .replace(/[၀-၉]/g,d=>
+
+            String("၀၁၂၃၄၅၆၇၈၉".indexOf(d))
+
+        )
+
+        .replace(/[\u200B-\u200D\uFEFF]/g,"")
+
+        .replace(/\s+/g," ")
+
+        .trim();
+
+}
+
+
+function amountValue() {
+
+    const value = normalize(
+        $("amount").value
+    ).replace(/,/g,"");
+
+    if(!/^\d+$/.test(value)) {
+        return 0;
+    }
+
+    return Number(value);
+
+}
+
+
+$("amount").addEventListener(
+    "input",
+    function() {
+
+        const digits = normalize(this.value)
+            .replace(/[^0-9]/g,"")
+            .slice(0,12);
+
+        this.value = digits
+            ? money(Number(digits))
+            : "";
+
+        $("bottomAmount").textContent =
+            money(amountValue())+" ကျပ်";
+
+    }
+);
+
+
+/* TOAST */
+
+let toastTimer;
+
+function showToast(message) {
+
+    $("toast").textContent = message;
+
+    $("toast").hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(()=>{
+
+        $("toast").hidden = true;
+
+    },3000);
+
+}
+
+
+/* CUSTOM CATEGORY */
+
+function updateCategory() {
+
+    const other =
+        $("category").value === "other";
+
+    $("otherCategoryArea").hidden = !other;
+
+    $("otherCategory").required = other;
+
+}
+
+
+$("category").onchange = updateCategory;
+
+
+/* FORM CHANGES */
+
+$("expenseForm").addEventListener(
+    "input",()=>{
+
+        dirty = true;
+
+    }
+);
+
+$("expenseForm").addEventListener(
+    "change",()=>{
+
+        dirty = true;
+
+    }
+);
+
+
+/* PHOTO VALIDATION */
+
+function validPhoto(photo) {
+
+    return typeof photo === "string" &&
+
+        /^data:image\/(jpeg|png|webp);base64,/i
+            .test(photo);
+
+}
+
+
+function displayPhoto() {
+
+    const hasPhoto = validPhoto(receiptData);
+
+    $("receiptPreview").hidden = !hasPhoto;
+
+    $("removeReceipt").hidden = !hasPhoto;
+
+    if(hasPhoto) {
+
+        $("receiptPreview").src = receiptData;
+
+    } else {
+
+        $("receiptPreview")
+            .removeAttribute("src");
+
+    }
+
+}
+
+
+/* COMPRESS RECEIPT PHOTO */
+
+function compressPhoto(file) {
+
+    return new Promise((resolve,reject)=>{
+
+        const url = URL.createObjectURL(file);
+
+        const img = new Image();
+
+        img.onload = function() {
+
+            try {
+
+                const scale = Math.min(
+
+                    1,
+
+                    1000 / Math.max(
+                        img.width,img.height
+                    )
+
+                );
+
+                const canvas =
+                    document.createElement("canvas");
+
+                canvas.width = Math.max(
+                    1,
+                    Math.round(img.width*scale)
+                );
+
+                canvas.height = Math.max(
+                    1,
+                    Math.round(img.height*scale)
+                );
+
+                const ctx =
+                    canvas.getContext("2d");
+
+                ctx.fillStyle = "#FFFFFF";
+
+                ctx.fillRect(
+                    0,0,
+                    canvas.width,
+                    canvas.height
+                );
+
+                ctx.drawImage(
+                    img,0,0,
+                    canvas.width,
+                    canvas.height
+                );
+
+                let result = canvas.toDataURL(
+                    "image/jpeg",0.7
+                );
+
+                if(result.length > 500000) {
+
+                    result = canvas.toDataURL(
+                        "image/jpeg",0.4
+                    );
+
+                }
+
+                if(result.length > 500000) {
+
+                    throw new Error(
+                        "Photo too large"
+                    );
+
+                }
+
+                resolve(result);
+
+            } catch(error) {
+
+                reject(error);
+
+            } finally {
+
+                URL.revokeObjectURL(url);
+
+            }
+
+        };
+
+        img.onerror = function() {
+
+            URL.revokeObjectURL(url);
+
+            reject(new Error("Invalid photo"));
+
+        };
+
+        img.src = url;
+
+    });
+
+}
+
+
+/* CHOOSE RECEIPT */
+
+$("receiptInput").onchange =
+async function() {
+
+    const file = this.files[0];
+
+    if(!file || saving || photoProcessing) {
+        return;
+    }
+
+    if(
+        !file.type.startsWith("image/") ||
+        file.size > 20*1024*1024
+    ) {
+
+        alert("20 MB အောက် ဓာတ်ပုံရွေးပါ။");
+
+        this.value = "";
+
+        return;
+
+    }
+
+    photoProcessing = true;
+
+    updateSaveButton();
+
+    $("photoStatus").textContent =
+        "ဓာတ်ပုံ ပြင်ဆင်နေပါသည်...";
+
+    try {
+
+        receiptData = await compressPhoto(file);
+
+        displayPhoto();
+
+        dirty = true;
+
+        $("photoStatus").textContent =
+            "✓ ဓာတ်ပုံ အဆင်သင့်ဖြစ်ပါပြီ။";
+
+    } catch(error) {
+
+        $("photoStatus").textContent =
+            "ဓာတ်ပုံဖတ်၍မရပါ။ မူလပုံကို ဆက်ထားပါမည်။";
+
+    } finally {
+
+        photoProcessing = false;
+
+        this.value = "";
+
+        updateSaveButton();
+
+    }
+
+};
+
+
+/* REMOVE RECEIPT */
+
+$("removeReceipt").onclick = ()=>{
+
+    if(saving || photoProcessing) return;
+
+    if(!confirm("ဘောင်ချာဓာတ်ပုံ ဖယ်ရှားမည်လား။")) {
+        return;
+    }
+
+    receiptData = "";
+
+    dirty = true;
+
+    displayPhoto();
+
+    $("photoStatus").textContent =
+        "ဓာတ်ပုံ ဖယ်ရှားထားပါသည်။";
+
+};
+
+
+/* FIREBASE CONNECTION */
+
+function updateSaveButton() {
+
+    $("saveButton").disabled =
+
+        saving ||
+
+        deleting ||
+
+        photoProcessing ||
+
+        !connected ||
+
+        !isAdmin(auth.currentUser);
+
+    $("receiptInput").disabled =
+        saving || photoProcessing;
+
+    $("removeReceipt").disabled =
+        saving || photoProcessing;
+
+}
+
+
+onValue(
+
+    ref(db,".info/connected"),
+
+    snapshot=>{
+
+        connected = snapshot.val() === true;
+
+        $("firebaseDot").classList.toggle(
+            "online",connected
+        );
+
+        $("firebaseStatus").textContent =
+            connected
+
+            ? "Firebase Online • Connected"
+
+            : "Firebase Offline";
+
+        updateSaveButton();
+
+    }
+
+);
+
+
+/* SECURE DATABASE REFERENCE */
+
+function expenseRef(id) {
+
+    if(
+        typeof id !== "string" ||
+        !/^[A-Za-z0-9_-]+$/.test(id)
+    ) {
+
+        throw new Error("Invalid Expense ID");
+
+    }
+
+    return ref(db,EXPENSE_PATH+"/"+id);
+
+}
+
+
+/* FORM STATUS */
+
+function showStatus(message,error=false) {
+
+    $("statusMessage").hidden = false;
+
+    $("statusMessage").textContent = message;
+
+    $("statusMessage").style.color =
+        error ? "#FCA5A5" : "#FFFFFF";
+
+}
+
+
+/* LOCK FORM WHILE SAVING */
+
+function lockForm(locked) {
+
+    $("expenseForm")
+    .querySelectorAll("input,select,textarea,button")
+    .forEach(element=>{
+
+        element.disabled = locked;
+
+    });
+
+    $("btnBack").disabled = locked;
+
+    updateSaveButton();
+
+}
+
+
+/* RESET FORM */
+
+function resetForm() {
+
+    $("expenseForm").reset();
+
+    editId = "";
+
+    receiptData = "";
+
+    setCurrentDateTime();
+
+    updateCategory();
+
+    displayPhoto();
+
+    $("formTitle").textContent =
+        "အသုံးစရိတ်အသစ် ထည့်ရန်";
+
+    $("editBanner").hidden = true;
+
+    $("cancelEdit").hidden = true;
+
+    $("saveButton").textContent =
+        "✓ သိမ်းဆည်းမည်";
+
+    $("bottomAmount").textContent =
+        "0 ကျပ်";
+
+    $("photoStatus").textContent =
+        "JPG / PNG ဓာတ်ပုံ ရွေးနိုင်ပါသည်။";
+
+    $("statusMessage").hidden = true;
+
+    dirty = false;
+
+    updateSaveButton();
+
+}
+
+
+/* SAVE EXPENSE */
+
+$("expenseForm").addEventListener(
+    "submit",
+    async function(event) {
+
+        event.preventDefault();
+
+        if(
+            saving ||
+            deleting ||
+            photoProcessing
+        ) return;
+
+        if(!isAdmin(auth.currentUser)) {
+
+            window.location.replace("login.html");
+
+            return;
+
+        }
+
+        if(!connected) {
+
+            alert("Internet Connection ပြန်စစ်ပါ။");
+
+            return;
+
+        }
+
+        const amount = amountValue();
+
+        const title =
+            $("expenseTitle").value.trim();
+
+        const date =
+            $("expenseDate").value;
+
+        const time =
+            $("expenseTime").value;
+
+        const category =
+            $("category").value === "other"
+
+            ? $("otherCategory").value.trim()
+
+            : $("category").value;
+
+        if(
+            !title ||
+            !date ||
+            !time ||
+            !category
+        ) {
+
+            alert(
+                "လိုအပ်သော အချက်အလက်များ ဖြည့်ပါ။"
+            );
+
+            return;
+
+        }
+
+        if(
+            !Number.isSafeInteger(amount) ||
+            amount <= 0 ||
+            amount > 999999999999
+        ) {
+
+            alert(
+                "ကုန်ကျငွေ မှန်ကန်စွာ ဖြည့်ပါ။"
+            );
+
+            $("amount").focus();
+
+            return;
+
+        }
+
+        if(date > todayString()) {
+
+            alert(
+                "အနာဂတ်ရက်စွဲကို အသုံးစရိတ်အဖြစ် မသိမ်းနိုင်ပါ။"
+            );
+
+            return;
+
+        }
+
+        const uid = auth.currentUser.uid;
+
+        const data = {
+
+            type:"expense",
+
+            title:title,
+
+            category:category,
+
+            amount:amount,
+
+            date:date,
+
+            time:time,
+
+            paymentMethod:
+                $("paymentMethod").value,
+
+            note:
+                $("expenseNote").value.trim(),
+
+            receipt:receiptData,
+
+            updatedAt:serverTimestamp(),
+
+            updatedBy:uid
+
+        };
+
+        const updating = !!editId;
+
+        saving = true;
+
+        lockForm(true);
+
+        $("saveButton").textContent =
+            "သိမ်းဆည်းနေပါသည်...";
+
+        showStatus(
+            "Firebase သို့ ပေးပို့နေပါသည်..."
+        );
+
+        try {
+
+            if(updating) {
+
+                const target = expenseRef(editId);
+
+                const result =
+                    await runTransaction(
+
+                        target,
+
+                        current=>{
+
+                            if(current === null) {
+                                return null;
+                            }
+
+                            return {
+
+                                ...current,
+
+                                ...data,
+
+                                id:editId
+
+                            };
+
+                        },
+
+                        {applyLocally:false}
+
+                    );
+
+                if(
+                    !result.committed ||
+                    !result.snapshot.exists()
+                ) {
+
+                    throw new Error(
+                        "မူလစာရင်း မရှိတော့ပါ။"
+                    );
+
+                }
+
+            } else {
+
+                const target = push(
+                    ref(db,EXPENSE_PATH)
+                );
+
+                await set(target,{
+
+                    ...data,
+
+                    id:target.key,
+
+                    createdAt:serverTimestamp(),
+
+                    createdBy:uid
+
+                });
+
+            }
+
+            resetForm();
+
+            showToast(
+
+                updating
+
+                ? "✓ ပြင်ဆင်ပြီးပါပြီ။"
+
+                : "✓ အသုံးစရိတ် သိမ်းဆည်းပြီးပါပြီ။"
+
+            );
+
+            currentFilter = "custom";
+
+            $("filterStart").value = date;
+
+            $("filterEnd").value = date;
+
+            $("searchInput").value = "";
+
+            updateFilters();
+
+            renderAll();
+
+        } catch(error) {
+
+            showStatus(
+
+                "သိမ်းဆည်း၍မရပါ။ "+error.message,
+
+                true
+
+            );
+
+        } finally {
+
+            saving = false;
+
+            lockForm(false);
+
+            $("saveButton").textContent =
+                editId
+
+                ? "✓ ပြင်ဆင်ချက် သိမ်းမည်"
+
+                : "✓ သိမ်းဆည်းမည်";
+
+        }
+
+    }
+);
+
+
+/* SUM EXPENSES */
+
+function sumRecords(records) {
+
+    return records.reduce((total,item)=>{
+
+        const value = Number(item.amount);
+
+        return total + (
+
+            Number.isFinite(value) && value > 0
+
+            ? value
+
+            : 0
+
+        );
+
+    },0);
+
+}
+
+
+/* SUMMARY CALCULATION */
+
+function renderSummary() {
+
+    if(!dataLoaded) {
+
+        $("todayTotal").textContent = "—";
+
+        $("weekTotal").textContent = "—";
+
+        $("monthTotal").textContent = "—";
+
+        $("todayCount").textContent =
+            dataError
+            ? "စာရင်းဖတ်၍မရပါ။"
+            : "စာရင်းများ ရယူနေပါသည်...";
+
+        return;
+
+    }
+
+    const today = todayString();
+
+    const range = weekRange();
+
+    const month = today.slice(0,7);
+
+    const todayItems = expenses.filter(
+        item=>item.date === today
+    );
+
+    const weekItems = expenses.filter(
+
+        item=>item.date >= range.start &&
+
+              item.date <= range.end
+
+    );
+
+    const monthItems = expenses.filter(
+
+        item=>String(item.date || "")
+            .startsWith(month)
+
+    );
+
+    $("todayTotal").textContent =
+        money(sumRecords(todayItems))+" ကျပ်";
+
+    $("todayCount").textContent =
+        todayItems.length+" စောင်";
+
+    $("weekTotal").textContent =
+        money(sumRecords(weekItems))+" Ks";
+
+    $("monthTotal").textContent =
+        money(sumRecords(monthItems))+" Ks";
+
+}
+
+
+/* FILTER RECORDS */
+
+function getFilteredExpenses() {
+
+    const today = todayString();
+
+    const range = weekRange();
+
+    const month = today.slice(0,7);
+
+    const search = normalize(
+        $("searchInput").value
+    ).replace(/,/g,"");
+
+    return expenses.filter(item=>{
+
+        const date = String(item.date || "");
+
+        let matchesDate = true;
+
+        if(currentFilter === "today") {
+
+            matchesDate = date === today;
+
+        } else if(currentFilter === "week") {
+
+            matchesDate =
+
+                date >= range.start &&
+
+                date <= range.end;
+
+        } else if(currentFilter === "month") {
+
+            matchesDate = date.startsWith(month);
+
+        } else if(currentFilter === "custom") {
+
+            const start = $("filterStart").value;
+
+            const end = $("filterEnd").value;
+
+            matchesDate =
+
+                (!start || date >= start) &&
+
+                (!end || date <= end);
+
+        }
+
+        const searchable = normalize([
+
+            item.title,
+
+            item.category,
+
+            item.amount,
+
+            item.note,
+
+            item.paymentMethod,
+
+            item.date
+
+        ].join(" ")).replace(/,/g,"");
+
+        return matchesDate &&
+
+            searchable.includes(search);
+
+    });
+
+}
+
+
+/* FILTER BUTTONS */
+
+function updateFilters() {
+
+    document.querySelectorAll("[data-filter]")
+    .forEach(button=>{
+
+        button.classList.toggle(
+
+            "active",
+
+            button.dataset.filter ===
+                currentFilter
+
+        );
+
+    });
+
+    $("customDateArea").hidden =
+        currentFilter !== "custom";
+
+}
+
+
+document.querySelectorAll("[data-filter]")
+.forEach(button=>{
+
+    button.onclick = ()=>{
+
+        currentFilter = button.dataset.filter;
+
+        updateFilters();
+
+        renderList();
+
+    };
+
+});
+
+
+$("filterStart").onchange = renderList;
+
+$("filterEnd").onchange = renderList;
+
+
+/* LIVE SEARCH */
+
+function searchChanged() {
+
+    $("clearSearch").hidden =
+        !$("searchInput").value;
+
+    renderList();
+
+}
+
+
+$("searchInput").addEventListener(
+    "input",searchChanged
+);
+
+$("searchInput").addEventListener(
+    "compositionend",searchChanged
+);
+
+
+$("clearSearch").onclick = ()=>{
+
+    $("searchInput").value = "";
+
+    searchChanged();
+
+};
+
+
+/* SAFE TEXT ELEMENT */
+
+function textElement(tag,className,text) {
+
+    const element =
+        document.createElement(tag);
+
+    element.className = className;
+
+    element.textContent = String(text ?? "");
+
+    return element;
+
+}
+
+
+/* CREATE EXPENSE CARD */
+
+function createExpenseItem(item) {
+
+    const card =
+        document.createElement("div");
+
+    card.className = "expense-item";
+
+    const receiptIcon =
+        document.createElement("div");
+
+    receiptIcon.className = "expense-icon";
+
+    receiptIcon.innerHTML =
+        icon("receipt",24);
+
+    const info =
+        document.createElement("div");
+
+    info.className = "expense-info";
+
+    info.append(
+
+        textElement(
+
+            "div",
+            "expense-title",
+            item.title
+
+        ),
+
+        textElement(
+
+            "div",
+            "expense-category",
+            item.category || "အခြား"
+
+        ),
+
+        textElement(
+
+            "div",
+            "expense-amount",
+            money(item.amount)+" Ks"
+
+        ),
+
+        textElement(
+
+            "div",
+            "expense-date",
+
+            (item.date || "")+" • "+
+            (item.time || "")+" • "+
+            (item.paymentMethod || "")
+
+        )
+
+    );
+
+    info.onclick = ()=>{
+
+        showDetail(item.id);
+
+    };
+
+    const actions =
+        document.createElement("div");
+
+    actions.className = "item-actions";
+
+    const editButton =
+        document.createElement("button");
+
+    editButton.type = "button";
+
+    editButton.className = "icon-btn";
+
+    editButton.innerHTML = icon("edit",17);
+
+    editButton.setAttribute(
+        "aria-label","ပြင်ဆင်ရန်"
+    );
+
+    editButton.onclick = ()=>{
+
+        editExpense(item.id);
+
+    };
+
+    const deleteButton =
+        document.createElement("button");
+
+    deleteButton.type = "button";
+
+    deleteButton.className =
+        "icon-btn delete-btn";
+
+    deleteButton.innerHTML = icon("trash",17);
+
+    deleteButton.setAttribute(
+        "aria-label","ဖျက်ရန်"
+    );
+
+    deleteButton.onclick = ()=>{
+
+        deleteExpense(item.id);
+
+    };
+
+    editButton.disabled = saving || deleting;
+
+    deleteButton.disabled = saving || deleting;
+
+    actions.append(
+        editButton,deleteButton
+    );
+
+    card.append(
+        receiptIcon,info,actions
+    );
+
+    return card;
+
+}
+
+
+/* RENDER EXPENSE LIST */
+
+function renderList() {
+
+    const container = $("expenseList");
+
+    container.textContent = "";
+
+    $("emptyMessage").hidden = false;
+
+    if(dataError || !dataLoaded) {
+
+        $("recordCount").textContent = "—";
+
+        $("filteredTotal").textContent = "—";
+
+        $("emptyMessage").textContent =
+            dataError
+
+            ? "Firebase စာရင်း ဖတ်၍မရပါ။"
+
+            : "စာရင်းများ ရယူနေပါသည်...";
+
+        return;
+
+    }
+
+    if(
+        currentFilter === "custom" &&
+        $("filterStart").value &&
+        $("filterEnd").value &&
+        $("filterStart").value > $("filterEnd").value
+    ) {
+
+        $("recordCount").textContent = "—";
+
+        $("filteredTotal").textContent = "—";
+
+        $("emptyMessage").textContent =
+            "စတင်ရက်နှင့် ပြီးဆုံးရက် ပြန်စစ်ပါ။";
+
+        return;
+
+    }
+
+    const records = getFilteredExpenses();
+
+    $("recordCount").textContent =
+        records.length+" စောင်";
+
+    $("filteredTotal").textContent =
+        money(sumRecords(records))+" ကျပ်";
+
+    if(!records.length) {
+
+        $("emptyMessage").textContent =
+            "အသုံးစရိတ်စာရင်း မတွေ့ပါ။";
+
+        return;
+
+    }
+
+    $("emptyMessage").hidden = true;
+
+    const fragment =
+        document.createDocumentFragment();
+
+    records.forEach(item=>{
+
+        fragment.appendChild(
+            createExpenseItem(item)
+        );
+
+    });
+
+    container.appendChild(fragment);
+
+}
+
+
+function renderAll() {
+
+    renderSummary();
+
+    renderList();
+
+}
+
+
+/* EDIT EXPENSE */
+
+function editExpense(id) {
+
+    if(
+        saving ||
+        deleting ||
+        photoProcessing ||
+        !isAdmin(auth.currentUser)
+    ) return;
+
+    const item = expenses.find(
+        record=>record.id === id
+    );
+
+    if(!item) {
+
+        showToast("စာရင်းမရှိတော့ပါ။");
+
+        return;
+
+    }
+
+    if(dirty && !confirm(
+
+        "မသိမ်းရသေးသော အချက်အလက်များကို ပယ်ဖျက်ပြီး ပြင်ဆင်မည်လား။"
+
+    )) {
+
+        return;
+
+    }
+
+    closeDetail();
+
+    editId = item.id;
+
+    $("expenseDate").value = item.date || "";
+
+    $("expenseTime").value = item.time || "";
+
+    $("expenseTitle").value = item.title || "";
+
+    $("amount").value = money(item.amount);
+
+    $("expenseNote").value = item.note || "";
+
+    const categories = Array.from(
+        $("category").options
+    ).map(option=>option.value);
+
+    if(
+        categories.includes(item.category) &&
+        item.category !== "other"
+    ) {
+
+        $("category").value = item.category;
+
+        $("otherCategory").value = "";
+
+    } else {
+
+        $("category").value = "other";
+
+        $("otherCategory").value =
+            item.category || "";
+
+    }
+
+    updateCategory();
+
+    const method = item.paymentMethod || "Cash";
+
+    if(!Array.from($("paymentMethod").options)
+        .some(option=>option.value === method)) {
+
+        const option =
+            document.createElement("option");
+
+        option.value = method;
+
+        option.textContent = method;
+
+        $("paymentMethod").appendChild(option);
+
+    }
+
+    $("paymentMethod").value = method;
+
+    receiptData = item.receipt || "";
+
+    displayPhoto();
+
+    $("photoStatus").textContent =
+        receiptData
+
+        ? "မူလဘောင်ချာဓာတ်ပုံ"
+
+        : "ဘောင်ချာဓာတ်ပုံ မရှိပါ။";
+
+    $("formTitle").textContent =
+        "အသုံးစရိတ် ပြင်ဆင်ရန်";
+
+    $("editBanner").hidden = false;
+
+    $("cancelEdit").hidden = false;
+
+    $("saveButton").textContent =
+        "✓ ပြင်ဆင်ချက် သိမ်းမည်";
+
+    $("bottomAmount").textContent =
+        money(item.amount)+" ကျပ်";
+
+    $("statusMessage").hidden = true;
+
+    dirty = false;
+
+    updateSaveButton();
+
+    $("formCard").scrollIntoView({
+
+        behavior:"smooth",
+
+        block:"start"
+
+    });
+
+}
+
+
+/* CANCEL EDIT */
+
+$("cancelEdit").onclick = ()=>{
+
+    if(saving || photoProcessing) return;
+
+    if(dirty && !confirm(
+        "ပြင်ဆင်ချက်များ ပယ်ဖျက်မည်လား။"
+    )) {
+
+        return;
+
+    }
+
+    resetForm();
+
+    showToast("ပြင်ဆင်မှု ပယ်ဖျက်ပြီးပါပြီ။");
+
+};
+
+
+/* EXPENSE DETAIL */
+
+function addDetail(label,value) {
+
+    const row =
+        document.createElement("div");
+
+    row.className = "detail-row";
+
+    row.append(
+
+        textElement("small","",label),
+
+        textElement(
+
+            "strong","",
+
+            value === "" || value == null
+
+            ? "—"
+
+            : value
+
+        )
+
+    );
+
+    $("detailContent").appendChild(row);
+
+}
+
+
+function showDetail(id) {
+
+    if(!isAdmin(auth.currentUser)) return;
+
+    const item = expenses.find(
+        record=>record.id === id
+    );
+
+    if(!item) return;
+
+    selectedId = item.id;
+
+    $("detailContent").textContent = "";
+
+    addDetail("အကြောင်းအရာ",item.title);
+
+    addDetail("အမျိုးအစား",item.category);
+
+    addDetail(
+        "ကုန်ကျငွေ",
+        money(item.amount)+" ကျပ်"
+    );
+
+    addDetail("ရက်စွဲ",item.date);
+
+    addDetail("အချိန်",item.time);
+
+    addDetail(
+        "ငွေပေးချေမှု",
+        item.paymentMethod
+    );
+
+    addDetail("မှတ်ချက်",item.note);
+
+    $("detailReceipt").hidden = true;
+
+    $("detailReceipt").removeAttribute("src");
+
+    if(validPhoto(item.receipt)) {
+
+        $("detailReceipt").src = item.receipt;
+
+        $("detailReceipt").hidden = false;
+
+    }
+
+    $("detailModal").hidden = false;
+
+    document.body.style.overflow = "hidden";
+
+}
+
+
+function closeDetail() {
+
+    $("detailModal").hidden = true;
+
+    $("detailContent").textContent = "";
+
+    $("detailReceipt").removeAttribute("src");
+
+    selectedId = "";
+
+    document.body.style.overflow = "";
+
+}
+
+
+$("closeDetail").onclick = closeDetail;
+
+$("detailEdit").onclick = ()=>{
+
+    editExpense(selectedId);
+
+};
+
+$("detailDelete").onclick = ()=>{
+
+    deleteExpense(selectedId);
+
+};
+
+
+/* DELETE EXPENSE */
+
+async function deleteExpense(id) {
+
+    if(saving || deleting || photoProcessing) {
+        return;
+    }
+
+    if(!isAdmin(auth.currentUser)) return;
+
+    if(!connected) {
+
+        alert("Internet Connection ပြန်စစ်ပါ။");
+
+        return;
+
+    }
+
+    const item = expenses.find(
+        record=>record.id === id
+    );
+
+    if(!item) return;
+
+    const confirmed = confirm(
+
+        item.title+"\n\n"+
+
+        money(item.amount)+" ကျပ်\n\n"+
+
+        "ဤအသုံးစရိတ်စာရင်းကို အပြီးတိုင် ဖျက်မည်လား။"
+
+    );
+
+    if(!confirmed) return;
+
+    deleting = true;
+
+    updateSaveButton();
+
+    renderList();
+
+    $("detailDelete").disabled = true;
+
+    $("detailEdit").disabled = true;
+
+    try {
+
+        await remove(expenseRef(id));
+
+        expenses = expenses.filter(
+            record=>record.id !== id
+        );
+
+        if(editId === id) {
+
+            resetForm();
+
+        }
+
+        closeDetail();
+
+        renderAll();
+
+        showToast(
+            "✓ အသုံးစရိတ်စာရင်း ဖျက်ပြီးပါပြီ။"
+        );
+
+    } catch(error) {
+
+        alert(
+            "ဖျက်၍မရပါ။ "+error.message
+        );
+
+    } finally {
+
+        deleting = false;
+
+        $("detailDelete").disabled = false;
+
+        $("detailEdit").disabled = false;
+
+        updateSaveButton();
+
+        renderList();
+
+    }
+
+}
+
+
+/* FIREBASE REALTIME DATABASE */
+
+requireLogin(user=>{
+
+    $("loadingPage").hidden = true;
+
+    $("protectedPage").hidden = false;
+
+    $("userEmail").textContent = user.email || "";
+
+    updateHeaderSize();
+
+    updateSaveButton();
+
+    if(unsubscribeExpenses) {
+
+        unsubscribeExpenses();
+
+    }
+
+    unsubscribeExpenses = onValue(
+
+        ref(db,EXPENSE_PATH),
+
+        snapshot=>{
+
+            const records = [];
+
+            snapshot.forEach(child=>{
+
+                const value = child.val();
+
+                if(
+                    value &&
+                    typeof value === "object"
+                ) {
+
+                    records.push({
+
+                        ...value,
+
+                        id:child.key
+
+                    });
+
+                }
+
+            });
+
+            records.sort((a,b)=>{
+
+                const first =
+                    String(a.date || "")+
+                    "T"+String(a.time || "");
+
+                const second =
+                    String(b.date || "")+
+                    "T"+String(b.time || "");
+
+                return second.localeCompare(first) ||
+
+                    Number(b.createdAt || 0) -
+
+                    Number(a.createdAt || 0);
+
+            });
+
+            expenses = records;
+
+            dataLoaded = true;
+
+            dataError = false;
+
+            renderAll();
+
+            if(
+                selectedId &&
+                !expenses.some(
+                    item=>item.id===selectedId
+                )
+            ) {
+
+                closeDetail();
+
+            }
+
+        },
+
+        error=>{
+
+            console.error(error);
+
+            expenses = [];
+
+            dataLoaded = false;
+
+            dataError = true;
+
+            closeDetail();
+
+            renderAll();
+
+            showToast(
+                "Firebase စာရင်းဖတ်၍မရပါ။"
+            );
+
+        }
+
+    );
+
+});
+
+
+/* BACK BUTTON */
+
+$("btnBack").onclick = ()=>{
+
+    if(saving || deleting || photoProcessing) {
+        return;
+    }
+
+    if(dirty && !confirm(
+
+        "မသိမ်းဆည်းရသေးသော အချက်အလက်များရှိပါသည်။ ပြန်သွားမည်လား။"
+
+    )) {
+
+        return;
+
+    }
+
+    dirty = false;
+
+    window.location.href = "main.html";
+
+};
+
+
+/* UNSAVED CHANGES */
+
+window.addEventListener(
+    "beforeunload",
+    event=>{
+
+        if(dirty && !saving) {
+
+            event.preventDefault();
+
+            event.returnValue = "";
+
+        }
+
+    }
+);
+
+
+/* UPDATE TOTALS AT MIDNIGHT */
+
+let lastDate = todayString();
+
+setInterval(()=>{
+
+    const date = todayString();
+
+    if(date !== lastDate) {
+
+        lastDate = date;
+
+        renderAll();
+
+    }
+
+},60000);
+
+
+/* INITIALIZE */
+
+updateCategory();
+
+updateFilters();
+
+displayPhoto();
+
+renderAll();
+
+</script>
+
+</body>
+</html>
