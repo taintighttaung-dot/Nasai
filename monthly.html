@@ -1,0 +1,4134 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>SAK Office - Monthly Report</title>
+
+<style>
+
+:root {
+    --blue:#2563EB;
+    --sky:#38BDF8;
+    --bg:#EFF7FF;
+    --text:#173354;
+    --muted:#64748B;
+    --border:#D8E8F6;
+    --green:#16A34A;
+    --red:#DC2626;
+}
+
+* {
+    box-sizing:border-box;
+    -webkit-tap-highlight-color:transparent;
+}
+
+body {
+    margin:0;
+    font-family:system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    font-size:14px;
+    line-height:1.8;
+}
+
+button,input {
+    font:inherit;
+}
+
+button {
+    cursor:pointer;
+}
+
+button:disabled {
+    opacity:.45;
+    cursor:not-allowed;
+}
+
+[hidden] {
+    display:none !important;
+}
+
+/* FIXED HEADER */
+
+.header {
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:150;
+    color:white;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    box-shadow:0 4px 15px #17335425;
+}
+
+.header-inner {
+    max-width:800px;
+    min-height:76px;
+    margin:auto;
+    padding:12px 15px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.back-btn {
+    width:44px;
+    height:44px;
+    flex-shrink:0;
+    border:1px solid #FFFFFF60;
+    border-radius:13px;
+    background:#FFFFFF25;
+    color:white;
+    font-size:27px;
+}
+
+.brand {
+    flex:1;
+    min-width:0;
+}
+
+.brand h1 {
+    margin:0;
+    font-size:18px;
+}
+
+.brand small {
+    color:#E0F2FE;
+    font-size:9px;
+    letter-spacing:.8px;
+}
+
+.header-icon {
+    font-size:34px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width:800px;
+    margin:auto;
+    padding:90px 13px 120px;
+}
+
+/* FIREBASE STATUS */
+
+.connection {
+    display:flex;
+    align-items:center;
+    gap:7px;
+    flex-wrap:wrap;
+    font-size:11px;
+    color:var(--muted);
+    margin-bottom:13px;
+}
+
+.dot {
+    width:9px;
+    height:9px;
+    border-radius:50%;
+    background:#94A3B8;
+}
+
+.dot.online {
+    background:#22C55E;
+    box-shadow:0 0 8px #22C55E80;
+}
+
+#userEmail {
+    margin-left:auto;
+    font-size:10px;
+    overflow-wrap:anywhere;
+}
+
+/* MONTH SELECTOR */
+
+.month-selector {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:14px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+
+.arrow-btn {
+    width:42px;
+    height:44px;
+    flex-shrink:0;
+    border:1px solid #BFDBFE;
+    background:#EFF6FF;
+    color:var(--blue);
+    border-radius:12px;
+    font-size:27px;
+}
+
+.month-info {
+    flex:1;
+    min-width:0;
+    text-align:center;
+}
+
+#monthTitle {
+    font-weight:bold;
+    font-size:16px;
+}
+
+#monthLabel {
+    font-size:10px;
+    color:var(--muted);
+}
+
+.date-controls {
+    display:flex;
+    gap:9px;
+    margin:11px 0 14px;
+}
+
+.date-controls input,
+.date-controls button {
+    flex:1;
+    min-width:0;
+    padding:10px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:11px;
+    color:var(--blue);
+    font-size:12px;
+}
+
+/* SUMMARY CARDS */
+
+.grid-two {
+    display:grid;
+    grid-template-columns:
+        repeat(2,minmax(0,1fr));
+    gap:11px;
+}
+
+.summary-card {
+    background:white;
+    border:1px solid var(--border);
+    border-radius:19px;
+    padding:16px;
+    box-shadow:0 5px 14px #2563EB0D;
+}
+
+.sticker {
+    width:58px;
+    height:58px;
+    border-radius:17px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:34px;
+    margin-bottom:12px;
+}
+
+.income-sticker {
+    background:#DCFCE7;
+}
+
+.expense-sticker {
+    background:#FEE2E2;
+}
+
+.blue-sticker {
+    background:#DBEAFE;
+}
+
+.summary-label {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.summary-value {
+    font-size:24px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+    line-height:1.5;
+}
+
+.green {
+    color:var(--green);
+}
+
+.red {
+    color:var(--red);
+}
+
+.blue {
+    color:var(--blue);
+}
+
+.small-text {
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* BALANCE CARD */
+
+.balance-card {
+    margin-top:13px;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    border-radius:22px;
+    padding:21px;
+    box-shadow:0 7px 22px #2563EB25;
+}
+
+.balance-card.negative {
+    background:linear-gradient(
+        125deg,#B91C1C,#EF4444
+    );
+}
+
+.balance-top {
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.balance-info {
+    flex:1;
+    min-width:0;
+}
+
+.balance-label {
+    font-size:12px;
+    color:#E0F2FE;
+}
+
+.balance-value {
+    font-size:29px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+
+.balance-icon {
+    width:64px;
+    height:64px;
+    flex-shrink:0;
+    background:#FFFFFF25;
+    border-radius:20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:37px;
+}
+
+#balanceStatus {
+    margin-top:8px;
+    font-size:11px;
+}
+
+/* GENERAL CARD */
+
+.card {
+    margin-top:15px;
+    padding:16px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:21px;
+    box-shadow:0 4px 15px #2563EB0D;
+}
+
+.heading {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:17px;
+}
+
+.heading-icon {
+    width:44px;
+    height:44px;
+    flex-shrink:0;
+    border-radius:13px;
+    background:#E0F2FE;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:27px;
+}
+
+.heading-text {
+    flex:1;
+    min-width:0;
+}
+
+.heading h2 {
+    margin:0;
+    font-size:14px;
+}
+
+.heading small {
+    display:block;
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:.5px;
+}
+
+/* BAR GRAPH */
+
+.chart-legend {
+    display:flex;
+    justify-content:center;
+    gap:22px;
+    font-size:11px;
+    margin-bottom:18px;
+}
+
+.legend-item {
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+
+.legend-color {
+    width:12px;
+    height:12px;
+    border-radius:4px;
+}
+
+.chart-layout {
+    display:flex;
+    height:220px;
+    gap:7px;
+}
+
+.chart-axis {
+    position:relative;
+    width:44px;
+    height:190px;
+    flex-shrink:0;
+}
+
+.axis-label {
+    position:absolute;
+    right:0;
+    transform:translateY(-50%);
+    font-size:9px;
+    color:var(--muted);
+    white-space:nowrap;
+}
+
+.chart-main {
+    flex:1;
+    min-width:0;
+    position:relative;
+}
+
+.chart-lines {
+    position:absolute;
+    top:0;
+    left:0;
+    right:0;
+    height:190px;
+}
+
+.chart-line {
+    position:absolute;
+    left:0;
+    right:0;
+    border-top:1px dashed #D8E8F6;
+}
+
+.chart-bars {
+    height:190px;
+    display:grid;
+    gap:6px;
+    position:relative;
+    z-index:2;
+}
+
+.bar-group {
+    position:relative;
+    height:190px;
+    display:flex;
+    justify-content:center;
+    align-items:flex-end;
+    gap:4px;
+    cursor:pointer;
+}
+
+.bar {
+    width:36%;
+    max-width:30px;
+    border-radius:6px 6px 0 0;
+    transition:height .3s ease;
+}
+
+.income-bar {
+    background:linear-gradient(
+        0deg,#16A34A,#4ADE80
+    );
+}
+
+.expense-bar {
+    background:linear-gradient(
+        0deg,#DC2626,#F87171
+    );
+}
+
+.bar-label {
+    position:absolute;
+    bottom:-28px;
+    left:0;
+    right:0;
+    text-align:center;
+    font-size:10px;
+    color:var(--muted);
+}
+
+/* CATEGORY BREAKDOWN */
+
+.category-row {
+    margin-bottom:16px;
+}
+
+.category-info {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    justify-content:space-between;
+    font-size:12px;
+    margin-bottom:6px;
+}
+
+.category-name {
+    flex:1;
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+
+.category-track {
+    height:9px;
+    border-radius:10px;
+    background:#E2E8F0;
+    overflow:hidden;
+}
+
+.category-fill {
+    height:100%;
+    border-radius:10px;
+}
+
+.category-percent {
+    color:var(--muted);
+    font-size:10px;
+}
+
+/* DONUT GRAPH */
+
+.donut-wrapper {
+    display:flex;
+    justify-content:center;
+    margin:10px 0 24px;
+}
+
+.donut {
+    width:185px;
+    height:185px;
+    border-radius:50%;
+    position:relative;
+    background:#E2E8F0;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.donut-center {
+    width:132px;
+    height:132px;
+    border-radius:50%;
+    background:white;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:9px;
+}
+
+.donut-center strong {
+    font-size:18px;
+    overflow-wrap:anywhere;
+    max-width:100%;
+    text-align:center;
+}
+
+.donut-center small {
+    font-size:9px;
+    color:var(--muted);
+}
+
+.legend-row {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:10px 0;
+    border-bottom:1px solid #E6EEF7;
+    font-size:12px;
+}
+
+.legend-dot {
+    width:12px;
+    height:12px;
+    border-radius:4px;
+    flex-shrink:0;
+}
+
+.legend-name {
+    flex:1;
+    min-width:0;
+    overflow-wrap:anywhere;
+}
+
+/* DAILY REPORT TABLE */
+
+.table-wrapper {
+    overflow-x:auto;
+}
+
+table {
+    width:100%;
+    border-collapse:collapse;
+    font-size:11px;
+}
+
+th {
+    padding:12px 7px;
+    background:#EFF6FF;
+    color:var(--blue);
+    text-align:right;
+    white-space:nowrap;
+}
+
+th:first-child,
+td:first-child {
+    text-align:left;
+}
+
+td {
+    padding:12px 7px;
+    border-bottom:1px solid #E6EEF7;
+    text-align:right;
+    white-space:nowrap;
+}
+
+.daily-row {
+    cursor:pointer;
+}
+
+.daily-row:active {
+    background:#DBEAFE;
+}
+
+.total-row {
+    background:#EFF6FF;
+    font-weight:bold;
+}
+
+.table-note {
+    color:var(--muted);
+    font-size:10px;
+    margin:12px 0 0;
+}
+
+.toggle-btn {
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    background:#EFF6FF;
+    color:var(--blue);
+    border:1px solid #BFDBFE;
+    border-radius:11px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* FIXED BOTTOM BAR */
+
+.bottom-bar {
+    position:fixed;
+    bottom:0;
+    left:0;
+    right:0;
+    z-index:100;
+    padding:12px 15px;
+    padding-bottom:calc(
+        12px + env(safe-area-inset-bottom)
+    );
+    background:#173354;
+}
+
+.bottom-inner {
+    max-width:760px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+}
+
+.export-btn {
+    min-height:52px;
+    border:none;
+    border-radius:13px;
+    color:white;
+    font-size:12px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+}
+
+.export-icon {
+    font-size:24px;
+}
+
+.csv-btn {
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+}
+
+.pdf-btn {
+    background:#FFFFFF20;
+    border:1px solid #FFFFFF50;
+}
+
+/* DETAILS MODAL */
+
+.overlay {
+    position:fixed;
+    inset:0;
+    z-index:300;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    background:#0F172A85;
+}
+
+.modal {
+    width:100%;
+    max-width:480px;
+    max-height:85vh;
+    overflow-y:auto;
+    background:white;
+    border-radius:21px;
+    padding:17px;
+}
+
+.modal-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:15px;
+}
+
+.modal-heading h3 {
+    margin:0;
+    font-size:15px;
+}
+
+.close-btn {
+    width:36px;
+    height:36px;
+    border:none;
+    border-radius:10px;
+    background:#EFF6FF;
+    color:var(--muted);
+    font-size:23px;
+}
+
+.detail-summary {
+    background:#EFF6FF;
+    border-radius:13px;
+    padding:13px;
+}
+
+.detail-summary-row {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:9px;
+    padding:7px 0;
+    font-size:12px;
+}
+
+.detail-section {
+    color:var(--blue);
+    font-weight:bold;
+    border-left:3px solid var(--sky);
+    padding-left:9px;
+    font-size:13px;
+    margin:19px 0 12px;
+}
+
+.transaction-item {
+    padding:12px;
+    margin-bottom:9px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:#F8FBFF;
+}
+
+.transaction-name {
+    font-weight:bold;
+    font-size:13px;
+    overflow-wrap:anywhere;
+}
+
+.transaction-meta {
+    color:var(--muted);
+    font-size:11px;
+    overflow-wrap:anywhere;
+}
+
+.transaction-amount {
+    font-size:16px;
+    font-weight:bold;
+}
+
+/* LOADING AND ERROR */
+
+.empty {
+    padding:25px 10px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
+}
+
+.loading {
+    padding:65px 20px;
+    text-align:center;
+    color:var(--blue);
+}
+
+.error-box {
+    padding:13px;
+    margin-bottom:12px;
+    border:1px solid #FECACA;
+    border-radius:12px;
+    color:#B91C1C;
+    background:#FFF1F2;
+    font-size:12px;
+}
+
+.toast {
+    position:fixed;
+    bottom:95px;
+    left:50%;
+    transform:translateX(-50%);
+    width:max-content;
+    max-width:90%;
+    padding:12px 16px;
+    border-radius:12px;
+    background:#173354;
+    color:white;
+    font-size:12px;
+    text-align:center;
+    z-index:500;
+}
+
+@media(max-width:350px) {
+
+    .container {
+        padding-left:9px;
+        padding-right:9px;
+    }
+
+    .summary-value {
+        font-size:19px;
+    }
+
+    .balance-value {
+        font-size:23px;
+    }
+
+    .card {
+        padding:12px;
+    }
+
+}
+
+/* PRINT AND PDF */
+
+@media print {
+
+    .header,
+    .connection,
+    .date-controls,
+    .arrow-btn,
+    .bottom-bar,
+    .toggle-btn,
+    .overlay,
+    .toast {
+        display:none !important;
+    }
+
+    body {
+        background:white;
+        overflow:visible !important;
+        -webkit-print-color-adjust:exact;
+        print-color-adjust:exact;
+    }
+
+    .container {
+        max-width:100%;
+        padding:0 !important;
+    }
+
+    .card,
+    .summary-card,
+    .balance-card {
+        box-shadow:none;
+        break-inside:avoid;
+    }
+
+    #dailyTableSection {
+        display:block !important;
+        break-inside:auto;
+    }
+
+    #printTitle {
+        display:block !important;
+        text-align:center;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loadingPage" class="loading">
+
+    Firebase Login စစ်ဆေးနေပါသည်...
+
+</div>
+
+
+<div id="protectedPage" hidden>
+
+<!-- FIXED HEADER -->
+
+<header class="header" id="fixedHeader">
+
+    <div class="header-inner">
+
+        <button id="btnBack"
+            class="back-btn"
+            aria-label="နောက်သို့">
+
+            ‹
+
+        </button>
+
+        <div class="brand">
+
+            <h1>လချုပ်စာရင်း</h1>
+
+            <small>
+                SAK OFFICE • MONTHLY REPORT
+            </small>
+
+        </div>
+
+        <div class="header-icon">
+
+            🗓️
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<div class="container" id="container">
+
+    <div id="printTitle"
+        style="display:none">
+
+        <h2>SAK OFFICE</h2>
+
+        <p>လချုပ် ရငွေ / ကုန်ငွေစာရင်း</p>
+
+    </div>
+
+
+    <!-- FIREBASE STATUS -->
+
+    <div class="connection">
+
+        <span id="firebaseDot"
+            class="dot">
+        </span>
+
+        <span id="firebaseStatus">
+
+            Firebase Connecting...
+
+        </span>
+
+        <span id="userEmail"></span>
+
+    </div>
+
+
+    <div id="errorBox"
+        class="error-box"
+        hidden>
+    </div>
+
+
+    <!-- MONTH SELECTOR -->
+
+    <section class="month-selector">
+
+        <button id="prevMonth"
+            class="arrow-btn"
+            aria-label="ယခင်လ">
+
+            ‹
+
+        </button>
+
+        <div class="month-info">
+
+            <div id="monthTitle"></div>
+
+            <div id="monthLabel"></div>
+
+        </div>
+
+        <button id="nextMonth"
+            class="arrow-btn"
+            aria-label="နောက်လ">
+
+            ›
+
+        </button>
+
+    </section>
+
+
+    <div class="date-controls">
+
+        <button id="currentMonth">
+
+            ယခုလသို့
+
+        </button>
+
+        <input type="month"
+            id="pickMonth"
+            aria-label="လရွေးချယ်ရန်">
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+
+    <div class="grid-two">
+
+        <div class="summary-card">
+
+            <div class="sticker income-sticker">
+
+                💵
+
+            </div>
+
+            <div class="summary-label">
+
+                စုစုပေါင်းရငွေ
+
+            </div>
+
+            <div id="totalIncome"
+                class="summary-value green">
+
+                —
+
+            </div>
+
+            <div class="small-text">ကျပ်</div>
+
+            <div id="incomeCount"
+                class="small-text">
+            </div>
+
+        </div>
+
+
+        <div class="summary-card">
+
+            <div class="sticker expense-sticker">
+
+                🧾
+
+            </div>
+
+            <div class="summary-label">
+
+                စုစုပေါင်းကုန်ငွေ
+
+            </div>
+
+            <div id="totalExpense"
+                class="summary-value red">
+
+                —
+
+            </div>
+
+            <div class="small-text">ကျပ်</div>
+
+            <div id="expenseCount"
+                class="small-text">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- NET BALANCE -->
+
+    <section class="balance-card"
+        id="balanceCard">
+
+        <div class="balance-top">
+
+            <div class="balance-info">
+
+                <div class="balance-label">
+
+                    အသားတင်လက်ကျန်ငွေ
+
+                </div>
+
+                <div class="balance-value"
+                    id="netBalance">
+
+                    —
+
+                </div>
+
+                <small>NET CASH FLOW</small>
+
+            </div>
+
+            <div class="balance-icon">
+
+                💰
+
+            </div>
+
+        </div>
+
+        <div id="balanceStatus"></div>
+
+    </section>
+
+
+    <!-- BAR CHART -->
+
+    <section class="card">
+
+        <div class="heading">
+
+            <div class="heading-icon">
+
+                📊
+
+            </div>
+
+            <div class="heading-text">
+
+                <h2>တစ်လစာ ရငွေ / ကုန်ငွေ</h2>
+
+                <small>MONTHLY CHART</small>
+
+            </div>
+
+        </div>
+
+        <div class="chart-legend">
+
+            <div class="legend-item">
+
+                <span class="legend-color"
+                    style="background:#16A34A">
+                </span>
+
+                ရငွေ
+
+            </div>
+
+            <div class="legend-item">
+
+                <span class="legend-color"
+                    style="background:#EF4444">
+                </span>
+
+                ကုန်ငွေ
+
+            </div>
+
+        </div>
+
+        <div class="chart-layout">
+
+            <div id="chartAxis"
+                class="chart-axis">
+            </div>
+
+            <div class="chart-main">
+
+                <div id="chartLines"
+                    class="chart-lines">
+                </div>
+
+                <div id="chartBars"
+                    class="chart-bars">
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- INCOME CATEGORIES -->
+
+    <section class="card">
+
+        <div class="heading">
+
+            <div class="heading-icon">
+
+                💵
+
+            </div>
+
+            <div class="heading-text">
+
+                <h2>ဝန်ဆောင်ခ ရငွေစာရင်း</h2>
+
+                <small>INCOME BY SERVICE</small>
+
+            </div>
+
+        </div>
+
+        <div id="incomeCategories"></div>
+
+    </section>
+
+
+    <!-- EXPENSE DONUT -->
+
+    <section class="card">
+
+        <div class="heading">
+
+            <div class="heading-icon">
+
+                🧾
+
+            </div>
+
+            <div class="heading-text">
+
+                <h2>
+                    အသုံးစရိတ် အမျိုးအစားအလိုက်
+                </h2>
+
+                <small>EXPENSE BREAKDOWN</small>
+
+            </div>
+
+        </div>
+
+        <div class="donut-wrapper">
+
+            <div id="expenseDonut"
+                class="donut">
+
+                <div class="donut-center">
+
+                    <strong id="donutTotal"
+                        class="red">
+
+                        —
+
+                    </strong>
+
+                    <small>
+
+                        စုစုပေါင်းကုန်ငွေ
+
+                    </small>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div id="expenseCategories"></div>
+
+    </section>
+
+
+    <!-- MONTHLY SUMMARY TABLE -->
+
+    <section class="card">
+
+        <div class="heading">
+
+            <div class="heading-icon">
+
+                📅
+
+            </div>
+
+            <div class="heading-text">
+
+                <h2>လချုပ်စာရင်း အသေးစိတ်</h2>
+
+                <small>MONTHLY SUMMARY</small>
+
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ရက်စွဲ</th>
+
+                        <th>ရငွေ</th>
+
+                        <th>ကုန်ငွေ</th>
+
+                        <th>လက်ကျန်</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="periodTable"></tbody>
+
+                <tfoot>
+
+                    <tr class="total-row">
+
+                        <td>စုစုပေါင်း</td>
+
+                        <td id="tableIncome"
+                            class="green">—</td>
+
+                        <td id="tableExpense"
+                            class="red">—</td>
+
+                        <td id="tableBalance"
+                            class="blue">—</td>
+
+                    </tr>
+
+                </tfoot>
+
+            </table>
+
+        </div>
+
+        <p class="table-note">
+
+            အသေးစိတ်ကြည့်ရန် ရက်အပိုင်းအခြား
+            သို့မဟုတ် Graph တိုင်ကို နှိပ်ပါ။
+
+        </p>
+
+        <button id="toggleDaily"
+            class="toggle-btn"
+            disabled>
+
+            📋 နေ့စဉ်စာရင်း အပြည့်အစုံကြည့်ရန်
+
+        </button>
+
+    </section>
+
+
+    <!-- DAILY TABLE -->
+
+    <section class="card"
+        id="dailyTableSection"
+        hidden>
+
+        <div class="heading">
+
+            <div class="heading-icon">
+
+                📋
+
+            </div>
+
+            <div class="heading-text">
+
+                <h2>တစ်လစာ နေ့စဉ်စာရင်း</h2>
+
+                <small>DAILY TRANSACTIONS</small>
+
+            </div>
+
+        </div>
+
+        <div class="table-wrapper">
+
+            <table>
+
+                <thead>
+
+                    <tr>
+
+                        <th>ရက်စွဲ</th>
+
+                        <th>ရငွေ</th>
+
+                        <th>ကုန်ငွေ</th>
+
+                        <th>လက်ကျန်</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="dailyTable"></tbody>
+
+            </table>
+
+        </div>
+
+    </section>
+
+</div>
+
+
+<!-- FIXED BOTTOM BAR -->
+
+<div class="bottom-bar">
+
+    <div class="bottom-inner">
+
+        <button id="btnCsv"
+            class="export-btn csv-btn"
+            disabled>
+
+            <span class="export-icon">
+
+                📥
+
+            </span>
+
+            Excel / CSV
+
+        </button>
+
+        <button id="btnPdf"
+            class="export-btn pdf-btn"
+            disabled>
+
+            <span class="export-icon">
+
+                📄
+
+            </span>
+
+            PDF / Print
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- DETAIL MODAL -->
+
+<div id="detailModal"
+    class="overlay"
+    hidden>
+
+    <div class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="စာရင်းအသေးစိတ်">
+
+        <div class="modal-heading">
+
+            <h3 id="detailTitle">
+
+                စာရင်းအသေးစိတ်
+
+            </h3>
+
+            <button id="closeDetail"
+                class="close-btn">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div id="detailContent"></div>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<div id="toast"
+    class="toast"
+    hidden>
+</div>
+
+
+<script type="module">
+
+/* FIREBASE IMPORT */
+
+import {
+
+    auth,
+    db,
+    isAdmin,
+    requireLogin
+
+} from "./firebase.js";
+
+
+import {
+
+    ref,
+    onValue
+
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+
+
+const $ = id => document.getElementById(id);
+
+
+/* FIREBASE PATH */
+
+const FEES_PATH =
+    "sak_office/fees";
+
+const EXPENSES_PATH =
+    "sak_office/expenses";
+
+
+/* VARIABLES */
+
+let feeRecords = [];
+
+let expenseRecords = [];
+
+let incomes = [];
+
+let expenses = [];
+
+let dailyReport = [];
+
+let periodReport = [];
+
+let monthlyIncomes = [];
+
+let monthlyExpenses = [];
+
+let feesLoaded = false;
+
+let expensesLoaded = false;
+
+let feesError = false;
+
+let expensesError = false;
+
+let unsubscribeFees = null;
+
+let unsubscribeExpenses = null;
+
+let activeDetail = null;
+
+
+const monthNames = [
+
+    "ဇန်နဝါရီ",
+
+    "ဖေဖော်ဝါရီ",
+
+    "မတ်",
+
+    "ဧပြီ",
+
+    "မေ",
+
+    "ဇွန်",
+
+    "ဇူလိုင်",
+
+    "ဩဂုတ်",
+
+    "စက်တင်ဘာ",
+
+    "အောက်တိုဘာ",
+
+    "နိုဝင်ဘာ",
+
+    "ဒီဇင်ဘာ"
+
+];
+
+
+const chartColors = [
+
+    "#2563EB",
+
+    "#38BDF8",
+
+    "#F59E0B",
+
+    "#16A34A",
+
+    "#EF4444",
+
+    "#8B5CF6",
+
+    "#EC4899",
+
+    "#14B8A6",
+
+    "#64748B",
+
+    "#F97316"
+
+];
+
+
+/* MYANMAR DATE AND TIME */
+
+function myanmarToday() {
+
+    return new Date(
+
+        Date.now()+390*60000
+
+    ).toISOString().slice(0,10);
+
+}
+
+
+function timestampToMyanmar(value) {
+
+    if(!value) return "";
+
+    const date = new Date(value);
+
+    if(!Number.isFinite(date.getTime())) {
+
+        return "";
+
+    }
+
+    return new Date(
+
+        date.getTime()+390*60000
+
+    ).toISOString();
+
+}
+
+
+function currentMonthString() {
+
+    return myanmarToday().slice(0,7);
+
+}
+
+
+let selectedMonth =
+    currentMonthString();
+
+
+/* MONTH CALCULATION */
+
+function addMonths(month,offset) {
+
+    const date = new Date(
+
+        month+"-01T00:00:00Z"
+
+    );
+
+    date.setUTCMonth(
+
+        date.getUTCMonth()+offset
+
+    );
+
+    return date.toISOString().slice(0,7);
+
+}
+
+
+function getMonthDays(month) {
+
+    const [year,number] =
+        month.split("-").map(Number);
+
+    return new Date(
+
+        Date.UTC(year,number,0)
+
+    ).getUTCDate();
+
+}
+
+
+function dateForDay(day) {
+
+    return selectedMonth+
+
+        "-"+String(day).padStart(2,"0");
+
+}
+
+
+/* MONEY FORMAT */
+
+function money(value) {
+
+    return Number(value || 0)
+        .toLocaleString("en-US");
+
+}
+
+
+function validAmount(value) {
+
+    if(
+        value === null ||
+        value === undefined ||
+        value === ""
+    ) {
+
+        return false;
+
+    }
+
+    const amount = Number(value);
+
+    return Number.isSafeInteger(amount) &&
+        amount >= 0;
+
+}
+
+
+function sumRecords(records) {
+
+    return records.reduce(
+
+        (total,item)=>total+item.amount,
+
+        0
+
+    );
+
+}
+
+
+/* SAFE TEXT ELEMENT */
+
+function textElement(tag,className,value) {
+
+    const element =
+        document.createElement(tag);
+
+    element.className = className;
+
+    element.textContent =
+        String(value ?? "");
+
+    return element;
+
+}
+
+
+/* TOAST */
+
+let toastTimer;
+
+function showToast(message) {
+
+    $("toast").textContent = message;
+
+    $("toast").hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(()=>{
+
+        $("toast").hidden = true;
+
+    },3000);
+
+}
+
+
+/* HEADER HEIGHT */
+
+function updateHeaderSize() {
+
+    const height =
+        $("fixedHeader").offsetHeight;
+
+    if(height > 0) {
+
+        $("container").style.paddingTop =
+            (height+14)+"px";
+
+        document.documentElement.style
+            .scrollPaddingTop =
+            (height+14)+"px";
+
+    }
+
+}
+
+
+window.addEventListener(
+
+    "resize",
+
+    updateHeaderSize
+
+);
+
+
+/* FIREBASE CONNECTION */
+
+onValue(
+
+    ref(db,".info/connected"),
+
+    snapshot=>{
+
+        const connected =
+            snapshot.val() === true;
+
+        $("firebaseDot").classList.toggle(
+
+            "online",
+
+            connected
+
+        );
+
+        $("firebaseStatus").textContent =
+
+            connected
+
+            ? "Firebase Online • Connected"
+
+            : "Firebase Offline";
+
+    }
+
+);
+
+
+/* SNAPSHOT TO ARRAY */
+
+function snapshotToArray(snapshot) {
+
+    const records = [];
+
+    snapshot.forEach(child=>{
+
+        const value = child.val();
+
+        if(
+            value &&
+            typeof value === "object"
+        ) {
+
+            records.push({
+
+                ...value,
+
+                id:child.key
+
+            });
+
+        }
+
+    });
+
+    return records;
+
+}
+
+
+/* BUILD ACTUAL INCOME RECORDS */
+
+function buildIncomeRecords() {
+
+    incomes = [];
+
+    feeRecords.forEach(record=>{
+
+        /* ငွေလက်ခံပြီးသောစာရင်းသာ */
+
+        if(record.paymentConfirmed !== true) {
+
+            return;
+
+        }
+
+        if(!validAmount(record.paidAmount)) {
+
+            return;
+
+        }
+
+        const amount =
+            Number(record.paidAmount);
+
+        if(amount <= 0) return;
+
+
+        const timestamp =
+            timestampToMyanmar(
+
+                record.paidAt
+
+            );
+
+        if(!timestamp) return;
+
+
+        incomes.push({
+
+            id:record.id,
+
+            name:record.name ||
+                "အမည်မရှိ",
+
+            category:record.serviceName ||
+                "အခြားဝန်ဆောင်ခ",
+
+            amount:amount,
+
+            date:timestamp.slice(0,10),
+
+            time:timestamp.slice(11,16),
+
+            type:"income"
+
+        });
+
+    });
+
+}
+
+
+/* BUILD EXPENSE RECORDS */
+
+function buildExpenseRecords() {
+
+    expenses = [];
+
+    expenseRecords.forEach(record=>{
+
+        if(!validAmount(record.amount)) {
+
+            return;
+
+        }
+
+        const amount =
+            Number(record.amount);
+
+        if(amount <= 0) return;
+
+
+        const date =
+            String(record.date || "");
+
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(date)) {
+
+            return;
+
+        }
+
+        const parsed =
+            new Date(date+"T00:00:00Z");
+
+        if(
+            !Number.isFinite(parsed.getTime()) ||
+            parsed.toISOString().slice(0,10)
+                !== date
+        ) {
+
+            return;
+
+        }
+
+
+        expenses.push({
+
+            id:record.id,
+
+            name:record.title ||
+                "အသုံးစရိတ်",
+
+            category:record.category ||
+                "အထွေထွေအသုံးစရိတ်",
+
+            amount:amount,
+
+            date:date,
+
+            time:record.time || "",
+
+            paymentMethod:
+                record.paymentMethod || "",
+
+            note:record.note || "",
+
+            type:"expense"
+
+        });
+
+    });
+
+}
+
+
+/* MONTH SELECTOR */
+
+function renderMonthLabel() {
+
+    const [year,month] =
+        selectedMonth.split("-");
+
+    $("monthTitle").textContent =
+
+        monthNames[Number(month)-1]+
+
+        "လ၊ "+year;
+
+    $("monthLabel").textContent =
+
+        selectedMonth === currentMonthString()
+
+        ? "ယခုလ"
+
+        : selectedMonth === addMonths(
+            currentMonthString(),-1
+        )
+
+        ? "ယခင်လ"
+
+        : "ရွေးချယ်ထားသောလ";
+
+    $("pickMonth").value =
+        selectedMonth;
+
+    $("pickMonth").max =
+        currentMonthString();
+
+    $("nextMonth").disabled =
+
+        selectedMonth >= currentMonthString();
+
+}
+
+
+$("prevMonth").onclick = ()=>{
+
+    closeDetail();
+
+    selectedMonth =
+        addMonths(selectedMonth,-1);
+
+    renderAll();
+
+};
+
+
+$("nextMonth").onclick = ()=>{
+
+    const next =
+        addMonths(selectedMonth,1);
+
+    if(next <= currentMonthString()) {
+
+        closeDetail();
+
+        selectedMonth = next;
+
+        renderAll();
+
+    }
+
+};
+
+
+$("currentMonth").onclick = ()=>{
+
+    closeDetail();
+
+    selectedMonth =
+        currentMonthString();
+
+    renderAll();
+
+};
+
+
+$("pickMonth").onchange = function() {
+
+    if(!/^\d{4}-\d{2}$/.test(this.value)) {
+
+        renderMonthLabel();
+
+        return;
+
+    }
+
+    if(this.value > currentMonthString()) {
+
+        showToast(
+            "အနာဂတ်လ ရွေးချယ်၍မရပါ။"
+        );
+
+        renderMonthLabel();
+
+        return;
+
+    }
+
+    closeDetail();
+
+    selectedMonth = this.value;
+
+    renderAll();
+
+};
+
+
+/* CHECK REPORT STATUS */
+
+function reportReady() {
+
+    return feesLoaded &&
+
+        expensesLoaded &&
+
+        !feesError &&
+
+        !expensesError &&
+
+        isAdmin(auth.currentUser);
+
+}
+
+
+/* CALCULATE MONTHLY REPORT */
+
+function calculateMonthlyReport() {
+
+    monthlyIncomes = incomes.filter(
+
+        item=>item.date.startsWith(
+            selectedMonth+"-"
+        )
+
+    );
+
+
+    monthlyExpenses = expenses.filter(
+
+        item=>item.date.startsWith(
+            selectedMonth+"-"
+        )
+
+    );
+
+    dailyReport = [];
+
+    periodReport = [];
+
+
+    const days =
+        getMonthDays(selectedMonth);
+
+
+    /* DAILY CALCULATION */
+
+    for(let day=1;day<=days;day++) {
+
+        const date = dateForDay(day);
+
+        const incomeItems =
+            monthlyIncomes.filter(
+
+                item=>item.date === date
+
+            );
+
+        const expenseItems =
+            monthlyExpenses.filter(
+
+                item=>item.date === date
+
+            );
+
+        const income =
+            sumRecords(incomeItems);
+
+        const expense =
+            sumRecords(expenseItems);
+
+
+        dailyReport.push({
+
+            day:day,
+
+            date:date,
+
+            income:income,
+
+            expense:expense,
+
+            balance:income-expense,
+
+            incomes:incomeItems,
+
+            expenses:expenseItems
+
+        });
+
+    }
+
+
+    /* MONTH DATE GROUPS
+
+       1-7
+       8-14
+       15-21
+       22-28
+       29-last day
+
+    */
+
+    for(let start=1;start<=days;start+=7) {
+
+        const end =
+            Math.min(start+6,days);
+
+        const records =
+            dailyReport.slice(start-1,end);
+
+        const income = records.reduce(
+
+            (total,item)=>total+item.income,
+
+            0
+
+        );
+
+        const expense = records.reduce(
+
+            (total,item)=>total+item.expense,
+
+            0
+
+        );
+
+        periodReport.push({
+
+            start:start,
+
+            end:end,
+
+            label:start+"–"+end,
+
+            income:income,
+
+            expense:expense,
+
+            balance:income-expense,
+
+            incomes:records.flatMap(
+                item=>item.incomes
+            ),
+
+            expenses:records.flatMap(
+                item=>item.expenses
+            )
+
+        });
+
+    }
+
+}
+
+
+/* MONTHLY TOTALS */
+
+function getTotals() {
+
+    const income =
+        sumRecords(monthlyIncomes);
+
+    const expense =
+        sumRecords(monthlyExpenses);
+
+    return {
+
+        income:income,
+
+        expense:expense,
+
+        balance:income-expense
+
+    };
+
+}
+
+
+/* SUMMARY UI */
+
+function renderSummary() {
+
+    const totals = getTotals();
+
+    $("totalIncome").textContent =
+
+        money(totals.income);
+
+    $("totalExpense").textContent =
+
+        money(totals.expense);
+
+    $("netBalance").textContent =
+
+        money(totals.balance)+" ကျပ်";
+
+    $("incomeCount").textContent =
+
+        monthlyIncomes.length+" မှတ်တမ်း";
+
+    $("expenseCount").textContent =
+
+        monthlyExpenses.length+" မှတ်တမ်း";
+
+    $("balanceCard").classList.toggle(
+
+        "negative",
+
+        totals.balance < 0
+
+    );
+
+    $("balanceStatus").textContent =
+
+        totals.balance > 0
+
+        ? "ယခုရွေးထားသောလတွင် ရငွေပိုများပါသည်။"
+
+        : totals.balance < 0
+
+        ? "ယခုရွေးထားသောလတွင် ကုန်ငွေပိုများပါသည်။"
+
+        : "ရငွေနှင့် ကုန်ငွေ ညီမျှပါသည်။";
+
+}
+
+
+/* CHART SCALE */
+
+function compactMoney(value) {
+
+    if(value >= 1000000) {
+
+        return Number(
+
+            (value/1000000).toFixed(2)
+
+        )+"M";
+
+    }
+
+    if(value >= 1000) {
+
+        return Number(
+
+            (value/1000).toFixed(2)
+
+        )+"k";
+
+    }
+
+    return String(value);
+
+}
+
+
+function chartMaximum(value) {
+
+    if(value <= 0) return 10000;
+
+    const rough = value/4;
+
+    const power = Math.pow(
+
+        10,
+
+        Math.floor(Math.log10(rough))
+
+    );
+
+    const step = [
+
+        1,2,2.5,5,10
+
+    ].find(
+
+        number=>number*power >= rough
+
+    )*power;
+
+    return step*4;
+
+}
+
+
+/* RENDER BAR CHART */
+
+function renderChart() {
+
+    $("chartAxis").textContent = "";
+
+    $("chartLines").textContent = "";
+
+    $("chartBars").textContent = "";
+
+    $("chartBars").style.gridTemplateColumns =
+
+        "repeat("+periodReport.length+
+
+        ",minmax(0,1fr))";
+
+
+    const maximum = chartMaximum(
+
+        Math.max(
+
+            0,
+
+            ...periodReport.map(item=>
+
+                Math.max(
+                    item.income,
+                    item.expense
+                )
+
+            )
+
+        )
+
+    );
+
+
+    for(let i=0;i<=4;i++) {
+
+        const percent = i*25;
+
+        const value =
+            maximum*(1-i/4);
+
+        const label = textElement(
+
+            "div",
+
+            "axis-label",
+
+            compactMoney(value)
+
+        );
+
+        label.style.top = percent+"%";
+
+        $("chartAxis").appendChild(label);
+
+
+        const line =
+            document.createElement("div");
+
+        line.className = "chart-line";
+
+        line.style.top = percent+"%";
+
+        $("chartLines").appendChild(line);
+
+    }
+
+
+    periodReport.forEach(period=>{
+
+        const group =
+            document.createElement("div");
+
+        group.className = "bar-group";
+
+        group.tabIndex = 0;
+
+        group.setAttribute("role","button");
+
+        group.setAttribute(
+
+            "aria-label",
+
+            period.label+
+            " ရက် ရငွေ "+money(period.income)+
+            " ကုန်ငွေ "+money(period.expense)
+
+        );
+
+
+        const incomeBar =
+            document.createElement("div");
+
+        incomeBar.className =
+            "bar income-bar";
+
+        incomeBar.style.height =
+
+            (period.income/maximum*100)+"%";
+
+        incomeBar.title =
+
+            "ရငွေ "+money(period.income);
+
+
+        const expenseBar =
+            document.createElement("div");
+
+        expenseBar.className =
+            "bar expense-bar";
+
+        expenseBar.style.height =
+
+            (period.expense/maximum*100)+"%";
+
+        expenseBar.title =
+
+            "ကုန်ငွေ "+money(period.expense);
+
+
+        const label = textElement(
+
+            "span",
+
+            "bar-label",
+
+            period.label
+
+        );
+
+
+        group.append(
+
+            incomeBar,
+
+            expenseBar,
+
+            label
+
+        );
+
+
+        group.onclick = ()=>{
+
+            showDetail(
+
+                period.start,
+
+                period.end
+
+            );
+
+        };
+
+
+        group.onkeydown = event=>{
+
+            if(
+                event.key === "Enter" ||
+                event.key === " "
+            ) {
+
+                event.preventDefault();
+
+                showDetail(
+                    period.start,
+                    period.end
+                );
+
+            }
+
+        };
+
+
+        $("chartBars").appendChild(group);
+
+    });
+
+}
+
+
+/* CATEGORY GROUPING */
+
+function groupCategories(records) {
+
+    const groups = new Map();
+
+    records.forEach(item=>{
+
+        const category =
+            item.category || "အခြား";
+
+        groups.set(
+
+            category,
+
+            (groups.get(category)||0)+
+                item.amount
+
+        );
+
+    });
+
+    return Array.from(
+
+        groups.entries()
+
+    ).sort((a,b)=>b[1]-a[1]);
+
+}
+
+
+/* INCOME CATEGORY BARS */
+
+function renderIncomeCategories() {
+
+    const container =
+        $("incomeCategories");
+
+    container.textContent = "";
+
+
+    const groups =
+        groupCategories(monthlyIncomes);
+
+    const total =
+        sumRecords(monthlyIncomes);
+
+
+    if(!groups.length) {
+
+        container.appendChild(
+
+            textElement(
+
+                "div",
+
+                "empty",
+
+                "ရငွေစာရင်း မရှိသေးပါ။"
+
+            )
+
+        );
+
+        return;
+
+    }
+
+
+    groups.forEach(([name,value])=>{
+
+        const percent =
+            total > 0 ? value/total*100 : 0;
+
+
+        const row =
+            document.createElement("div");
+
+        row.className = "category-row";
+
+
+        const info =
+            document.createElement("div");
+
+        info.className = "category-info";
+
+        info.append(
+
+            textElement(
+
+                "span",
+
+                "category-name",
+
+                name
+
+            ),
+
+            textElement(
+
+                "strong",
+
+                "green",
+
+                money(value)+" Ks"
+
+            )
+
+        );
+
+
+        const track =
+            document.createElement("div");
+
+        track.className = "category-track";
+
+
+        const fill =
+            document.createElement("div");
+
+        fill.className = "category-fill";
+
+        fill.style.background = "#16A34A";
+
+        fill.style.width = percent+"%";
+
+        track.appendChild(fill);
+
+
+        row.append(
+
+            info,
+
+            track,
+
+            textElement(
+
+                "div",
+
+                "category-percent",
+
+                percent.toFixed(1)+"%"
+
+            )
+
+        );
+
+
+        container.appendChild(row);
+
+    });
+
+}
+
+
+/* EXPENSE DONUT CHART */
+
+function renderExpenseCategories() {
+
+    const container =
+        $("expenseCategories");
+
+    container.textContent = "";
+
+
+    const groups =
+        groupCategories(monthlyExpenses);
+
+    const total =
+        sumRecords(monthlyExpenses);
+
+
+    $("donutTotal").textContent =
+        money(total);
+
+
+    if(!groups.length || total <= 0) {
+
+        $("expenseDonut").style.background =
+            "#E2E8F0";
+
+        container.appendChild(
+
+            textElement(
+
+                "div",
+
+                "empty",
+
+                "အသုံးစရိတ်စာရင်း မရှိသေးပါ။"
+
+            )
+
+        );
+
+        return;
+
+    }
+
+
+    let start = 0;
+
+    const gradientParts = [];
+
+
+    groups.forEach(([name,value],index)=>{
+
+        const color =
+
+            chartColors[
+                index%chartColors.length
+            ];
+
+        const percent =
+            value/total*100;
+
+        const end =
+            index === groups.length-1
+
+            ? 100
+
+            : start+percent;
+
+
+        gradientParts.push(
+
+            color+" "+start+"% "+end+"%"
+
+        );
+
+        start = end;
+
+
+        const row =
+            document.createElement("div");
+
+        row.className = "legend-row";
+
+
+        const dot =
+            document.createElement("span");
+
+        dot.className = "legend-dot";
+
+        dot.style.background = color;
+
+
+        row.append(
+
+            dot,
+
+            textElement(
+
+                "span",
+
+                "legend-name",
+
+                name+" ("+percent.toFixed(1)+"%)"
+
+            ),
+
+            textElement(
+
+                "strong",
+
+                "red",
+
+                money(value)
+
+            )
+
+        );
+
+
+        container.appendChild(row);
+
+    });
+
+
+    $("expenseDonut").style.background =
+
+        "conic-gradient("+
+
+        gradientParts.join(",")+
+
+        ")";
+
+}
+
+
+/* CREATE TABLE ROW */
+
+function createTableRow(
+    label,
+    income,
+    expense,
+    start,
+    end
+) {
+
+    const balance = income-expense;
+
+
+    const row =
+        document.createElement("tr");
+
+    row.className = "daily-row";
+
+    row.tabIndex = 0;
+
+
+    row.append(
+
+        textElement("td","",label),
+
+        textElement(
+
+            "td",
+
+            "green",
+
+            money(income)
+
+        ),
+
+        textElement(
+
+            "td",
+
+            "red",
+
+            money(expense)
+
+        ),
+
+        textElement(
+
+            "td",
+
+            balance < 0 ? "red" : "blue",
+
+            money(balance)
+
+        )
+
+    );
+
+
+    row.onclick = ()=>{
+
+        showDetail(start,end);
+
+    };
+
+
+    row.onkeydown = event=>{
+
+        if(
+            event.key === "Enter" ||
+            event.key === " "
+        ) {
+
+            event.preventDefault();
+
+            showDetail(start,end);
+
+        }
+
+    };
+
+
+    return row;
+
+}
+
+
+/* RENDER MONTHLY TABLE */
+
+function renderPeriodTable() {
+
+    const table =
+        $("periodTable");
+
+    table.textContent = "";
+
+
+    periodReport.forEach(period=>{
+
+        table.appendChild(
+
+            createTableRow(
+
+                period.label+" ရက်",
+
+                period.income,
+
+                period.expense,
+
+                period.start,
+
+                period.end
+
+            )
+
+        );
+
+    });
+
+
+    const totals = getTotals();
+
+    $("tableIncome").textContent =
+        money(totals.income);
+
+    $("tableExpense").textContent =
+        money(totals.expense);
+
+    $("tableBalance").textContent =
+        money(totals.balance);
+
+    $("tableBalance").className =
+
+        totals.balance < 0
+
+        ? "red"
+
+        : "blue";
+
+}
+
+
+/* RENDER DAILY TABLE */
+
+function renderDailyTable() {
+
+    const table = $("dailyTable");
+
+    table.textContent = "";
+
+
+    dailyReport.forEach(day=>{
+
+        table.appendChild(
+
+            createTableRow(
+
+                day.date,
+
+                day.income,
+
+                day.expense,
+
+                day.day,
+
+                day.day
+
+            )
+
+        );
+
+    });
+
+}
+
+
+/* SHOW OR HIDE DAILY TABLE */
+
+$("toggleDaily").onclick = ()=>{
+
+    if(!reportReady()) return;
+
+    const section =
+        $("dailyTableSection");
+
+    section.hidden = !section.hidden;
+
+
+    $("toggleDaily").textContent =
+
+        section.hidden
+
+        ? "📋 နေ့စဉ်စာရင်း အပြည့်အစုံကြည့်ရန်"
+
+        : "နေ့စဉ်စာရင်း ပိတ်ရန်";
+
+
+    if(!section.hidden) {
+
+        section.scrollIntoView({
+
+            behavior:"smooth",
+
+            block:"start"
+
+        });
+
+    }
+
+};
+
+
+/* CREATE DETAIL SUMMARY ROW */
+
+function detailSummaryRow(
+    label,
+    amount,
+    className
+) {
+
+    const row =
+        document.createElement("div");
+
+    row.className = "detail-summary-row";
+
+    row.append(
+
+        textElement("span","",label),
+
+        textElement(
+
+            "strong",
+
+            className,
+
+            money(amount)+" Ks"
+
+        )
+
+    );
+
+    return row;
+
+}
+
+
+/* TRANSACTION DETAIL CARD */
+
+function createTransactionItem(item) {
+
+    const card =
+        document.createElement("div");
+
+    card.className = "transaction-item";
+
+
+    card.append(
+
+        textElement(
+
+            "div",
+
+            "transaction-name",
+
+            item.name
+
+        ),
+
+        textElement(
+
+            "div",
+
+            "transaction-meta",
+
+            item.category
+
+        ),
+
+        textElement(
+
+            "div",
+
+            "transaction-amount "+
+
+            (item.type === "income"
+
+                ? "green"
+
+                : "red"),
+
+            (item.type === "income"
+
+                ? "+"
+
+                : "-")+
+
+            money(item.amount)+" ကျပ်"
+
+        ),
+
+        textElement(
+
+            "div",
+
+            "transaction-meta",
+
+            item.date+" · "+item.time+
+
+            (item.paymentMethod
+
+                ? " · "+item.paymentMethod
+
+                : "")
+
+        )
+
+    );
+
+
+    if(item.note) {
+
+        card.appendChild(
+
+            textElement(
+
+                "div",
+
+                "transaction-meta",
+
+                item.note
+
+            )
+
+        );
+
+    }
+
+
+    return card;
+
+}
+
+
+/* SHOW DETAIL DIALOG */
+
+function showDetail(start,end) {
+
+    if(!reportReady()) return;
+
+    activeDetail = {start,end};
+
+
+    const startDate =
+        dateForDay(start);
+
+    const endDate =
+        dateForDay(end);
+
+
+    const incomeItems =
+
+        monthlyIncomes.filter(item=>
+
+            item.date >= startDate &&
+
+            item.date <= endDate
+
+        ).sort((a,b)=>
+
+            (a.date+"T"+a.time)
+
+            .localeCompare(b.date+"T"+b.time)
+
+        );
+
+
+    const expenseItems =
+
+        monthlyExpenses.filter(item=>
+
+            item.date >= startDate &&
+
+            item.date <= endDate
+
+        ).sort((a,b)=>
+
+            (a.date+"T"+a.time)
+
+            .localeCompare(b.date+"T"+b.time)
+
+        );
+
+
+    const income =
+        sumRecords(incomeItems);
+
+    const expense =
+        sumRecords(expenseItems);
+
+
+    $("detailTitle").textContent =
+
+        start === end
+
+        ? startDate+" စာရင်း"
+
+        : startDate+" မှ "+endDate;
+
+
+    const content =
+        $("detailContent");
+
+    content.textContent = "";
+
+
+    const summary =
+        document.createElement("div");
+
+    summary.className = "detail-summary";
+
+
+    summary.append(
+
+        detailSummaryRow(
+
+            "စုစုပေါင်းရငွေ",
+
+            income,
+
+            "green"
+
+        ),
+
+        detailSummaryRow(
+
+            "စုစုပေါင်းကုန်ငွေ",
+
+            expense,
+
+            "red"
+
+        ),
+
+        detailSummaryRow(
+
+            "အသားတင်လက်ကျန်",
+
+            income-expense,
+
+            income-expense < 0
+
+                ? "red"
+
+                : "blue"
+
+        )
+
+    );
+
+
+    content.appendChild(summary);
+
+
+    /* INCOME DETAILS */
+
+    content.appendChild(
+
+        textElement(
+
+            "div",
+
+            "detail-section",
+
+            "ရငွေစာရင်း ("+
+
+            incomeItems.length+")"
+
+        )
+
+    );
+
+
+    if(!incomeItems.length) {
+
+        content.appendChild(
+
+            textElement(
+
+                "div",
+
+                "empty",
+
+                "ရငွေစာရင်း မရှိပါ။"
+
+            )
+
+        );
+
+    }
+
+
+    incomeItems.forEach(item=>{
+
+        content.appendChild(
+
+            createTransactionItem(item)
+
+        );
+
+    });
+
+
+    /* EXPENSE DETAILS */
+
+    content.appendChild(
+
+        textElement(
+
+            "div",
+
+            "detail-section",
+
+            "ကုန်ငွေစာရင်း ("+
+
+            expenseItems.length+")"
+
+        )
+
+    );
+
+
+    if(!expenseItems.length) {
+
+        content.appendChild(
+
+            textElement(
+
+                "div",
+
+                "empty",
+
+                "ကုန်ငွေစာရင်း မရှိပါ။"
+
+            )
+
+        );
+
+    }
+
+
+    expenseItems.forEach(item=>{
+
+        content.appendChild(
+
+            createTransactionItem(item)
+
+        );
+
+    });
+
+
+    $("detailModal").hidden = false;
+
+    document.body.style.overflow =
+        "hidden";
+
+}
+
+
+/* CLOSE DETAIL */
+
+function closeDetail() {
+
+    activeDetail = null;
+
+    $("detailModal").hidden = true;
+
+    $("detailContent").textContent = "";
+
+    document.body.style.overflow = "";
+
+}
+
+
+$("closeDetail").onclick = closeDetail;
+
+
+$("detailModal").onclick = event=>{
+
+    if(event.target === $("detailModal")) {
+
+        closeDetail();
+
+    }
+
+};
+
+
+document.addEventListener(
+
+    "keydown",
+
+    event=>{
+
+        if(event.key === "Escape") {
+
+            closeDetail();
+
+        }
+
+    }
+
+);
+
+
+/* CLEAR WHILE LOADING */
+
+function clearReport() {
+
+    dailyReport = [];
+
+    periodReport = [];
+
+    monthlyIncomes = [];
+
+    monthlyExpenses = [];
+
+
+    [
+
+        "totalIncome",
+
+        "totalExpense",
+
+        "netBalance",
+
+        "tableIncome",
+
+        "tableExpense",
+
+        "tableBalance",
+
+        "donutTotal"
+
+    ].forEach(id=>{
+
+        $(id).textContent = "—";
+
+    });
+
+
+    [
+
+        "incomeCount",
+
+        "expenseCount",
+
+        "chartAxis",
+
+        "chartLines",
+
+        "chartBars",
+
+        "incomeCategories",
+
+        "expenseCategories",
+
+        "periodTable",
+
+        "dailyTable"
+
+    ].forEach(id=>{
+
+        $(id).textContent = "";
+
+    });
+
+
+    $("expenseDonut").style.background =
+        "#E2E8F0";
+
+
+    $("balanceCard").classList.remove(
+        "negative"
+    );
+
+
+    $("balanceStatus").textContent =
+
+        feesError || expensesError
+
+        ? "Firebase စာရင်း ဖတ်၍မရပါ။"
+
+        : "Firebase စာရင်း ရယူနေပါသည်...";
+
+}
+
+
+/* MAIN RENDER */
+
+function renderAll() {
+
+    renderMonthLabel();
+
+    const ready = reportReady();
+
+
+    $("btnCsv").disabled = !ready;
+
+    $("btnPdf").disabled = !ready;
+
+    $("toggleDaily").disabled = !ready;
+
+
+    $("errorBox").hidden =
+
+        !feesError && !expensesError;
+
+
+    $("errorBox").textContent =
+
+        "Firebase စာရင်း ဖတ်၍မရပါ။ "+
+
+        "Internet နှင့် Database Rules ပြန်စစ်ပါ။";
+
+
+    if(!ready) {
+
+        clearReport();
+
+        closeDetail();
+
+        return;
+
+    }
+
+
+    buildIncomeRecords();
+
+    buildExpenseRecords();
+
+    calculateMonthlyReport();
+
+    renderSummary();
+
+    renderChart();
+
+    renderIncomeCategories();
+
+    renderExpenseCategories();
+
+    renderPeriodTable();
+
+    renderDailyTable();
+
+
+    if(activeDetail) {
+
+        showDetail(
+
+            activeDetail.start,
+
+            activeDetail.end
+
+        );
+
+    }
+
+}
+
+
+/* CSV SECURITY */
+
+function csvCell(value) {
+
+    let text = String(value ?? "");
+
+    if(
+
+        typeof value !== "number" &&
+
+        /^[\s\uFEFF]*[=+\-@]/.test(text)
+
+    ) {
+
+        text = "'"+text;
+
+    }
+
+    return '"'+
+
+        text.replace(/"/g,'""')+
+
+        '"';
+
+}
+
+
+/* CSV EXPORT */
+
+$("btnCsv").onclick = ()=>{
+
+    if(!reportReady()) return;
+
+
+    const totals = getTotals();
+
+
+    const rows = [
+
+        ["SAK OFFICE MONTHLY REPORT"],
+
+        [selectedMonth],
+
+        [],
+
+        [
+            "ရက်စွဲ",
+            "ရငွေ",
+            "ကုန်ငွေ",
+            "လက်ကျန်ငွေ"
+        ]
+
+    ];
+
+
+    dailyReport.forEach(day=>{
+
+        rows.push([
+
+            day.date,
+
+            day.income,
+
+            day.expense,
+
+            day.balance
+
+        ]);
+
+    });
+
+
+    rows.push([
+
+        "စုစုပေါင်း",
+
+        totals.income,
+
+        totals.expense,
+
+        totals.balance
+
+    ]);
+
+
+    /* CATEGORY SUMMARY */
+
+    rows.push([]);
+
+    rows.push([
+
+        "ဝန်ဆောင်ခ အမျိုးအစား",
+
+        "ရငွေ"
+
+    ]);
+
+
+    groupCategories(monthlyIncomes)
+
+    .forEach(([name,value])=>{
+
+        rows.push([name,value]);
+
+    });
+
+
+    rows.push([]);
+
+    rows.push([
+
+        "အသုံးစရိတ်အမျိုးအစား",
+
+        "ကုန်ငွေ"
+
+    ]);
+
+
+    groupCategories(monthlyExpenses)
+
+    .forEach(([name,value])=>{
+
+        rows.push([name,value]);
+
+    });
+
+
+    /* ALL TRANSACTIONS */
+
+    rows.push([]);
+
+    rows.push([
+
+        "ရက်စွဲ",
+
+        "အချိန်",
+
+        "စာရင်းအမျိုးအစား",
+
+        "အမည် / အကြောင်းအရာ",
+
+        "ဝန်ဆောင်မှု / အသုံးစရိတ်",
+
+        "ငွေပမာဏ",
+
+        "မှတ်ချက်"
+
+    ]);
+
+
+    [
+
+        ...monthlyIncomes,
+
+        ...monthlyExpenses
+
+    ].sort((a,b)=>
+
+        (a.date+"T"+a.time)
+
+        .localeCompare(b.date+"T"+b.time)
+
+    ).forEach(item=>{
+
+        rows.push([
+
+            item.date,
+
+            item.time,
+
+            item.type === "income"
+
+                ? "ရငွေ"
+
+                : "ကုန်ငွေ",
+
+            item.name,
+
+            item.category,
+
+            item.amount,
+
+            item.note || ""
+
+        ]);
+
+    });
+
+
+    const csv = rows.map(row=>
+
+        row.map(csvCell).join(",")
+
+    ).join("\r\n");
+
+
+    const blob = new Blob(
+
+        ["\uFEFF"+csv],
+
+        {type:"text/csv;charset=utf-8;"}
+
+    );
+
+
+    const url =
+        URL.createObjectURL(blob);
+
+
+    const link =
+        document.createElement("a");
+
+    link.href = url;
+
+    link.download =
+
+        "SAK_Monthly_"+
+
+        selectedMonth+
+
+        ".csv";
+
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+
+    setTimeout(()=>{
+
+        URL.revokeObjectURL(url);
+
+    },1000);
+
+};
+
+
+/* PDF / PRINT */
+
+$("btnPdf").onclick = ()=>{
+
+    if(!reportReady()) return;
+
+    closeDetail();
+
+    window.print();
+
+};
+
+
+/* FIREBASE REALTIME LISTENERS */
+
+function startListeners() {
+
+    if(unsubscribeFees) {
+
+        unsubscribeFees();
+
+    }
+
+    if(unsubscribeExpenses) {
+
+        unsubscribeExpenses();
+
+    }
+
+
+    feesLoaded = false;
+
+    expensesLoaded = false;
+
+    feesError = false;
+
+    expensesError = false;
+
+    renderAll();
+
+
+    /* INCOME LISTENER */
+
+    unsubscribeFees = onValue(
+
+        ref(db,FEES_PATH),
+
+        snapshot=>{
+
+            feeRecords =
+                snapshotToArray(snapshot);
+
+            feesLoaded = true;
+
+            feesError = false;
+
+            renderAll();
+
+        },
+
+        error=>{
+
+            console.error(error);
+
+            feeRecords = [];
+
+            feesLoaded = false;
+
+            feesError = true;
+
+            renderAll();
+
+        }
+
+    );
+
+
+    /* EXPENSE LISTENER */
+
+    unsubscribeExpenses = onValue(
+
+        ref(db,EXPENSES_PATH),
+
+        snapshot=>{
+
+            expenseRecords =
+                snapshotToArray(snapshot);
+
+            expensesLoaded = true;
+
+            expensesError = false;
+
+            renderAll();
+
+        },
+
+        error=>{
+
+            console.error(error);
+
+            expenseRecords = [];
+
+            expensesLoaded = false;
+
+            expensesError = true;
+
+            renderAll();
+
+        }
+
+    );
+
+}
+
+
+/* BACK TO MAIN */
+
+$("btnBack").onclick = ()=>{
+
+    window.location.href =
+        "main.html";
+
+};
+
+
+/* FIREBASE LOGIN */
+
+requireLogin(user=>{
+
+    $("loadingPage").hidden = true;
+
+    $("protectedPage").hidden = false;
+
+    $("userEmail").textContent =
+        user.email || "";
+
+    updateHeaderSize();
+
+    startListeners();
+
+});
+
+
+/* AUTOMATIC MONTH CHANGE */
+
+let lastMonth =
+    currentMonthString();
+
+
+setInterval(()=>{
+
+    const month =
+        currentMonthString();
+
+    if(month !== lastMonth) {
+
+        const wasCurrent =
+
+            selectedMonth === lastMonth;
+
+        lastMonth = month;
+
+
+        if(wasCurrent) {
+
+            selectedMonth = month;
+
+            closeDetail();
+
+        }
+
+        renderAll();
+
+    }
+
+},60000);
+
+
+/* INITIALIZATION */
+
+renderMonthLabel();
+
+clearReport();
+
+
+window.addEventListener(
+
+    "pageshow",
+
+    event=>{
+
+        if(event.persisted) {
+
+            window.location.reload();
+
+        } else {
+
+            updateHeaderSize();
+
+        }
+
+    }
+
+);
+
+</script>
+
+</body>
+</html>
