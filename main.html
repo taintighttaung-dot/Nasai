@@ -1111,7 +1111,7 @@ svg {
 .menu-tab.active { background:var(--blue); color:white; border-color:var(--blue); }
 .menu-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
 .menu-grid .drawer-btn { min-height:120px; margin:0; padding:14px 8px; background:white; border-radius:17px; flex-direction:column; justify-content:center; text-align:center; font-size:12px; box-shadow:0 4px 12px #2563EB0D; overflow-wrap:anywhere; }
-.menu-grid .drawer-btn.highlight { background:#DBEAFE; }
+.menu-grid .drawer-btn.highlight, .menu-grid .drawer-btn:active { background:#DBEAFE; color:var(--blue); border-color:var(--blue); }
 .menu-icon { display:flex; align-items:center; justify-content:center; width:46px; height:46px; border-radius:13px; background:#E0F2FE; font-size:24px; }
 
 </style>
@@ -1526,7 +1526,7 @@ svg {
         </div>
         <section id="menuPage1" role="tabpanel" aria-labelledby="menuTab1">
             <div class="menu-grid">
-                <button type="button" class="drawer-btn highlight" id="btnDrawerSetRatesAndCalc"><span class="menu-icon" aria-hidden="true">💰</span><span>ဝန်ဆောင်ခသတ်မှတ် နှင့် တွက်ရန်</span></button>
+                <button type="button" class="drawer-btn" id="btnDrawerSetRatesAndCalc"><span class="menu-icon" aria-hidden="true">💰</span><span>ဝန်ဆောင်ခသတ်မှတ် နှင့် တွက်ရန်</span></button>
                 <button type="button" class="drawer-btn" id="btnDrawerExpenses"><span class="menu-icon" aria-hidden="true">🧾</span><span>အသုံးစရိတ် မှတ်တမ်း</span></button>
                 <button type="button" class="drawer-btn" id="btnMainDrawerWeekly"><span class="menu-icon" aria-hidden="true">📅</span><span>အပတ်စဉ် စာရင်း (ရငွေ/ကုန်ငွေ)</span></button>
                 <button type="button" class="drawer-btn" id="btnMainDrawerMonthly"><span class="menu-icon" aria-hidden="true">🗓</span><span>လချုပ် စာရင်း (ရငွေ/ကုန်ငွေ)</span></button>
@@ -3972,28 +3972,33 @@ $("fabAddStudent").onclick = ()=>{
 };
 
 
-$("btnDrawerSetRatesAndCalc").onclick = ()=>{
-
-    window.location.href =
-        "feecalc.html";
-
+const menuRoutes = {
+    btnDrawerSetRatesAndCalc: "feecalc.html",
+    btnDrawerExpenses: "expenses.html",
+    btnMainDrawerWeekly: "weekly.html",
+    btnMainDrawerMonthly: "monthly.html",
+    btnDrawerYearlyFees: "yearly.html"
 };
-
-
-$("btnMainDrawerWeekly").onclick = () => {
-    closeDrawer();
-    window.location.href = "weekly.html";
-};
-
-$("btnMainDrawerMonthly").onclick = () => {
-    closeDrawer();
-    window.location.href = "monthly.html";
-};
-
-$("btnDrawerYearlyFees").onclick = () => {
-    closeDrawer();
-    window.location.href = "yearly.html";
-};
+function highlightMenuCard(id) {
+    document.querySelectorAll(".menu-grid .drawer-btn").forEach(button => {
+        button.classList.toggle("highlight", button.id === id);
+    });
+    try { sessionStorage.setItem("sakSelectedMenuCard", id); } catch(e) {}
+}
+try {
+    const lastCard = sessionStorage.getItem("sakSelectedMenuCard");
+    if (lastCard && $(lastCard)) highlightMenuCard(lastCard);
+} catch(e) {}
+let menuNavigating = false;
+Object.entries(menuRoutes).forEach(([id, page]) => {
+    $(id).onclick = () => {
+        if (menuNavigating) return;
+        menuNavigating = true;
+        highlightMenuCard(id);
+        setTimeout(() => { window.location.href = page; }, 120);
+    };
+});
+window.addEventListener("pageshow", () => { menuNavigating = false; });
 
 /* PENDING PAGES */
 
@@ -4001,7 +4006,6 @@ const pendingPages = [
 
     "btnGoGraduationFiling",
 
-    "btnDrawerExpenses",
 
     "btnDrawerNewYearMajor",
 
@@ -4018,6 +4022,7 @@ pendingPages.forEach(id=>{
 
     $(id).onclick = ()=>{
 
+        if ($(id).classList.contains("drawer-btn")) highlightMenuCard(id);
         closeDrawer();
 
         showToast(
