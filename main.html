@@ -1,1196 +1,4466 @@
-<!-- ==================================== -->
-<!-- SAK OFFICE MENU V2                  -->
-<!-- TWO PAGES / TWO COLUMN CARD VIEW    -->
-<!-- ==================================== -->
+
+<!DOCTYPE html>
+<html lang="my">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
+
+<title>SAK OFFICE SYSTEM</title>
 
 <style>
 
-/* NEW DRAWER */
-
-#drawerPanelMain {
-    width:390px;
-    max-width:94vw;
-    background:#EFF7FF;
-    display:flex;
-    flex-direction:column;
-    overflow:hidden;
-    box-shadow:10px 0 35px #17335430;
+:root {
+    --blue:#2563EB;
+    --sky:#38BDF8;
+    --bg:#EFF7FF;
+    --text:#173354;
+    --muted:#64748B;
+    --border:#D8E8F6;
+    --danger:#DC2626;
 }
 
-#drawerPanelMain .drawer-header {
-    flex-shrink:0;
-    position:relative;
-    padding:20px 16px;
-    background:linear-gradient(
-        125deg,#2563EB,#38BDF8
-    );
+* {
+    box-sizing:border-box;
 }
 
-#drawerPanelMain .drawer-header h2 {
-    font-size:23px;
-    letter-spacing:1px;
-    margin:5px 0;
+html {
+    scroll-padding-top:95px;
 }
 
-#drawerPanelMain .drawer-header p {
-    font-size:10px;
-    color:#E0F2FE;
+body {
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:system-ui,sans-serif;
+    font-size:14px;
+    line-height:1.7;
 }
 
-#drawerPanelMain .drawer-close {
-    width:39px;
-    height:39px;
-    font-size:26px;
-    border-radius:12px;
-}
-
-#drawerPanelMain .drawer-header svg {
-    width:38px;
-    height:38px;
-}
-
-/* DRAWER BODY */
-
-#drawerPanelMain .drawer-body {
-    flex:1;
-    min-height:0;
-    display:flex;
-    flex-direction:column;
-    padding:12px;
-    overflow:hidden;
-    background:#EFF7FF;
-}
-
-/* PAGE TABS */
-
-.menu-page-tabs {
-    display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:5px;
-    padding:5px;
-    background:#DBEAFE;
-    border-radius:13px;
-    margin-bottom:15px;
-    flex-shrink:0;
-}
-
-.menu-page-tab {
-    border:none;
-    background:transparent;
-    color:#64748B;
-    border-radius:10px;
-    min-height:43px;
-    padding:8px 4px;
-    font-size:12px;
-    font-weight:bold;
+button,input {
     font-family:inherit;
 }
 
-.menu-page-tab.active {
-    background:white;
-    color:#2563EB;
-    box-shadow:0 3px 10px #2563EB15;
+button {
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
 }
 
-/* TWO PAGES */
-
-.menu-content-area {
-    flex:1;
-    min-height:0;
-    overflow-y:auto;
-    overflow-x:hidden;
-    overscroll-behavior:contain;
-    touch-action:pan-y;
-    scrollbar-width:none;
+button:disabled {
+    opacity:.5;
+    cursor:not-allowed;
 }
 
-.menu-content-area::-webkit-scrollbar {
-    display:none;
-}
-
-.menu-page {
-    width:100%;
-    padding:2px 1px 12px;
-}
-
-.menu-page[hidden] {
+[hidden] {
     display:none !important;
 }
 
-.menu-page-title {
-    padding:2px 4px 12px;
+/* FIXED TOP HEADER */
+
+.top-header {
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:150;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    box-shadow:0 4px 15px #17335425;
+}
+
+.header-top {
+    display:flex;
+    align-items:center;
+    gap:11px;
+    min-height:76px;
+    max-width:800px;
+    margin:auto;
+    padding:12px 17px;
+}
+
+.menu-btn,
+.logout-btn {
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    background:#FFFFFF25;
+    border:1px solid #FFFFFF60;
+    color:white;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.brand {
+    flex:1;
+    min-width:0;
+}
+
+.brand h2 {
+    margin:0;
+    font-size:20px;
+    letter-spacing:1px;
+}
+
+.brand small {
+    display:block;
+    color:#E0F2FE;
+    font-size:9px;
+    letter-spacing:.4px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width:800px;
+    margin:auto;
+    padding:90px 13px 120px;
+}
+
+/* SEARCH HEADER */
+
+.header {
+    position:relative;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    border-radius:20px;
+    padding:19px;
+    box-shadow:0 8px 25px #2563EB30;
+    z-index:20;
+}
+
+.header h1 {
+    margin:0 0 15px;
+    font-size:23px;
+}
+
+/* SEARCH BOX */
+
+.search-wrapper {
+    position:relative;
+}
+
+.search-area {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:white;
+    border:2px solid transparent;
+    border-radius:13px;
+    padding:0 12px;
     color:#64748B;
+}
+
+.search-area:focus-within {
+    border-color:#BAE6FD;
+    box-shadow:0 0 0 4px #FFFFFF30;
+}
+
+.search-area input {
+    width:100%;
+    min-width:0;
+    height:48px;
+    border:none;
+    outline:none;
+    background:transparent;
+    color:var(--text);
+    font-size:13px;
+}
+
+.search-area input::-webkit-search-cancel-button {
+    display:none;
+}
+
+#clearSearch {
+    background:transparent;
+    border:none;
+    color:#64748B;
+    font-size:23px;
+}
+
+/* LIVE SEARCH SUGGESTIONS */
+
+.suggestions {
+    position:absolute;
+    left:0;
+    right:0;
+    top:calc(100% + 8px);
+    background:white;
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:15px;
+    box-shadow:0 12px 35px #17335430;
+    overflow:hidden;
+    z-index:90;
+}
+
+.suggestion-heading {
+    background:#EFF6FF;
+    color:var(--blue);
+    padding:10px 13px;
     font-size:11px;
     font-weight:bold;
 }
 
-/* TWO COLUMN CARD VIEW */
-
-.menu-card-grid {
-    display:grid;
-    grid-template-columns:
-        repeat(2,minmax(0,1fr));
-    gap:11px;
+#suggestionList {
+    max-height:280px;
+    overflow-y:auto;
+    overscroll-behavior:contain;
 }
 
-#drawerPanelMain .menu-card-view {
+.suggestion-item {
     display:flex;
-    flex-direction:column;
     align-items:center;
-    justify-content:center;
+    gap:10px;
     width:100%;
-    min-width:0;
-    min-height:158px;
-    padding:15px 8px;
-    margin:0;
-    background:#FFFFFF;
-    border:1px solid #D8E8F6;
-    border-radius:19px;
-    color:#173354;
-    text-align:center;
-    box-shadow:0 5px 14px #2563EB0D;
-    transition:
-        transform .15s,
-        background .15s;
+    padding:11px;
+    background:white;
+    border:none;
+    border-bottom:1px solid #E6EEF7;
+    color:var(--text);
+    text-align:left;
 }
 
-#drawerPanelMain .menu-card-view:active {
-    transform:scale(.95);
+.suggestion-item:active {
     background:#DBEAFE;
 }
 
-/* BIG STICKER */
-
-.menu-sticker-big {
+.suggestion-avatar {
+    width:40px;
+    height:46px;
+    flex-shrink:0;
+    background:#DBEAFE;
+    color:var(--blue);
+    border-radius:9px;
     display:flex;
     align-items:center;
     justify-content:center;
-    width:80px;
-    height:80px;
-    flex-shrink:0;
-    border-radius:23px;
-    font-size:49px;
-    line-height:1;
-    margin-bottom:12px;
+    overflow:hidden;
 }
 
-.menu-card-label {
-    display:block;
-    text-align:center;
-    font-size:11px;
+.suggestion-avatar img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.suggestion-info {
+    flex:1;
+    min-width:0;
+}
+
+.suggestion-name {
+    font-size:12px;
     font-weight:bold;
-    line-height:1.8;
-    color:#173354;
     overflow-wrap:anywhere;
 }
 
-/* STICKER COLORS */
-
-.sticker-green {
-    background:#DCFCE7;
+.suggestion-meta {
+    font-size:10px;
+    color:var(--muted);
 }
 
-.sticker-red {
-    background:#FFE4E6;
+.suggestion-empty {
+    padding:20px 12px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
 }
 
-.sticker-blue {
-    background:#DBEAFE;
-}
-
-.sticker-sky {
+.view-all-btn {
+    width:100%;
     background:#E0F2FE;
+    color:var(--blue);
+    border:none;
+    padding:12px;
+    font-weight:bold;
+    font-size:12px;
 }
 
-.sticker-purple {
-    background:#EDE9FE;
+/* FIREBASE CONNECTION */
+
+.connection {
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:13px 3px;
+    font-size:11px;
+    color:var(--muted);
 }
 
-.sticker-yellow {
-    background:#FEF3C7;
+.dot {
+    width:9px;
+    height:9px;
+    background:#94A3B8;
+    border-radius:50%;
 }
 
-.sticker-pink {
-    background:#FCE7F3;
+.dot.online {
+    background:#22C55E;
+    box-shadow:0 0 8px #22C55E70;
 }
 
-/* PAGE NAVIGATION */
-
-.menu-page-footer {
-    flex-shrink:0;
-    background:#EFF7FF;
-    padding:12px 0 5px;
-    border-top:1px solid #D8E8F6;
+#currentUserEmail {
+    margin-left:auto;
+    font-size:10px;
+    overflow-wrap:anywhere;
 }
 
-.menu-page-dots {
+/* SUMMARY */
+
+.summary-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px;
+}
+
+.summary-card {
+    background:white;
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+
+.summary-icon {
+    width:40px;
+    height:40px;
+    background:#E0F2FE;
+    color:var(--blue);
+    border-radius:12px;
     display:flex;
     align-items:center;
     justify-content:center;
+    margin-bottom:8px;
+}
+
+.summary-label {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.summary-value {
+    font-size:24px;
+    font-weight:bold;
+    color:var(--blue);
+}
+
+#summarySelectedYear {
+    font-size:17px;
+}
+
+/* GENERAL CARD */
+
+.card {
+    margin-top:14px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:19px;
+    padding:15px;
+    box-shadow:0 4px 15px #2563EB0D;
+}
+
+.heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
     gap:8px;
     margin-bottom:13px;
 }
 
-.menu-dot {
-    width:8px;
-    height:8px;
-    padding:0;
-    border:none;
-    border-radius:20px;
-    background:#CBD5E1;
-    transition:width .2s;
+.heading h2 {
+    margin:0;
+    font-size:14px;
 }
 
-.menu-dot.active {
-    width:24px;
-    background:#2563EB;
+.heading small {
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:.7px;
 }
 
-.menu-page-navigation {
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:5px;
+/* QUICK ACTIONS */
+
+.quick-grid {
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
 }
-
-.menu-nav-button {
-    flex:1;
-    min-height:39px;
-    padding:7px 4px;
-    border:1px solid #BFDBFE;
-    border-radius:10px;
-    background:white;
-    color:#2563EB;
-    font-family:inherit;
-    font-size:10px;
-    font-weight:bold;
-}
-
-.menu-nav-button:disabled {
-    opacity:.35;
-}
-
-.menu-page-number {
-    min-width:38px;
-    text-align:center;
-    font-weight:bold;
-    color:#64748B;
-    font-size:11px;
-}
-
-/* HIDE MENU LOGOUT ONLY */
-
-#drawerLogout {
-    display:none !important;
-}
-
-/* MAIN QUICK ACTION ICONS */
 
 .quick-btn {
-    min-height:100px;
-    border-radius:16px;
-    padding:12px 5px;
+    min-height:83px;
+    padding:9px 4px;
+    background:#F1F7FF;
+    border:1px solid #DFECFA;
+    border-radius:14px;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:7px;
+    font-size:11px;
+    font-weight:bold;
 }
 
 .quick-btn svg {
+    color:var(--blue);
+}
+
+.quick-primary {
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    border:none;
+}
+
+.quick-primary svg {
+    color:white;
+}
+
+.quick-wide {
+    grid-column:span 2;
+}
+
+.quick-btn.filter-active {
+    background:#DBEAFE;
+    color:var(--blue);
+    border-color:var(--blue);
+}
+
+/* YEAR TABS */
+
+.year-tabs {
+    display:flex;
+    gap:5px;
+    background:#EFF6FF;
+    padding:5px;
+    border-radius:12px;
+    overflow-x:auto;
+}
+
+.year-btn {
+    min-width:76px;
+    min-height:40px;
+    flex-shrink:0;
+    padding:8px;
+    border:none;
+    border-radius:9px;
+    background:transparent;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.year-btn.active {
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    font-weight:bold;
+}
+
+.list-heading {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin:16px 0 12px;
+}
+
+.list-heading h3 {
+    margin:0;
+    font-size:13px;
+}
+
+.count-pill {
+    background:#DBEAFE;
+    color:var(--blue);
+    padding:5px 12px;
+    border-radius:20px;
+    font-weight:bold;
+    font-size:12px;
+    white-space:nowrap;
+}
+
+.search-banner {
+    background:#EFF6FF;
+    border:1px solid #BFDBFE;
+    color:var(--blue);
+    padding:11px;
+    border-radius:11px;
+    margin-bottom:12px;
+    font-size:12px;
+}
+
+.filter-banner {
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#E0F2FE;
+    color:var(--blue);
+    padding:10px;
+    border-radius:11px;
+    margin-bottom:12px;
+    font-size:12px;
+}
+
+.filter-banner span {
+    flex:1;
+}
+
+.filter-banner button {
+    background:white;
+    border:none;
+    border-radius:8px;
+    color:var(--blue);
+    padding:6px 10px;
+}
+
+/* STUDENT CARD */
+
+.student-card {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    background:#F8FBFF;
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:12px;
+    margin-bottom:10px;
+    text-align:left;
+}
+
+.student-avatar {
+    width:56px;
+    height:67px;
+    flex-shrink:0;
+    background:#DBEAFE;
+    color:var(--blue);
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.student-avatar img {
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.student-info {
+    flex:1;
+    min-width:0;
+}
+
+.student-name {
+    font-size:13px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
+
+.student-english {
+    color:var(--muted);
+    font-size:11px;
+    overflow-wrap:anywhere;
+}
+
+.student-meta {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.student-seat {
+    display:inline-block;
+    background:#E0F2FE;
+    color:var(--blue);
+    border-radius:7px;
+    padding:3px 8px;
+    font-size:10px;
+    margin-top:5px;
+}
+
+.student-arrow {
+    color:#7890A8;
+}
+
+/* EMPTY LIST */
+
+.empty {
+    text-align:center;
+    padding:30px 10px;
+}
+
+.empty-icon {
+    width:75px;
+    height:75px;
+    margin:auto;
+    background:#EFF6FF;
+    color:#93B9F4;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.empty h3 {
+    font-size:14px;
+    margin:15px 0 5px;
+}
+
+.empty p {
+    color:var(--muted);
+    font-size:12px;
+}
+
+/* FIXED BOTTOM BAR */
+
+.bottom-bar {
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    background:#173354;
+    padding:13px 16px;
+    padding-bottom:calc(
+        13px + env(safe-area-inset-bottom)
+    );
+    z-index:100;
+}
+
+.bottom-content {
+    max-width:760px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.bottom-text {
+    flex:1;
+    color:white;
+}
+
+.bottom-text small {
+    display:block;
+    color:#B9D5F5;
+    font-size:10px;
+}
+
+.add-btn {
+    min-height:46px;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    border:none;
+    border-radius:12px;
+    padding:10px 18px;
+    font-size:13px;
+    font-weight:bold;
+}
+
+/* SIDE DRAWER */
+
+.drawer-overlay {
+    position:fixed;
+    inset:0;
+    background:#0F172A85;
+    z-index:200;
+}
+
+.drawer {
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:310px;
+    max-width:88vw;
+    background:white;
+    overflow-y:auto;
+    transform:translateX(-105%);
+    visibility:hidden;
+    transition:transform .25s;
+    z-index:201;
+}
+
+.drawer.open {
+    transform:translateX(0);
+    visibility:visible;
+}
+
+.drawer-header {
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    padding:22px 17px;
+}
+
+.drawer-header h2 {
+    margin:10px 0;
+}
+
+.drawer-header p {
+    margin:0;
+    font-size:11px;
+}
+
+.drawer-close {
+    float:right;
+    width:36px;
+    height:36px;
+    background:#FFFFFF25;
+    border:none;
+    border-radius:9px;
+    color:white;
+    font-size:22px;
+}
+
+.drawer-body {
+    padding:13px;
+}
+
+.drawer-category {
+    margin:14px 4px 10px;
+    color:var(--muted);
+    font-size:11px;
+    font-weight:bold;
+}
+
+.drawer-btn {
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:12px 10px;
+    margin-bottom:8px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:#F5F9FF;
+    color:var(--text);
+    font-size:11px;
+    font-weight:bold;
+    text-align:left;
+}
+
+.drawer-btn.highlight {
+    background:#DBEAFE;
+    color:var(--blue);
+}
+
+/* MODALS */
+
+.modal-overlay {
+    position:fixed;
+    inset:0;
+    background:#0F172A85;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    z-index:300;
+}
+
+.modal {
+    width:100%;
+    max-width:480px;
+    max-height:88vh;
+    background:white;
+    border-radius:21px;
+    padding:20px;
+    overflow-y:auto;
+}
+
+.modal h3 {
+    margin:0 0 14px;
+    font-size:16px;
+}
+
+.detail-modal {
+    display:flex;
+    flex-direction:column;
+    padding:0;
+    overflow:hidden;
+}
+
+.modal-top {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:9px;
+    padding:15px 17px;
+    border-bottom:1px solid var(--border);
+    flex-shrink:0;
+}
+
+.modal-top h3 {
+    margin:0;
+    font-size:14px;
+}
+
+.close-icon {
     width:34px;
     height:34px;
+    flex-shrink:0;
+    background:#EFF6FF;
+    border:none;
+    border-radius:9px;
+    color:var(--muted);
+    font-size:22px;
 }
 
-.summary-icon {
-    width:52px;
-    height:52px;
-    border-radius:15px;
+.detail-profile {
+    padding:15px 17px 9px;
+    text-align:center;
+    background:#F8FBFF;
+    flex-shrink:0;
 }
 
-.summary-icon svg {
-    width:30px;
-    height:30px;
+.detail-photo {
+    display:block;
+    width:94px;
+    height:113px;
+    object-fit:cover;
+    margin:0 auto 9px;
+    border-radius:13px;
 }
 
-/* SMALL ANDROID PHONES */
+.detail-placeholder {
+    width:94px;
+    height:113px;
+    margin:0 auto 9px;
+    background:#DBEAFE;
+    color:var(--blue);
+    border-radius:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
 
-@media(max-width:360px) {
+.detail-name {
+    font-size:15px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
+}
 
-    #drawerPanelMain .drawer-body {
-        padding:10px;
+.detail-meta {
+    color:var(--muted);
+    font-size:11px;
+}
+
+/* EDIT DELETE BUTTONS */
+
+.detail-actions {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    padding:10px 16px 14px;
+    background:#F8FBFF;
+    border-bottom:1px solid var(--border);
+    flex-shrink:0;
+}
+
+.detail-edit-btn,
+.detail-delete-btn {
+    min-height:44px;
+    border-radius:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.detail-edit-btn {
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    border:none;
+}
+
+.detail-delete-btn {
+    background:#FFF1F2;
+    color:#DC2626;
+    border:1px solid #FECACA;
+}
+
+.detail-scroll {
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding:8px 17px 18px;
+}
+
+.detail-section {
+    border-left:3px solid var(--sky);
+    color:var(--blue);
+    font-weight:bold;
+    padding-left:9px;
+    margin:17px 0 5px;
+    font-size:13px;
+}
+
+.detail-row {
+    padding:10px 0;
+    border-bottom:1px solid #E6EEF7;
+}
+
+.detail-label {
+    color:var(--muted);
+    font-size:11px;
+}
+
+.detail-value {
+    font-size:13px;
+    font-weight:600;
+    overflow-wrap:anywhere;
+}
+
+/* DELETE CONFIRMATION */
+
+#deleteModal {
+    z-index:400;
+}
+
+.delete-symbol {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:65px;
+    height:65px;
+    margin:0 auto 15px;
+    background:#FEE2E2;
+    color:#DC2626;
+    border-radius:50%;
+}
+
+.delete-title {
+    text-align:center;
+}
+
+.delete-message {
+    color:var(--muted);
+    font-size:13px;
+    text-align:center;
+}
+
+.delete-actions {
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    margin-top:20px;
+}
+
+.cancel-btn,
+.confirm-delete {
+    border-radius:11px;
+    padding:12px;
+    font-weight:bold;
+    font-size:12px;
+}
+
+.cancel-btn {
+    background:#F1F5F9;
+    color:var(--text);
+    border:1px solid var(--border);
+}
+
+.confirm-delete {
+    background:#DC2626;
+    color:white;
+    border:none;
+}
+
+.modal-btn {
+    width:100%;
+    padding:12px;
+    margin-top:9px;
+    background:#EFF6FF;
+    color:var(--blue);
+    border:1px solid var(--border);
+    border-radius:11px;
+    font-weight:bold;
+}
+
+.modal-btn.primary {
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    border:none;
+}
+
+/* TOAST */
+
+.toast {
+    position:fixed;
+    left:50%;
+    bottom:95px;
+    transform:translateX(-50%);
+    width:max-content;
+    max-width:90%;
+    background:#173354;
+    color:white;
+    padding:12px 17px;
+    border-radius:12px;
+    font-size:12px;
+    z-index:500;
+}
+
+.loading {
+    padding:70px 20px;
+    text-align:center;
+    color:var(--blue);
+}
+
+svg {
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+@media(max-width:350px) {
+
+    .brand h2 {
+        font-size:17px;
     }
 
-    .menu-card-grid {
-        gap:8px;
+    .brand small {
+        font-size:8px;
     }
 
-    #drawerPanelMain .menu-card-view {
-        min-height:145px;
-        padding:12px 5px;
+    .header-top {
+        padding:12px 10px;
     }
 
-    .menu-sticker-big {
-        width:68px;
-        height:68px;
-        font-size:42px;
-        border-radius:19px;
+}
+
+@media(max-height:550px) {
+
+    .detail-photo,
+    .detail-placeholder {
+        width:45px;
+        height:55px;
     }
 
-    .menu-card-label {
-        font-size:10px;
+    .detail-profile {
+        padding:7px;
+    }
+
+}
+
+@media print {
+
+    .top-header,
+    .header,
+    .connection,
+    .summary-grid,
+    .quick-actions,
+    .year-tabs,
+    .bottom-bar,
+    .drawer,
+    .drawer-overlay,
+    .modal-overlay,
+    .toast,
+    .filter-banner,
+    .search-banner {
+        display:none !important;
+    }
+
+    body {
+        background:white;
+        overflow:visible !important;
+    }
+
+    .container {
+        padding:0;
+        max-width:100%;
+    }
+
+    .card {
+        border:none;
+        box-shadow:none;
+    }
+
+    .student-card {
+        break-inside:avoid;
     }
 
 }
 
 </style>
+</head>
+
+<body>
+
+<div class="loading" id="loadingPage">
+
+    Firebase Login စစ်ဆေးနေပါသည်...
+
+</div>
+
+<div id="protectedPage" hidden>
+
+
+<!-- FIXED TOP HEADER -->
+
+<div class="top-header" id="fixedHeader">
+
+    <div class="header-top">
+
+        <button class="menu-btn"
+            id="btnOpenMainDrawer"
+            data-icon="menu"
+            aria-label="Menu">
+        </button>
+
+        <div class="brand">
+
+            <h2>SAK OFFICE</h2>
+
+            <small>
+                STUDENT MANAGEMENT SYSTEM
+            </small>
+
+        </div>
+
+        <button class="logout-btn"
+            id="btnLogout"
+            data-icon="logout"
+            aria-label="Logout">
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- SCROLLABLE MAIN CONTENT -->
+
+<div class="container" id="mainContainer">
+
+
+<!-- SEARCH HEADER -->
+
+<header class="header">
+
+    <h1>ကျောင်းသားစာရင်း</h1>
+
+    <div class="search-wrapper"
+        id="searchWrapper">
+
+        <div class="search-area">
+
+            <span data-icon="search"></span>
+
+            <input type="search"
+                id="etSearchStudent"
+                placeholder="အမည် / ခုံနံပါတ် ရှာရန်..."
+                autocomplete="off"
+                aria-label="ကျောင်းသားရှာရန်">
+
+            <button id="clearSearch"
+                aria-label="ရှာဖွေမှုရှင်းရန်"
+                hidden>
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div class="suggestions"
+            id="searchSuggestions"
+            hidden>
+
+            <div class="suggestion-heading"
+                id="suggestionCount">
+
+                ရှာဖွေတွေ့ရှိမှု
+
+            </div>
+
+            <div id="suggestionList"></div>
+
+            <button class="view-all-btn"
+                id="viewAllResults">
+
+                ရလဒ်အားလုံး ကြည့်ရန်
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- FIREBASE STATUS -->
+
+<div class="connection">
+
+    <span class="dot" id="firebaseDot"></span>
+
+    <span id="firebaseStatus">
+
+        Firebase Connecting...
+
+    </span>
+
+    <span id="currentUserEmail"></span>
+
+</div>
+
+
+<!-- SUMMARY -->
+
+<div class="summary-grid">
+
+    <div class="summary-card">
+
+        <div class="summary-icon"
+            data-icon="users">
+        </div>
+
+        <div class="summary-label">
+
+            စုစုပေါင်း ကျောင်းသား
+
+        </div>
+
+        <div class="summary-value"
+            id="totalStudentCount">
+
+            —
+
+        </div>
+
+    </div>
+
+    <div class="summary-card">
+
+        <div class="summary-icon"
+            data-icon="graduation">
+        </div>
+
+        <div class="summary-label">
+
+            လက်ရှိရွေးချယ်ထားသောနှစ်
+
+        </div>
+
+        <div class="summary-value"
+            id="summarySelectedYear">
+
+            ပထမနှစ်
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- QUICK ACTIONS -->
+
+<section class="card quick-actions">
+
+    <div class="heading">
+
+        <h2>ရုံးလုပ်ငန်းများ</h2>
+
+        <small>QUICK ACTIONS</small>
+
+    </div>
+
+    <div class="quick-grid">
+
+        <button class="quick-btn"
+            id="btnOpenSeatPage">
+
+            <span data-icon="hash"></span>
+
+            ခုံနံပါတ်
+
+        </button>
+
+        <button class="quick-btn"
+            id="btnExportCsv">
+
+            <span data-icon="download"></span>
+
+            CSV/PDF
+
+        </button>
+
+        <button class="quick-btn quick-primary"
+            id="btnEnrollWeb">
+
+            <span data-icon="userplus"></span>
+
+            ကျောင်းအပ်ရန်
+
+        </button>
+
+        <button class="quick-btn"
+            id="btnGoDayDist">
+
+            <span data-icon="repeat"></span>
+
+            Day/အဝေးသင်
+
+        </button>
+
+        <button class="quick-btn"
+            id="btnGoMajorChange">
+
+            <span data-icon="book"></span>
+
+            မေဂျာပြောင်း
+
+        </button>
+
+        <button class="quick-btn"
+            id="btnGoSchoolTransfer">
+
+            <span data-icon="building"></span>
+
+            ကျောင်းပြောင်း
+
+        </button>
+
+        <button class="quick-btn"
+            id="btnGoGraduationFiling">
+
+            <span data-icon="graduation"></span>
+
+            ဘွဲ့ဖောင်စာရင်း
+
+        </button>
+
+        <button class="quick-btn quick-wide"
+            id="btnServiceLedger">
+
+            <span data-icon="briefcase"></span>
+
+            Office
+
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- STUDENT LIST -->
+
+<section class="card"
+    id="studentListSection">
+
+    <div class="heading">
+
+        <h2>အတန်းအလိုက် စာရင်းများ</h2>
+
+        <small>STUDENT DATABASE</small>
+
+    </div>
+
+    <div class="year-tabs" id="yearTabs"></div>
+
+    <div class="list-heading">
+
+        <h3 id="tvSelectedYearTitle">
+
+            ပထမနှစ် ကျောင်းသားစာရင်း
+
+        </h3>
+
+        <span class="count-pill"
+            id="tvStudentCount">
+
+            —
+
+        </span>
+
+    </div>
+
+    <div class="search-banner"
+        id="searchBanner"
+        hidden>
+    </div>
+
+    <div class="filter-banner"
+        id="filterBanner"
+        hidden>
+
+        <span id="filterText"></span>
+
+        <button id="clearFilter">
+
+            ရှင်းမည်
+
+        </button>
+
+    </div>
+
+    <div id="recyclerViewStudents"></div>
+
+    <div class="empty" id="tvEmptyStudents">
+
+        <div class="empty-icon"
+            data-icon="users">
+        </div>
+
+        <h3 id="emptyTitle">
+
+            စာရင်းများ ရယူနေပါသည်...
+
+        </h3>
+
+        <p id="emptyMessage"></p>
+
+    </div>
+
+</section>
+
+</div>
+
+
+<!-- FIXED BOTTOM BAR -->
+
+<div class="bottom-bar">
+
+    <div class="bottom-content">
+
+        <div class="bottom-text">
+
+            <small>
+
+                ကျောင်းသားအသစ် ထည့်ရန်
+
+            </small>
+
+            <strong>SAK Office System</strong>
+
+        </div>
+
+        <button class="add-btn"
+            id="fabAddStudent">
+
+            ＋ ထည့်ရန်
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- DRAWER OVERLAY -->
+
+<div id="drawerOverlay"
+    class="drawer-overlay"
+    hidden>
+</div>
+
+
+<!-- SIDE DRAWER -->
+
+<aside id="drawerPanelMain"
+    class="drawer"
+    aria-hidden="true">
+
+    <div class="drawer-header">
+
+        <button class="drawer-close"
+            id="btnMainDrawerClose">
+
+            ×
+
+        </button>
+
+        <span data-icon="graduation"></span>
+
+        <h2>SAK OFFICE</h2>
+
+        <p>
+
+            ဝန်ဆောင်ခ၊ အသုံးစရိတ်နှင့်
+            ရုံးလုပ်ငန်းစာရင်းများ
+
+        </p>
+
+    </div>
+
+    <div class="drawer-body">
+
+        <div class="drawer-category">
+
+            ငွေစာရင်းနှင့် ဝန်ဆောင်မှုများ
+
+        </div>
+
+        <button class="drawer-btn highlight"
+            id="btnDrawerSetRatesAndCalc">
+
+            💰 ဝန်ဆောင်ခသတ်မှတ် နှင့် တွက်ရန်
+
+        </button>
+
+        <button class="drawer-btn"
+            id="btnDrawerExpenses">
+
+            🧾 အသုံးစရိတ် မှတ်တမ်း
+
+        </button>
+
+        <button class="drawer-btn"
+            id="btnMainDrawerWeekly">
+
+            📅 အပတ်စဉ် စာရင်း (ရငွေ/ကုန်ငွေ)
+
+        </button>
+
+        <button class="drawer-btn"
+            id="btnMainDrawerMonthly">
+
+            🗓 လချုပ် စာရင်း (ရငွေ/ကုန်ငွေ)
+
+        </button>
+
+        <button class="drawer-btn"
+            id="btnDrawerYearlyFees">
+
+            📊 တစ်နှစ်စာ ဝန်ဆောင်ခစာရင်း
+
+        </button>
+
+        <div class="drawer-category">
+
+            လျှောက်ထားမှုနှင့် ထောက်ခံစာများ
+
+        </div>
+
+        <button class="drawer-btn"
+            id="btnDrawerNewYearMajor">
+
+            🎓 နှစ်သစ်မေဂျာလျှောက်ထားခြင်း
+
+        </button>
+
+        <button class="drawer-btn"
+            id="btnDrawerSeniorYearMajor">
+
+            📘 နှစ်ချို့မေဂျာလျှောက်ထားခြင်း
+
+        </button>
+
+        <button class="drawer-btn"
+            id="btnDrawerWithdrawSchool">
+
+            🚪 ကျောင်းနုတ်ထွက်
+
+        </button>
+
+        <button class="drawer-btn"
+            id="btnDrawerNotEnrolledCert">
+
+            📄 ကျောင်းမအပ်ထားကြောင်းထောက်ခံစာ
+
+        </button>
+
+        <button class="drawer-btn"
+            id="drawerLogout">
+
+            ⇥ အကောင့်ထွက်ရန်
+
+        </button>
+
+    </div>
+
+</aside>
+
+
+<!-- STUDENT DETAILS MODAL -->
+
+<div class="modal-overlay"
+    id="detailModal"
+    hidden>
+
+    <div class="modal detail-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="ကျောင်းသားအသေးစိတ်">
+
+        <div class="modal-top">
+
+            <h3>
+
+                ကျောင်းသား အသေးစိတ်အချက်အလက်
+
+            </h3>
+
+            <button class="close-icon"
+                id="closeDetail"
+                aria-label="ပိတ်ရန်">
+
+                ×
+
+            </button>
+
+        </div>
+
+        <div class="detail-profile">
+
+            <img id="detailPhoto"
+                class="detail-photo"
+                alt="ကျောင်းသားဓာတ်ပုံ"
+                hidden>
+
+            <div class="detail-placeholder"
+                id="detailPlaceholder"
+                data-icon="user">
+            </div>
+
+            <div class="detail-name"
+                id="detailName">
+            </div>
+
+            <div class="detail-meta"
+                id="detailMeta">
+            </div>
+
+        </div>
+
+        <div class="detail-actions">
+
+            <button class="detail-edit-btn"
+                id="btnEditStudent">
+
+                <span data-icon="edit"></span>
+
+                Edit ပြင်ရန်
+
+            </button>
+
+            <button class="detail-delete-btn"
+                id="btnDeleteStudent">
+
+                <span data-icon="trash"></span>
+
+                Delete ဖျက်ရန်
+
+            </button>
+
+        </div>
+
+        <div class="detail-scroll"
+            id="detailContent">
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- DELETE CONFIRMATION MODAL -->
+
+<div class="modal-overlay"
+    id="deleteModal"
+    hidden>
+
+    <div class="modal"
+        role="dialog"
+        aria-modal="true">
+
+        <div class="delete-symbol"
+            data-icon="trash">
+        </div>
+
+        <h3 class="delete-title">
+
+            ကျောင်းသားစာရင်း ဖျက်မည်လား။
+
+        </h3>
+
+        <p class="delete-message"
+            id="deleteMessage">
+        </p>
+
+        <p class="delete-message">
+
+            ဖျက်ပြီးပါက Backup မရှိလျှင်
+            ပြန်လည်ရယူနိုင်မည် မဟုတ်ပါ။
+
+        </p>
+
+        <div class="delete-actions">
+
+            <button class="cancel-btn"
+                id="cancelDelete">
+
+                မဖျက်တော့ပါ
+
+            </button>
+
+            <button class="confirm-delete"
+                id="confirmDelete">
+
+                အပြီးတိုင် ဖျက်မည်
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- EXPORT MODAL -->
+
+<div class="modal-overlay"
+    id="exportModal"
+    hidden>
+
+    <div class="modal">
+
+        <h3>ကျောင်းသားစာရင်း ထုတ်ယူရန်</h3>
+
+        <p class="delete-message">
+
+            လက်ရှိဖော်ပြထားသော စာရင်းကို
+            ထုတ်ယူနိုင်ပါသည်။
+
+        </p>
+
+        <button class="modal-btn primary"
+            id="downloadCsv">
+
+            CSV File ထုတ်ယူမည်
+
+        </button>
+
+        <button class="modal-btn"
+            id="printPdf">
+
+            PDF / Print ထုတ်ယူမည်
+
+        </button>
+
+        <button class="modal-btn"
+            id="closeExport">
+
+            ပိတ်မည်
+
+        </button>
+
+    </div>
+
+</div>
+
+</div>
+
+
+<!-- TOAST MESSAGE -->
+
+<div class="toast"
+    id="toast"
+    role="status"
+    hidden>
+</div>
 
 
 <script type="module">
 
-/* ==================================== */
-/* SAK OFFICE MENU INITIALIZATION       */
-/* ==================================== */
+import {
 
-const setupOfficeMenu = () => {
+    auth,
+    db,
+    isAdmin,
+    requireLogin,
+    listenStudents,
+    deleteStudent,
+    logout
 
-    const drawer =
-        document.getElementById(
-            "drawerPanelMain"
-        );
+} from "./firebase.js";
 
-    if(!drawer) {
-        console.error("Main Drawer မတွေ့ပါ");
-        return;
-    }
+import {
 
-    if(drawer.dataset.menuV2 === "true") {
-        return;
-    }
+    ref,
+    onValue
 
-    const drawerBody =
-        drawer.querySelector(".drawer-body");
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
-    if(!drawerBody) {
-        return;
-    }
 
+const $ = id => document.getElementById(id);
 
-    /* ORIGINAL BUTTON IDS */
 
-    const requiredIds = [
+/* SVG ICONS */
 
-        "btnDrawerSetRatesAndCalc",
+const icons = {
 
-        "btnDrawerExpenses",
+    menu:
+        '<path d="M4 6h16M4 12h16M4 18h16"/>',
 
-        "btnMainDrawerWeekly",
+    search:
+        '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4"/>',
 
-        "btnMainDrawerMonthly",
+    user:
+        '<circle cx="12" cy="7" r="4"/><path d="M4 22v-3a8 8 0 0 1 16 0v3"/>',
 
-        "btnDrawerYearlyFees",
+    users:
+        '<circle cx="9" cy="7" r="3"/><path d="M3 21v-3a6 6 0 0 1 12 0v3M16 4a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5v2"/>',
 
-        "btnDrawerNewYearMajor",
+    graduation:
+        '<path d="m2 10 10-5 10 5-10 5zM6 12v5c3 3 9 3 12 0v-5M22 10v7"/>',
 
-        "btnDrawerSeniorYearMajor",
+    userplus:
+        '<circle cx="9" cy="7" r="4"/><path d="M2 22v-3a7 7 0 0 1 14 0v3M19 8v8M15 12h8"/>',
 
-        "btnDrawerWithdrawSchool",
+    hash:
+        '<path d="M5 9h15M4 15h15M10 3 8 21M17 3l-2 18"/>',
 
-        "btnDrawerNotEnrolledCert"
+    download:
+        '<path d="M12 3v12m-5-5 5 5 5-5M4 17v4h16v-4"/>',
 
-    ];
+    repeat:
+        '<path d="M3 7h17l-4-4M21 17H4l4 4M3 7l4 4M21 17l-4-4"/>',
 
+    book:
+        '<path d="M12 5v16M3 3c4 0 6 0 9 3 3-3 5-3 9-3v16c-4 0-6 0-9 3-3-3-5-3-9-3z"/>',
 
-    /* CHECK ORIGINAL MENU */
+    building:
+        '<rect x="4" y="3" width="16" height="19" rx="2"/><path d="M8 7h2m4 0h2M8 11h2m4 0h2M8 15h2m4 0h2"/>',
 
-    if(!requiredIds.every(id=>
+    briefcase:
+        '<rect x="3" y="7" width="18" height="14" rx="3"/><path d="M8 7V3h8v4M3 13h18"/>',
 
-        document.getElementById(id)
+    logout:
+        '<path d="M10 3H3v18h7M10 12h12m-5-5 5 5-5 5"/>',
 
-    )) {
+    chevron:
+        '<path d="m9 5 7 7-7 7"/>',
 
-        console.error(
-            "မူရင်း Menu Button ID မကိုက်ညီပါ"
-        );
+    edit:
+        '<path d="m15 5 4 4M4 20l4-1L21 6l-4-4L4 15z"/>',
 
-        return;
-
-    }
-
-    drawer.dataset.menuV2 = "true";
-
-
-    /* PAGE ONE: FINANCIAL REPORT */
-
-    const financeMenus = [
-
-        {
-            id:"btnDrawerSetRatesAndCalc",
-
-            icon:"💰",
-
-            title:
-                "ဝန်ဆောင်ခသတ်မှတ်နှင့် တွက်ရန်",
-
-            color:"sticker-green",
-
-            url:"feecalc.html"
-        },
-
-        {
-            id:"btnDrawerExpenses",
-
-            icon:"🧾",
-
-            title:
-                "အသုံးစရိတ်မှတ်တမ်း",
-
-            color:"sticker-red",
-
-            url:"expenses.html"
-        },
-
-        {
-            id:"btnMainDrawerWeekly",
-
-            icon:"📅",
-
-            title:
-                "အပတ်စဉ်စာရင်း",
-
-            color:"sticker-blue",
-
-            url:"weekly.html"
-        },
-
-        {
-            id:"btnMainDrawerMonthly",
-
-            icon:"🗓️",
-
-            title:
-                "လချုပ်စာရင်း",
-
-            color:"sticker-sky",
-
-            url:"monthly.html"
-        },
-
-        {
-            id:"btnDrawerYearlyFees",
-
-            icon:"📊",
-
-            title:
-                "နှစ်ချုပ်စာရင်း",
-
-            color:"sticker-purple",
-
-            url:"yearly.html"
-        }
-
-    ];
-
-
-    /* PAGE TWO: OFFICE SERVICES */
-
-    const officeMenus = [
-
-        {
-            id:"btnDrawerNewYearMajor",
-
-            icon:"🎓",
-
-            title:
-                "နှစ်သစ်မေဂျာလျှောက်ထားခြင်း",
-
-            color:"sticker-blue"
-        },
-
-        {
-            id:"btnDrawerSeniorYearMajor",
-
-            icon:"📚",
-
-            title:
-                "နှစ်ချို့မေဂျာလျှောက်ထားခြင်း",
-
-            color:"sticker-yellow"
-        },
-
-        {
-            id:"btnDrawerWithdrawSchool",
-
-            icon:"🚪",
-
-            title:
-                "ကျောင်းနုတ်ထွက်",
-
-            color:"sticker-pink"
-        },
-
-        {
-            id:"btnDrawerNotEnrolledCert",
-
-            icon:"📄",
-
-            title:
-                "ကျောင်းမအပ်ထားကြောင်း ထောက်ခံစာ",
-
-            color:"sticker-green"
-        }
-
-    ];
-
-
-    /* PRESERVE ORIGINAL BUTTONS */
-
-    const originalButtons = new Map();
-
-    requiredIds.forEach(id=>{
-
-        originalButtons.set(
-
-            id,
-
-            document.getElementById(id)
-
-        );
-
-    });
-
-
-    /* PRESERVE ORIGINAL LOGOUT REFERENCE */
-
-    const originalLogout =
-        document.getElementById(
-            "drawerLogout"
-        );
-
-
-    /* BUILD MENU LAYOUT */
-
-    drawerBody.innerHTML = `
-
-        <div class="menu-page-tabs">
-
-            <button type="button"
-                class="menu-page-tab active"
-                id="financeMenuTab"
-                aria-selected="true">
-
-                ငွေစာရင်း
-
-            </button>
-
-            <button type="button"
-                class="menu-page-tab"
-                id="officeMenuTab"
-                aria-selected="false">
-
-                ရုံးလုပ်ငန်းများ
-
-            </button>
-
-        </div>
-
-
-        <div class="menu-content-area"
-            id="officeMenuContent">
-
-            <section class="menu-page"
-                id="financeMenuPage">
-
-                <div class="menu-page-title">
-
-                    ငွေစာရင်းနှင့် ဝန်ဆောင်မှုများ
-
-                </div>
-
-                <div class="menu-card-grid"
-                    id="financeMenuGrid">
-                </div>
-
-            </section>
-
-
-            <section class="menu-page"
-                id="officeMenuPage"
-                hidden>
-
-                <div class="menu-page-title">
-
-                    လျှောက်ထားမှုနှင့် ထောက်ခံစာများ
-
-                </div>
-
-                <div class="menu-card-grid"
-                    id="officeMenuGrid">
-                </div>
-
-            </section>
-
-        </div>
-
-
-        <div class="menu-page-footer">
-
-            <div class="menu-page-dots">
-
-                <button type="button"
-                    id="menuDotOne"
-                    class="menu-dot active"
-                    aria-label="စာမျက်နှာ ၁">
-                </button>
-
-                <button type="button"
-                    id="menuDotTwo"
-                    class="menu-dot"
-                    aria-label="စာမျက်နှာ ၂">
-                </button>
-
-            </div>
-
-
-            <div class="menu-page-navigation">
-
-                <button type="button"
-                    id="previousMenuPage"
-                    class="menu-nav-button"
-                    disabled>
-
-                    ‹ ရှေ့စာမျက်နှာ
-
-                </button>
-
-
-                <span class="menu-page-number"
-                    id="menuPageNumber">
-
-                    1 / 2
-
-                </span>
-
-
-                <button type="button"
-                    id="nextMenuPage"
-                    class="menu-nav-button">
-
-                    နောက်စာမျက်နှာ ›
-
-                </button>
-
-            </div>
-
-        </div>
-
-    `;
-
-
-    /* KEEP OLD LOGOUT HIDDEN */
-
-    if(originalLogout) {
-
-        originalLogout.hidden = true;
-
-        originalLogout.tabIndex = -1;
-
-        originalLogout.setAttribute(
-
-            "aria-hidden",
-
-            "true"
-
-        );
-
-        drawerBody.appendChild(
-            originalLogout
-        );
-
-    }
-
-
-    /* CREATE MENU CARD */
-
-    function createMenuCard(menu) {
-
-        const button =
-            originalButtons.get(menu.id);
-
-        if(!button) return null;
-
-        button.type = "button";
-
-        button.className =
-            "drawer-btn menu-card-view";
-
-        button.innerHTML = `
-
-            <span class="menu-sticker-big
-                ${menu.color}"
-                aria-hidden="true">
-
-                ${menu.icon}
-
-            </span>
-
-            <span class="menu-card-label">
-
-                ${menu.title}
-
-            </span>
-
-        `;
-
-
-        button.setAttribute(
-
-            "aria-label",
-
-            menu.title
-
-        );
-
-
-        /* FINANCIAL PAGE CONNECTION */
-
-        if(menu.url) {
-
-            button.onclick = ()=>{
-
-                window.location.href =
-                    menu.url;
-
-            };
-
-        }
-
-        /*
-           Page 2 ခလုတ်များတွင်
-           မူရင်း onclick Function ကို
-           မဖျက်ဘဲ ဆက်ထားပါသည်။
-        */
-
-        return button;
-
-    }
-
-
-    /* RENDER FINANCE CARDS */
-
-    const financeGrid =
-        document.getElementById(
-            "financeMenuGrid"
-        );
-
-    financeMenus.forEach(menu=>{
-
-        const card =
-            createMenuCard(menu);
-
-        if(card) {
-
-            financeGrid.appendChild(card);
-
-        }
-
-    });
-
-
-    /* RENDER OFFICE CARDS */
-
-    const officeGrid =
-        document.getElementById(
-            "officeMenuGrid"
-        );
-
-    officeMenus.forEach(menu=>{
-
-        const card =
-            createMenuCard(menu);
-
-        if(card) {
-
-            officeGrid.appendChild(card);
-
-        }
-
-    });
-
-
-    /* PAGE CONTROLS */
-
-    const financeTab =
-        document.getElementById(
-            "financeMenuTab"
-        );
-
-    const officeTab =
-        document.getElementById(
-            "officeMenuTab"
-        );
-
-    const financePage =
-        document.getElementById(
-            "financeMenuPage"
-        );
-
-    const officePage =
-        document.getElementById(
-            "officeMenuPage"
-        );
-
-    const menuContent =
-        document.getElementById(
-            "officeMenuContent"
-        );
-
-    const previousButton =
-        document.getElementById(
-            "previousMenuPage"
-        );
-
-    const nextButton =
-        document.getElementById(
-            "nextMenuPage"
-        );
-
-    const dotOne =
-        document.getElementById(
-            "menuDotOne"
-        );
-
-    const dotTwo =
-        document.getElementById(
-            "menuDotTwo"
-        );
-
-    const pageNumber =
-        document.getElementById(
-            "menuPageNumber"
-        );
-
-
-    let currentPage = 1;
-
-
-    /* CHANGE MENU PAGE */
-
-    function showMenuPage(page) {
-
-        if(page !== 1 && page !== 2) {
-            return;
-        }
-
-        currentPage = page;
-
-
-        financePage.hidden = page !== 1;
-
-        officePage.hidden = page !== 2;
-
-
-        financeTab.classList.toggle(
-
-            "active",
-
-            page === 1
-
-        );
-
-        officeTab.classList.toggle(
-
-            "active",
-
-            page === 2
-
-        );
-
-
-        financeTab.setAttribute(
-
-            "aria-selected",
-
-            String(page === 1)
-
-        );
-
-        officeTab.setAttribute(
-
-            "aria-selected",
-
-            String(page === 2)
-
-        );
-
-
-        dotOne.classList.toggle(
-
-            "active",
-
-            page === 1
-
-        );
-
-        dotTwo.classList.toggle(
-
-            "active",
-
-            page === 2
-
-        );
-
-
-        previousButton.disabled =
-            page === 1;
-
-        nextButton.disabled =
-            page === 2;
-
-
-        pageNumber.textContent =
-
-            page+" / 2";
-
-
-        menuContent.scrollTop = 0;
-
-    }
-
-
-    /* TAB BUTTONS */
-
-    financeTab.onclick = ()=>{
-
-        showMenuPage(1);
-
-    };
-
-
-    officeTab.onclick = ()=>{
-
-        showMenuPage(2);
-
-    };
-
-
-    previousButton.onclick = ()=>{
-
-        showMenuPage(1);
-
-    };
-
-
-    nextButton.onclick = ()=>{
-
-        showMenuPage(2);
-
-    };
-
-
-    dotOne.onclick = ()=>{
-
-        showMenuPage(1);
-
-    };
-
-
-    dotTwo.onclick = ()=>{
-
-        showMenuPage(2);
-
-    };
-
-
-    /* LEFT / RIGHT SWIPE */
-
-    let touchStartX = 0;
-
-    let touchStartY = 0;
-
-    let tracking = false;
-
-    let lastSwipeTime = 0;
-
-
-    menuContent.addEventListener(
-
-        "touchstart",
-
-        event=>{
-
-            if(event.touches.length !== 1) {
-
-                tracking = false;
-                return;
-
-            }
-
-            tracking = true;
-
-            touchStartX =
-                event.touches[0].clientX;
-
-            touchStartY =
-                event.touches[0].clientY;
-
-        },
-
-        {passive:true}
-
-    );
-
-
-    menuContent.addEventListener(
-
-        "touchend",
-
-        event=>{
-
-            if(!tracking) return;
-
-            tracking = false;
-
-            if(!event.changedTouches.length) {
-                return;
-            }
-
-            const endX =
-                event.changedTouches[0].clientX;
-
-            const endY =
-                event.changedTouches[0].clientY;
-
-            const diffX =
-                endX-touchStartX;
-
-            const diffY =
-                endY-touchStartY;
-
-
-            if(
-
-                Math.abs(diffX) > 60 &&
-
-                Math.abs(diffX) >
-                    Math.abs(diffY)*1.5
-
-            ) {
-
-                if(diffX < 0 &&
-                    currentPage === 1) {
-
-                    lastSwipeTime = Date.now();
-
-                    showMenuPage(2);
-
-                } else if(diffX > 0 &&
-                    currentPage === 2) {
-
-                    lastSwipeTime = Date.now();
-
-                    showMenuPage(1);
-
-                }
-
-            }
-
-        },
-
-        {passive:true}
-
-    );
-
-
-    menuContent.addEventListener(
-
-        "touchcancel",
-
-        ()=>{
-
-            tracking = false;
-
-        },
-
-        {passive:true}
-
-    );
-
-
-    /* PREVENT ACCIDENTAL CLICK AFTER SWIPE */
-
-    menuContent.addEventListener(
-
-        "click",
-
-        event=>{
-
-            if(Date.now()-lastSwipeTime < 350) {
-
-                event.preventDefault();
-
-                event.stopImmediatePropagation();
-
-            }
-
-        },
-
-        true
-
-    );
-
-
-    /* RESET PAGE WHEN DRAWER OPENS */
-
-    const drawerObserver =
-        new MutationObserver(()=>{
-
-            if(drawer.classList.contains("open")) {
-
-                showMenuPage(1);
-
-            }
-
-        });
-
-
-    drawerObserver.observe(
-
-        drawer,
-
-        {
-
-            attributes:true,
-
-            attributeFilter:["class"]
-
-        }
-
-    );
-
-
-    /* INITIAL PAGE */
-
-    showMenuPage(1);
+    trash:
+        '<path d="M3 6h18M8 6V3h8v3M5 6l1 15h12l1-15M10 10v7M14 10v7"/>'
 
 };
 
 
-/* RUN AFTER ORIGINAL MAIN SCRIPT */
+function icon(name,size=23) {
 
-if(document.readyState === "loading") {
+    return `<svg
 
-    document.addEventListener(
+        viewBox="0 0 24 24"
 
-        "DOMContentLoaded",
+        width="${size}"
 
-        setupOfficeMenu,
+        height="${size}"
 
-        {once:true}
+        fill="none"
 
-    );
+        stroke="currentColor"
 
-} else {
+        stroke-width="1.8"
 
-    setupOfficeMenu();
+        aria-hidden="true">
+
+        ${icons[name] || ""}
+
+    </svg>`;
 
 }
 
+
+document.querySelectorAll("[data-icon]")
+.forEach(element => {
+
+    element.innerHTML = icon(
+        element.dataset.icon
+    );
+
+});
+
+
+/* VARIABLES */
+
+let students = [];
+
+let selectedYear = 1;
+
+let selectedStudentId = "";
+
+let pendingDeleteId = "";
+
+let deletingStudent = false;
+
+let dataLoaded = false;
+
+let dataError = false;
+
+let connected = false;
+
+let changeFilter = "";
+
+let searchMode = "all";
+
+let searchIndex = new Map();
+
+let unsubscribeStudents = null;
+
+
+const yearNames = [
+
+    "",
+    "ပထမနှစ်",
+    "ဒုတိယနှစ်",
+    "တတိယနှစ်",
+    "စတုတ္ထနှစ်",
+    "ပဉ္စမနှစ်",
+    "ဆဋ္ဌမနှစ်"
+
+];
+
+
+const requestedYear = new URLSearchParams(
+
+    window.location.search
+
+).get("year");
+
+
+if(yearNames.indexOf(requestedYear) > 0) {
+
+    selectedYear = yearNames.indexOf(
+        requestedYear
+    );
+
+}
+
+
+/* FIXED HEADER SIZE */
+
+function updateHeaderSize() {
+
+    const height = $("fixedHeader").offsetHeight;
+
+    if(height > 0) {
+
+        $("mainContainer").style.paddingTop =
+            (height + 14) + "px";
+
+        document.documentElement.style.scrollPaddingTop =
+            (height + 14) + "px";
+
+    }
+
+}
+
+window.addEventListener(
+    "resize",
+    updateHeaderSize
+);
+
+
+/* TOAST MESSAGE */
+
+let toastTimer;
+
+
+function showToast(message) {
+
+    $("toast").textContent = message;
+
+    $("toast").hidden = false;
+
+    clearTimeout(toastTimer);
+
+    toastTimer = setTimeout(()=>{
+
+        $("toast").hidden = true;
+
+    },3000);
+
+}
+
+
+/* SAFE TEXT ELEMENT */
+
+function textElement(tag,className,value) {
+
+    const element =
+        document.createElement(tag);
+
+    element.className = className;
+
+    element.textContent =
+
+        value == null
+
+        ? ""
+
+        : String(value);
+
+    return element;
+
+}
+
+
+/* NORMALIZE SEARCH TEXT */
+
+function normalize(value) {
+
+    return String(value ?? "")
+
+        .normalize("NFC")
+
+        .toLowerCase()
+
+        .replace(/[၀-၉]/g,d =>
+
+            String("၀၁၂၃၄၅၆၇၈၉".indexOf(d))
+
+        )
+
+        .replace(/[\u200B-\u200D\uFEFF]/g,"")
+
+        .replace(/\s+/g," ")
+
+        .trim();
+
+}
+
+
+function compact(value) {
+
+    return normalize(value)
+        .replace(/\s/g,"");
+
+}
+
+
+/* STUDENT HELPERS */
+
+function getStudentYear(student) {
+
+    const value = normalize(
+
+        student.spinnerYear ||
+
+        student.year ||
+
+        ""
+
+    );
+
+    if(/^[1-6]$/.test(value)) {
+
+        return Number(value);
+
+    }
+
+    return Math.max(
+
+        0,
+
+        yearNames.indexOf(value)
+
+    );
+
+}
+
+
+function getYearName(student) {
+
+    return yearNames[getStudentYear(student)] ||
+
+        student.spinnerYear ||
+
+        "အတန်း မသတ်မှတ်ရသေးပါ";
+
+}
+
+
+function getName(student) {
+
+    return student.etNameMm ||
+
+        student.nameMm ||
+
+        student.name ||
+
+        "အမည်မရှိ";
+
+}
+
+
+function getEnglishName(student) {
+
+    return student.etNameEn ||
+
+        student.nameEn ||
+
+        "";
+
+}
+
+
+function getMajor(student) {
+
+    return student.spinnerMajor ||
+
+        student.major ||
+
+        "";
+
+}
+
+
+function getSeat(student) {
+
+    const year = getStudentYear(student);
+
+    let seat = student["etY"+year+"Seat"];
+
+    if(year === 5 || year === 6) {
+
+        for(let i=1;i<=3;i++) {
+
+            if(
+
+                compact(student["etExtra"+i+"Label"])
+
+                ===
+
+                compact(yearNames[year])
+
+            ) {
+
+                seat = student[
+                    "etExtra"+i+"Seat"
+                ];
+
+                break;
+
+            }
+
+        }
+
+    }
+
+    return seat || student.seatNo || "";
+
+}
+
+
+function getAllSeats(student) {
+
+    return [
+
+        getSeat(student),
+
+        student.etY1Seat,
+
+        student.etY2Seat,
+
+        student.etY3Seat,
+
+        student.etY4Seat,
+
+        student.etExtra1Seat,
+
+        student.etExtra2Seat,
+
+        student.etExtra3Seat,
+
+        student.etMatricSeatNo
+
+    ].filter(Boolean);
+
+}
+
+
+/* BUILD SEARCH INDEX */
+
+function buildSearchIndex() {
+
+    searchIndex = new Map();
+
+    students.forEach(student => {
+
+        const values = [
+
+            getName(student),
+
+            getEnglishName(student),
+
+            getMajor(student),
+
+            getYearName(student),
+
+            ...getAllSeats(student)
+
+        ];
+
+        searchIndex.set(student.id,{
+
+            name:compact(getName(student)),
+
+            english:compact(
+                getEnglishName(student)
+            ),
+
+            all:compact(values.join(" ")),
+
+            seats:getAllSeats(student)
+                .map(compact)
+
+        });
+
+    });
+
+}
+
+
+/* SEARCH MATCHING */
+
+function matchesSearch(student,query) {
+
+    const index =
+        searchIndex.get(student.id);
+
+    if(!index) return false;
+
+    if(searchMode === "seat") {
+
+        return index.seats.some(seat =>
+
+            seat.includes(compact(query))
+
+        );
+
+    }
+
+    const terms = normalize(query)
+
+        .split(" ")
+
+        .filter(Boolean);
+
+    return terms.every(term =>
+
+        index.all.includes(compact(term))
+
+    );
+
+}
+
+
+/* SEARCH SCORE */
+
+function searchScore(student,query) {
+
+    const index = searchIndex.get(student.id);
+
+    if(!index) return 0;
+
+    const q = compact(query);
+
+    if(
+
+        index.name === q ||
+
+        index.english === q ||
+
+        index.seats.includes(q)
+
+    ) {
+
+        return 100;
+
+    }
+
+    if(
+
+        index.name.startsWith(q) ||
+
+        index.english.startsWith(q)
+
+    ) {
+
+        return 80;
+
+    }
+
+    if(
+
+        index.name.includes(q) ||
+
+        index.english.includes(q)
+
+    ) {
+
+        return 60;
+
+    }
+
+    return 30;
+
+}
+
+
+/* SEARCH ALL YEARS */
+
+function getSearchResults() {
+
+    const query = normalize(
+
+        $("etSearchStudent").value
+
+    );
+
+    if(!query || !dataLoaded) {
+
+        return [];
+
+    }
+
+    return students
+
+        .filter(student =>
+
+            matchesSearch(student,query)
+
+        )
+
+        .sort((a,b)=>
+
+            searchScore(b,query) -
+
+            searchScore(a,query) ||
+
+            Number(b.createdAt || 0) -
+
+            Number(a.createdAt || 0)
+
+        );
+
+}
+
+
+/* PHOTO */
+
+function validPhoto(photo) {
+
+    return typeof photo === "string" &&
+
+        /^data:image\/(jpeg|png|webp);base64,/i
+
+        .test(photo);
+
+}
+
+
+function createAvatar(student,className,size=28) {
+
+    const avatar =
+        document.createElement("div");
+
+    avatar.className = className;
+
+    avatar.innerHTML = icon("user",size);
+
+    if(validPhoto(student.photo)) {
+
+        const image =
+            document.createElement("img");
+
+        image.alt = "ကျောင်းသားဓာတ်ပုံ";
+
+        image.loading = "lazy";
+
+        image.onerror = ()=>{
+
+            avatar.innerHTML =
+                icon("user",size);
+
+        };
+
+        avatar.textContent = "";
+
+        avatar.appendChild(image);
+
+        image.src = student.photo;
+
+    }
+
+    return avatar;
+
+}
+
+
+/* SEARCH SUGGESTION CARD */
+
+function createSuggestion(student) {
+
+    const item =
+        document.createElement("button");
+
+    item.type = "button";
+
+    item.className = "suggestion-item";
+
+    const avatar = createAvatar(
+
+        student,
+
+        "suggestion-avatar",
+
+        22
+
+    );
+
+    const info =
+        document.createElement("div");
+
+    info.className = "suggestion-info";
+
+    info.append(
+
+        textElement(
+
+            "div",
+
+            "suggestion-name",
+
+            getName(student)
+
+        ),
+
+        textElement(
+
+            "div",
+
+            "suggestion-meta",
+
+            getEnglishName(student)
+
+        ),
+
+        textElement(
+
+            "div",
+
+            "suggestion-meta",
+
+            [
+
+                getYearName(student),
+
+                getMajor(student),
+
+                getSeat(student)
+
+            ].filter(Boolean).join(" · ")
+
+        )
+
+    );
+
+    const arrow =
+        document.createElement("span");
+
+    arrow.innerHTML = icon("chevron",17);
+
+    item.append(avatar,info,arrow);
+
+    item.onclick = ()=>{
+
+        hideSuggestions();
+
+        $("etSearchStudent").blur();
+
+        showStudentDetail(student.id);
+
+    };
+
+    return item;
+
+}
+
+
+/* LIVE SEARCH RESULTS */
+
+function renderSuggestions() {
+
+    const query = normalize(
+
+        $("etSearchStudent").value
+
+    );
+
+    if(!query || !isAdmin(auth.currentUser)) {
+
+        hideSuggestions();
+
+        return;
+
+    }
+
+    const container =
+        $("suggestionList");
+
+    container.textContent = "";
+
+    $("searchSuggestions").hidden = false;
+
+    $("viewAllResults").hidden = true;
+
+    if(!dataLoaded) {
+
+        $("suggestionCount").textContent =
+            "Firebase စာရင်း";
+
+        container.appendChild(
+
+            textElement(
+
+                "div",
+
+                "suggestion-empty",
+
+                dataError
+
+                ? "စာရင်းဖတ်၍မရပါ။"
+
+                : "စာရင်းရယူနေပါသည်..."
+
+            )
+
+        );
+
+        return;
+
+    }
+
+    const results = getSearchResults();
+
+    $("suggestionCount").textContent =
+
+        "ရှာဖွေတွေ့ရှိမှု — " +
+
+        results.length +
+
+        " ဦး";
+
+    if(!results.length) {
+
+        container.appendChild(
+
+            textElement(
+
+                "div",
+
+                "suggestion-empty",
+
+                "ကိုက်ညီသော ကျောင်းသား မတွေ့ပါ။"
+
+            )
+
+        );
+
+        return;
+
+    }
+
+    results.slice(0,10).forEach(student=>{
+
+        container.appendChild(
+
+            createSuggestion(student)
+
+        );
+
+    });
+
+    $("viewAllResults").hidden = false;
+
+    $("viewAllResults").textContent =
+
+        "ရလဒ်အားလုံး (" +
+
+        results.length +
+
+        " ဦး) ကြည့်ရန်";
+
+}
+
+
+function hideSuggestions() {
+
+    $("searchSuggestions").hidden = true;
+
+}
+
+
+function handleSearch() {
+
+    changeFilter = "";
+
+    $("clearSearch").hidden =
+
+        !$("etSearchStudent").value &&
+
+        searchMode !== "seat";
+
+    renderStudents();
+
+    renderSuggestions();
+
+}
+
+
+/* SEARCH EVENTS */
+
+$("etSearchStudent").addEventListener(
+
+    "input",
+
+    handleSearch
+
+);
+
+
+$("etSearchStudent").addEventListener(
+
+    "compositionend",
+
+    handleSearch
+
+);
+
+
+$("etSearchStudent").addEventListener(
+
+    "focus",
+
+    renderSuggestions
+
+);
+
+
+function scrollToStudentList() {
+
+    $("studentListSection").scrollIntoView({
+
+        behavior:"smooth",
+
+        block:"start"
+
+    });
+
+}
+
+
+function viewAllResults() {
+
+    hideSuggestions();
+
+    $("etSearchStudent").blur();
+
+    scrollToStudentList();
+
+}
+
+
+$("viewAllResults").onclick =
+    viewAllResults;
+
+
+$("etSearchStudent").addEventListener(
+
+    "keydown",
+
+    event=>{
+
+        if(event.key === "Enter" &&
+
+            !event.isComposing) {
+
+            event.preventDefault();
+
+            viewAllResults();
+
+        }
+
+        if(event.key === "Escape") {
+
+            hideSuggestions();
+
+            $("etSearchStudent").blur();
+
+        }
+
+    }
+
+);
+
+
+document.addEventListener(
+
+    "pointerdown",
+
+    event=>{
+
+        if(
+
+            !$("searchWrapper").contains(
+
+                event.target
+
+            )
+
+        ) {
+
+            hideSuggestions();
+
+        }
+
+    }
+
+);
+
+
+/* CLEAR SEARCH */
+
+function clearSearch() {
+
+    $("etSearchStudent").value = "";
+
+    $("etSearchStudent").placeholder =
+        "အမည် / ခုံနံပါတ် ရှာရန်...";
+
+    searchMode = "all";
+
+    $("clearSearch").hidden = true;
+
+    hideSuggestions();
+
+    renderStudents();
+
+}
+
+
+$("clearSearch").onclick =
+    clearSearch;
+
+
+/* SEAT NUMBER SEARCH */
+
+$("btnOpenSeatPage").onclick = ()=>{
+
+    searchMode = "seat";
+
+    changeFilter = "";
+
+    $("etSearchStudent").value = "";
+
+    $("etSearchStudent").placeholder =
+        "ခုံနံပါတ် ရိုက်ထည့်ပါ...";
+
+    $("clearSearch").hidden = false;
+
+    renderStudents();
+
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
+    $("etSearchStudent").focus();
+
+};
+
+
+/* CHANGE TYPE FILTER */
+
+function matchesChange(student) {
+
+    const type = normalize(
+
+        student.spinnerChangeType
+
+    );
+
+    if(changeFilter === "DayDist") {
+
+        return type.includes("day") ||
+
+            type.includes("အဝေးသင်");
+
+    }
+
+    return type.includes(
+
+        normalize(changeFilter)
+
+    );
+
+}
+
+
+function setChangeFilter(value) {
+
+    changeFilter =
+
+        changeFilter === value
+
+        ? ""
+
+        : value;
+
+    clearSearch();
+
+    scrollToStudentList();
+
+}
+
+
+$("btnGoDayDist").onclick = ()=>{
+
+    setChangeFilter("DayDist");
+
+};
+
+
+$("btnGoMajorChange").onclick = ()=>{
+
+    setChangeFilter("မေဂျာပြောင်း");
+
+};
+
+
+$("btnGoSchoolTransfer").onclick = ()=>{
+
+    setChangeFilter("ကျောင်းပြောင်း");
+
+};
+
+
+$("clearFilter").onclick = ()=>{
+
+    changeFilter = "";
+
+    renderStudents();
+
+};
+
+
+/* GET FILTERED STUDENTS */
+
+function getFilteredStudents() {
+
+    if(normalize(
+
+        $("etSearchStudent").value
+
+    )) {
+
+        return getSearchResults();
+
+    }
+
+    if(changeFilter) {
+
+        return students.filter(
+            matchesChange
+        );
+
+    }
+
+    return students.filter(student =>
+
+        getStudentYear(student) === selectedYear
+
+    );
+
+}
+
+
+/* YEAR BUTTONS */
+
+for(let i=1;i<=6;i++) {
+
+    const button =
+        document.createElement("button");
+
+    button.id = "btnYear"+i;
+
+    button.className = "year-btn";
+
+    button.dataset.year = i;
+
+    button.textContent = yearNames[i];
+
+    button.onclick = ()=>{
+
+        selectedYear = i;
+
+        changeFilter = "";
+
+        clearSearch();
+
+    };
+
+    $("yearTabs").appendChild(button);
+
+}
+
+
+/* STUDENT CARD */
+
+function createStudentCard(student) {
+
+    const card =
+        document.createElement("button");
+
+    card.type = "button";
+
+    card.className = "student-card";
+
+    const avatar = createAvatar(
+
+        student,
+
+        "student-avatar",
+
+        30
+
+    );
+
+    const info =
+        document.createElement("div");
+
+    info.className = "student-info";
+
+    info.appendChild(
+
+        textElement(
+
+            "div",
+
+            "student-name",
+
+            getName(student)
+
+        )
+
+    );
+
+    if(getEnglishName(student)) {
+
+        info.appendChild(
+
+            textElement(
+
+                "div",
+
+                "student-english",
+
+                getEnglishName(student)
+
+            )
+
+        );
+
+    }
+
+    info.append(
+
+        textElement(
+
+            "div",
+
+            "student-meta",
+
+            getYearName(student)+" · "+
+
+            (getMajor(student) ||
+
+            "မေဂျာ မရှိသေးပါ")
+
+        ),
+
+        textElement(
+
+            "span",
+
+            "student-seat",
+
+            "ခုံနံပါတ် - "+
+
+            (getSeat(student) || "မရှိပါ")
+
+        )
+
+    );
+
+    const arrow =
+        document.createElement("span");
+
+    arrow.className = "student-arrow";
+
+    arrow.innerHTML = icon("chevron",20);
+
+    card.append(avatar,info,arrow);
+
+    card.onclick = ()=>{
+
+        showStudentDetail(student.id);
+
+    };
+
+    return card;
+
+}
+
+
+/* RENDER STUDENT LIST */
+
+function renderStudents() {
+
+    const query = normalize(
+
+        $("etSearchStudent").value
+
+    );
+
+    const searching = !!query;
+
+    const filtered =
+        getFilteredStudents();
+
+    document.querySelectorAll(".year-btn")
+
+    .forEach(button=>{
+
+        const active =
+
+            !searching &&
+
+            !changeFilter &&
+
+            Number(button.dataset.year)
+
+                === selectedYear;
+
+        button.classList.toggle(
+
+            "active",
+
+            active
+
+        );
+
+    });
+
+    $("btnGoDayDist").classList.toggle(
+
+        "filter-active",
+
+        changeFilter === "DayDist"
+
+    );
+
+    $("btnGoMajorChange").classList.toggle(
+
+        "filter-active",
+
+        changeFilter === "မေဂျာပြောင်း"
+
+    );
+
+    $("btnGoSchoolTransfer").classList.toggle(
+
+        "filter-active",
+
+        changeFilter === "ကျောင်းပြောင်း"
+
+    );
+
+    $("totalStudentCount").textContent =
+
+        dataLoaded
+
+        ? students.length+" ဦး"
+
+        : "—";
+
+    $("summarySelectedYear").textContent =
+
+        searching || changeFilter
+
+        ? "အတန်းအားလုံး"
+
+        : yearNames[selectedYear];
+
+    $("tvSelectedYearTitle").textContent =
+
+        searching
+
+        ? "ရှာဖွေတွေ့ရှိသော ကျောင်းသားများ"
+
+        : changeFilter
+
+        ? "ပြောင်းလဲမှု ကျောင်းသားစာရင်း"
+
+        : yearNames[selectedYear]+
+          " ကျောင်းသားစာရင်း";
+
+    $("tvStudentCount").textContent =
+
+        dataLoaded
+
+        ? filtered.length+" ဦး"
+
+        : "—";
+
+    $("searchBanner").hidden =
+
+        !searching || !dataLoaded;
+
+    $("searchBanner").textContent =
+
+        "အတန်းအားလုံးမှ " +
+
+        filtered.length +
+
+        " ဦး တွေ့ရှိပါသည်။";
+
+    $("filterBanner").hidden =
+
+        !changeFilter || searching;
+
+    $("filterText").textContent =
+
+        changeFilter === "DayDist"
+
+        ? "Day / အဝေးသင်"
+
+        : changeFilter;
+
+    const container =
+        $("recyclerViewStudents");
+
+    container.textContent = "";
+
+    $("tvEmptyStudents").hidden =
+
+        dataLoaded && filtered.length > 0;
+
+    if(dataError) {
+
+        $("emptyTitle").textContent =
+            "Firebase စာရင်း ဖတ်၍မရပါ။";
+
+        $("emptyMessage").textContent =
+            "Internet နှင့် Database Rules စစ်ဆေးပါ။";
+
+        return;
+
+    }
+
+    if(!dataLoaded) {
+
+        $("emptyTitle").textContent =
+            "စာရင်းများ ရယူနေပါသည်...";
+
+        $("emptyMessage").textContent = "";
+
+        return;
+
+    }
+
+    if(!filtered.length) {
+
+        $("emptyTitle").textContent =
+
+            searching
+
+            ? "ရှာဖွေထားသော ကျောင်းသား မတွေ့ပါ"
+
+            : "ကျောင်းသားစာရင်း မရှိသေးပါ";
+
+        $("emptyMessage").textContent =
+
+            searching
+
+            ? "အမည် သို့မဟုတ် ခုံနံပါတ် ပြန်စစ်ပါ။"
+
+            : "အောက်မှ + ထည့်ရန် ခလုတ်ဖြင့် ထည့်နိုင်ပါသည်။";
+
+        return;
+
+    }
+
+    const fragment =
+        document.createDocumentFragment();
+
+    filtered.forEach(student=>{
+
+        fragment.appendChild(
+
+            createStudentCard(student)
+
+        );
+
+    });
+
+    container.appendChild(fragment);
+
+}
+
+
+/* NRC FORMAT */
+
+function getNrc(student,prefix) {
+
+    const state =
+
+        student["sp"+prefix+"NrcState"] || "";
+
+    const town =
+
+        student["sp"+prefix+"NrcTownship"] || "";
+
+    const type =
+
+        student["sp"+prefix+"NrcType"] || "";
+
+    const number =
+
+        student["et"+prefix+"Nrc"] || "";
+
+    return state +
+
+        (state &&
+
+        !String(state).endsWith("/")
+
+        ? "/" : "") +
+
+        town + type + number;
+
+}
+
+
+/* ADDRESS FORMAT */
+
+function getAddress(student,prefix) {
+
+    return [
+
+        student["et"+prefix+"Village"],
+
+        student["et"+prefix+"HouseNo"],
+
+        student["sp"+prefix+"Ward"],
+
+        student["sp"+prefix+"Township"],
+
+        student["sp"+prefix+"District"],
+
+        student["sp"+prefix+"Region"]
+
+    ].filter(Boolean).join("၊ ");
+
+}
+
+
+/* DETAIL ROW */
+
+function addDetail(label,value) {
+
+    const row =
+        document.createElement("div");
+
+    row.className = "detail-row";
+
+    row.append(
+
+        textElement(
+
+            "div",
+
+            "detail-label",
+
+            label
+
+        ),
+
+        textElement(
+
+            "div",
+
+            "detail-value",
+
+            value == null || value === ""
+
+                ? "—"
+
+                : value
+
+        )
+
+    );
+
+    $("detailContent").appendChild(row);
+
+}
+
+
+function addDetailSection(title) {
+
+    $("detailContent").appendChild(
+
+        textElement(
+
+            "div",
+
+            "detail-section",
+
+            title
+
+        )
+
+    );
+
+}
+
+
+/* EDUCATION DETAILS */
+
+function checked(value) {
+
+    return value === true ||
+
+        value === "true" ||
+
+        value === 1;
+
+}
+
+
+function addEducationDetail(student,prefix,title) {
+
+    const seat =
+        student["et"+prefix+"Seat"];
+
+    const session =
+        student["et"+prefix+"Session"];
+
+    const pass =
+        checked(student["cb"+prefix+"Pass"]);
+
+    const fail =
+        checked(student["cb"+prefix+"Fail"]);
+
+    if(!seat && !session && !pass && !fail) {
+
+        return;
+
+    }
+
+    addDetailSection(title);
+
+    addDetail("ခုံနံပါတ်",seat);
+
+    addDetail("ပညာသင်နှစ်",session);
+
+    addDetail(
+
+        "အောင် / ရှုံး",
+
+        pass ? "အောင်"
+
+        : fail ? "ရှုံး"
+
+        : "—"
+
+    );
+
+}
+
+
+/* OPEN STUDENT DETAILS */
+
+function showStudentDetail(studentId) {
+
+    if(!isAdmin(auth.currentUser)) return;
+
+    const student = students.find(
+
+        item => item.id === studentId
+
+    );
+
+    if(!student) {
+
+        showToast(
+            "ကျောင်းသားစာရင်း မရှိတော့ပါ။"
+        );
+
+        return;
+
+    }
+
+    selectedStudentId = student.id;
+
+    hideSuggestions();
+
+    $("etSearchStudent").blur();
+
+    $("detailName").textContent =
+        getName(student);
+
+    $("detailMeta").textContent =
+
+        getYearName(student)+" · "+
+
+        getMajor(student);
+
+    $("detailContent").textContent = "";
+
+    $("detailPhoto").hidden = true;
+
+    $("detailPhoto").removeAttribute("src");
+
+    $("detailPlaceholder").hidden = false;
+
+    if(validPhoto(student.photo)) {
+
+        $("detailPhoto").onerror = function() {
+
+            this.hidden = true;
+
+            $("detailPlaceholder").hidden = false;
+
+        };
+
+        $("detailPhoto").src = student.photo;
+
+        $("detailPhoto").hidden = false;
+
+        $("detailPlaceholder").hidden = true;
+
+    }
+
+    addDetailSection("ကိုယ်ရေးအချက်အလက်");
+
+    addDetail(
+        "အမည် (မြန်မာလို)",
+        getName(student)
+    );
+
+    addDetail(
+        "အမည် (English)",
+        getEnglishName(student)
+    );
+
+    addDetail(
+        "အတန်း",
+        getYearName(student)
+    );
+
+    addDetail(
+        "မေဂျာ",
+        getMajor(student)
+    );
+
+    addDetail(
+        "ခုံနံပါတ်",
+        getSeat(student)
+    );
+
+    addDetail(
+        "ပြောင်းလဲမှု",
+        student.spinnerChangeType
+    );
+
+    addDetail(
+        "မှတ်ပုံတင်",
+        getNrc(student,"")
+    );
+
+    addDetail(
+        "မွေးသက္ကရာဇ်",
+        student.etDob
+    );
+
+    addDetail(
+        "သွေးအမျိုးအစား",
+        student.etBloodType
+    );
+
+    addDetail(
+        "ကျောင်းသားအလုပ်အကိုင်",
+        student.etStudentJob
+    );
+
+
+    /* PARENT DETAILS */
+
+    addDetailSection("မိဘအချက်အလက်");
+
+    addDetail(
+        "အဖအမည်",
+        student.etFatherNameMm
+    );
+
+    addDetail(
+        "အဖအမည် (English)",
+        student.etFatherNameEn
+    );
+
+    addDetail(
+        "အဖ မှတ်ပုံတင်",
+        getNrc(student,"Father")
+    );
+
+    addDetail(
+        "အမိအမည်",
+        student.etMotherNameMm
+    );
+
+    addDetail(
+        "အမိအမည် (English)",
+        student.etMotherNameEn
+    );
+
+    addDetail(
+        "အမိ မှတ်ပုံတင်",
+        getNrc(student,"Mother")
+    );
+
+    addDetail(
+        "မိဘအလုပ်အကိုင်",
+        student.etParentJob
+    );
+
+
+    /* CONTACT DETAILS */
+
+    addDetailSection("ဆက်သွယ်ရန် လိပ်စာ");
+
+    addDetail(
+        "မိဘလိပ်စာ",
+        getAddress(student,"Parent")
+    );
+
+    addDetail(
+        "မိဘဖုန်းနံပါတ်",
+        student.etParentPhone
+    );
+
+    addDetail(
+        "ကျောင်းသားလိပ်စာ",
+        getAddress(student,"Student")
+    );
+
+    addDetail(
+        "ကျောင်းသားဖုန်းနံပါတ်",
+        student.etStudentPhone
+    );
+
+
+    /* MATRICULATION */
+
+    addDetailSection(
+        "အထက်တန်းပညာရေးမှတ်တမ်း"
+    );
+
+    addDetail(
+        "အထက်တန်းအောင်ခုနှစ်",
+        student.etMatricYear
+    );
+
+    addDetail(
+        "စာစစ်ဌာန",
+        student.etMatricCenter
+    );
+
+    addDetail(
+        "အထက်တန်းခုံအမှတ်",
+        student.etMatricSeatNo
+    );
+
+
+    /* EDUCATION HISTORY */
+
+    for(let i=1;i<=4;i++) {
+
+        addEducationDetail(
+
+            student,
+
+            "Y"+i,
+
+            yearNames[i]
+
+        );
+
+    }
+
+    for(let i=1;i<=3;i++) {
+
+        addEducationDetail(
+
+            student,
+
+            "Extra"+i,
+
+            student["etExtra"+i+"Label"] ||
+
+            "အပို ("+i+")"
+
+        );
+
+    }
+
+    if(student.createdAt) {
+
+        addDetail(
+
+            "စာရင်းသွင်းသည့်အချိန်",
+
+            new Date(student.createdAt)
+
+                .toLocaleString("en-GB")
+
+        );
+
+    }
+
+    if(student.updatedAt) {
+
+        addDetail(
+
+            "နောက်ဆုံးပြင်ဆင်သည့်အချိန်",
+
+            new Date(student.updatedAt)
+
+                .toLocaleString("en-GB")
+
+        );
+
+    }
+
+    $("detailModal").hidden = false;
+
+    $("detailContent").scrollTop = 0;
+
+    updateBodyScroll();
+
+}
+
+
+/* CLOSE DETAILS */
+
+function closeStudentDetail() {
+
+    if(deletingStudent) return;
+
+    $("detailModal").hidden = true;
+
+    $("detailContent").textContent = "";
+
+    $("detailPhoto").removeAttribute("src");
+
+    $("detailName").textContent = "";
+
+    $("detailMeta").textContent = "";
+
+    selectedStudentId = "";
+
+    updateBodyScroll();
+
+}
+
+
+$("closeDetail").onclick =
+    closeStudentDetail;
+
+
+/* EDIT STUDENT */
+
+$("btnEditStudent").onclick = ()=>{
+
+    if(!isAdmin(auth.currentUser)) return;
+
+    if(!selectedStudentId || deletingStudent) {
+
+        return;
+
+    }
+
+    window.location.href =
+
+        "addstudents.html?edit="+
+
+        encodeURIComponent(selectedStudentId);
+
+};
+
+
+/* DELETE CONFIRMATION */
+
+$("btnDeleteStudent").onclick = ()=>{
+
+    if(!isAdmin(auth.currentUser)) return;
+
+    if(deletingStudent) return;
+
+    if(!connected) {
+
+        showToast(
+            "Internet Connection ပြန်စစ်ပါ။"
+        );
+
+        return;
+
+    }
+
+    const student = students.find(
+
+        item => item.id === selectedStudentId
+
+    );
+
+    if(!student) {
+
+        showToast(
+            "ကျောင်းသားစာရင်း မရှိတော့ပါ။"
+        );
+
+        return;
+
+    }
+
+    pendingDeleteId = student.id;
+
+    $("deleteMessage").textContent =
+
+        getName(student)+
+
+        " ၏ အချက်အလက်အားလုံးကို အပြီးတိုင် ဖျက်မည်လား။";
+
+    $("deleteModal").hidden = false;
+
+    updateBodyScroll();
+
+};
+
+
+/* CANCEL DELETE */
+
+$("cancelDelete").onclick = ()=>{
+
+    if(deletingStudent) return;
+
+    pendingDeleteId = "";
+
+    $("deleteModal").hidden = true;
+
+    updateBodyScroll();
+
+};
+
+
+/* DELETE FIREBASE RECORD */
+
+$("confirmDelete").onclick = async ()=>{
+
+    if(!isAdmin(auth.currentUser)) return;
+
+    if(!pendingDeleteId || deletingStudent) {
+
+        return;
+
+    }
+
+    if(!connected) {
+
+        showToast(
+            "Internet Connection ပြန်စစ်ပါ။"
+        );
+
+        return;
+
+    }
+
+    const id = pendingDeleteId;
+
+    deletingStudent = true;
+
+    const actionButtons = [
+
+        "confirmDelete",
+
+        "cancelDelete",
+
+        "btnEditStudent",
+
+        "btnDeleteStudent",
+
+        "closeDetail"
+
+    ];
+
+    actionButtons.forEach(buttonId=>{
+
+        $(buttonId).disabled = true;
+
+    });
+
+    $("confirmDelete").textContent =
+        "ဖျက်နေပါသည်...";
+
+    try {
+
+        await deleteStudent(id);
+
+        students = students.filter(
+
+            student => student.id !== id
+
+        );
+
+        buildSearchIndex();
+
+        pendingDeleteId = "";
+
+        selectedStudentId = "";
+
+        $("deleteModal").hidden = true;
+
+        $("detailModal").hidden = true;
+
+        $("detailContent").textContent = "";
+
+        $("detailPhoto").removeAttribute("src");
+
+        $("detailName").textContent = "";
+
+        $("detailMeta").textContent = "";
+
+        hideSuggestions();
+
+        renderStudents();
+
+        showToast(
+            "ကျောင်းသားစာရင်း ဖျက်ပြီးပါပြီ။"
+        );
+
+    } catch(error) {
+
+        alert(
+
+            "ဖျက်၍မရပါ။ "+error.message
+
+        );
+
+    } finally {
+
+        deletingStudent = false;
+
+        actionButtons.forEach(buttonId=>{
+
+            $(buttonId).disabled = false;
+
+        });
+
+        $("confirmDelete").textContent =
+            "အပြီးတိုင် ဖျက်မည်";
+
+        updateBodyScroll();
+
+    }
+
+};
+
+
+/* BODY SCROLL CONTROL */
+
+function updateBodyScroll() {
+
+    const locked =
+
+        $("drawerPanelMain")
+            .classList.contains("open") ||
+
+        !$("detailModal").hidden ||
+
+        !$("deleteModal").hidden ||
+
+        !$("exportModal").hidden;
+
+    document.body.style.overflow =
+
+        locked ? "hidden" : "";
+
+}
+
+
+/* SIDE DRAWER */
+
+function openDrawer() {
+
+    hideSuggestions();
+
+    $("etSearchStudent").blur();
+
+    $("drawerPanelMain").classList.add("open");
+
+    $("drawerPanelMain").setAttribute(
+
+        "aria-hidden",
+
+        "false"
+
+    );
+
+    $("drawerOverlay").hidden = false;
+
+    updateBodyScroll();
+
+}
+
+
+function closeDrawer() {
+
+    $("drawerPanelMain").classList.remove("open");
+
+    $("drawerPanelMain").setAttribute(
+
+        "aria-hidden",
+
+        "true"
+
+    );
+
+    $("drawerOverlay").hidden = true;
+
+    updateBodyScroll();
+
+}
+
+
+$("btnOpenMainDrawer").onclick =
+    openDrawer;
+
+$("btnServiceLedger").onclick =
+    openDrawer;
+
+$("btnMainDrawerClose").onclick =
+    closeDrawer;
+
+$("drawerOverlay").onclick =
+    closeDrawer;
+
+
+/* PAGE LINKS */
+
+$("btnEnrollWeb").onclick = ()=>{
+
+    window.location.href =
+        "addstudents.html";
+
+};
+
+
+$("fabAddStudent").onclick = ()=>{
+
+    window.location.href =
+        "addstudents.html";
+
+};
+
+
+$("btnDrawerSetRatesAndCalc").onclick = ()=>{
+
+    window.location.href =
+        "feecalc.html";
+
+};
+
+
+/* PENDING PAGES */
+
+const pendingPages = [
+
+    "btnGoGraduationFiling",
+
+    "btnDrawerExpenses",
+
+    "btnMainDrawerWeekly",
+
+    "btnMainDrawerMonthly",
+
+    "btnDrawerYearlyFees",
+
+    "btnDrawerNewYearMajor",
+
+    "btnDrawerSeniorYearMajor",
+
+    "btnDrawerWithdrawSchool",
+
+    "btnDrawerNotEnrolledCert"
+
+];
+
+
+pendingPages.forEach(id=>{
+
+    $(id).onclick = ()=>{
+
+        closeDrawer();
+
+        showToast(
+
+            "ဤစာမျက်နှာ မချိတ်ဆက်ရသေးပါ။"
+
+        );
+
+    };
+
+});
+
+
+/* EXPORT MODAL */
+
+$("btnExportCsv").onclick = ()=>{
+
+    hideSuggestions();
+
+    $("exportModal").hidden = false;
+
+    updateBodyScroll();
+
+};
+
+
+$("closeExport").onclick = ()=>{
+
+    $("exportModal").hidden = true;
+
+    updateBodyScroll();
+
+};
+
+
+/* CSV SECURITY */
+
+function csvCell(value) {
+
+    let text = String(value ?? "");
+
+    if(
+
+        /^[\s\uFEFF]*[=+\-@]/.test(text) ||
+
+        /^[\t\r\n]/.test(text)
+
+    ) {
+
+        text = "'"+text;
+
+    }
+
+    return '"'+text.replace(/"/g,'""')+'"';
+
+}
+
+
+/* CSV DOWNLOAD */
+
+$("downloadCsv").onclick = ()=>{
+
+    if(!isAdmin(auth.currentUser)) return;
+
+    const records = getFilteredStudents();
+
+    if(!records.length) {
+
+        showToast(
+            "ထုတ်ယူရန် စာရင်းမရှိပါ။"
+        );
+
+        return;
+
+    }
+
+    const rows = [[
+
+        "စဉ်",
+
+        "ကျောင်းသားအမည်",
+
+        "English Name",
+
+        "အတန်း",
+
+        "မေဂျာ",
+
+        "ခုံနံပါတ်"
+
+    ]];
+
+    records.forEach((student,index)=>{
+
+        rows.push([
+
+            index+1,
+
+            getName(student),
+
+            getEnglishName(student),
+
+            getYearName(student),
+
+            getMajor(student),
+
+            getSeat(student)
+
+        ]);
+
+    });
+
+    const csv = rows.map(row=>
+
+        row.map(csvCell).join(",")
+
+    ).join("\r\n");
+
+    const blob = new Blob(
+
+        ["\uFEFF"+csv],
+
+        {type:"text/csv;charset=utf-8;"}
+
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link =
+        document.createElement("a");
+
+    link.href = url;
+
+    link.download = "SAK_Students.csv";
+
+    document.body.appendChild(link);
+
+    link.click();
+
+    link.remove();
+
+    setTimeout(()=>{
+
+        URL.revokeObjectURL(url);
+
+    },1000);
+
+    $("exportModal").hidden = true;
+
+    updateBodyScroll();
+
+};
+
+
+/* PRINT PDF */
+
+$("printPdf").onclick = ()=>{
+
+    if(!isAdmin(auth.currentUser)) return;
+
+    if(!getFilteredStudents().length) {
+
+        showToast(
+            "ထုတ်ယူရန် စာရင်းမရှိပါ။"
+        );
+
+        return;
+
+    }
+
+    $("exportModal").hidden = true;
+
+    updateBodyScroll();
+
+    window.print();
+
+};
+
+
+/* LOGOUT */
+
+async function performLogout() {
+
+    if(deletingStudent) return;
+
+    if(!confirm("အကောင့်ထွက်မည်လား။")) {
+
+        return;
+
+    }
+
+    if(unsubscribeStudents) {
+
+        unsubscribeStudents();
+
+        unsubscribeStudents = null;
+
+    }
+
+    students = [];
+
+    searchIndex.clear();
+
+    $("recyclerViewStudents").textContent = "";
+
+    $("suggestionList").textContent = "";
+
+    $("detailContent").textContent = "";
+
+    $("detailPhoto").removeAttribute("src");
+
+    $("protectedPage").hidden = true;
+
+    try {
+
+        await logout();
+
+        window.location.replace("login.html");
+
+    } catch(error) {
+
+        alert("Logout မအောင်မြင်ပါ။");
+
+        window.location.reload();
+
+    }
+
+}
+
+
+$("btnLogout").onclick =
+    performLogout;
+
+
+$("drawerLogout").onclick =
+    performLogout;
+
+
+/* FIREBASE CONNECTION */
+
+onValue(
+
+    ref(db,".info/connected"),
+
+    snapshot=>{
+
+        connected = snapshot.val() === true;
+
+        $("firebaseDot").classList.toggle(
+
+            "online",
+
+            connected
+
+        );
+
+        $("firebaseStatus").textContent =
+
+            connected
+
+            ? "Firebase Online • Connected"
+
+            : "Firebase Offline";
+
+    }
+
+);
+
+
+/* FIREBASE AUTHENTICATION */
+
+requireLogin(user=>{
+
+    $("loadingPage").hidden = true;
+
+    $("protectedPage").hidden = false;
+
+    $("currentUserEmail").textContent =
+
+        user.email || "";
+
+
+    /* FIXED HEADER HEIGHT */
+
+    updateHeaderSize();
+
+
+    if(unsubscribeStudents) {
+
+        unsubscribeStudents();
+
+    }
+
+
+    /* REALTIME STUDENT LIST */
+
+    unsubscribeStudents = listenStudents(
+
+        records=>{
+
+            students = records.filter(item=>
+
+                item && typeof item === "object"
+
+            );
+
+            students.sort((a,b)=>
+
+                Number(b.createdAt || 0) -
+
+                Number(a.createdAt || 0)
+
+            );
+
+            dataLoaded = true;
+
+            dataError = false;
+
+            buildSearchIndex();
+
+            renderStudents();
+
+            if(
+
+                document.activeElement ===
+
+                $("etSearchStudent")
+
+            ) {
+
+                renderSuggestions();
+
+            }
+
+            if(
+
+                selectedStudentId &&
+
+                !deletingStudent &&
+
+                !students.some(student =>
+
+                    student.id === selectedStudentId
+
+                )
+
+            ) {
+
+                closeStudentDetail();
+
+            }
+
+        },
+
+        error=>{
+
+            console.error(error);
+
+            students = [];
+
+            searchIndex.clear();
+
+            dataLoaded = false;
+
+            dataError = true;
+
+            hideSuggestions();
+
+            renderStudents();
+
+            if(!deletingStudent) {
+
+                closeStudentDetail();
+
+            }
+
+            showToast(
+
+                "Firebase စာရင်းဖတ်၍မရပါ။"
+
+            );
+
+        }
+
+    );
+
+});
+
+
+/* INITIALIZE */
+
+renderStudents();
+
+
+window.addEventListener("pageshow",event=>{
+
+    if(event.persisted) {
+
+        window.location.reload();
+
+    } else {
+
+        updateHeaderSize();
+
+    }
+
+});
+
+
+if(document.fonts && document.fonts.ready) {
+
+    document.fonts.ready.then(updateHeaderSize);
+
+}
+
+
 </script>
 
-<!-- END SAK OFFICE MENU V2 -->
+</body>
+</html>
