@@ -1,878 +1,42 @@
-<!DOCTYPE html>
-<html lang="my">
-<head>
-<meta charset="UTF-8">
+<script type="module">
 
-<meta name="viewport"
-content="width=device-width, initial-scale=1.0">
-<title>Service Fee Management</title>
+import {
+    auth,
+    db,
+    isAdmin,
+    requireLogin
+} from "./firebase.js";
 
-<style>
+import {
+    ref,
+    push,
+    set,
+    remove,
+    onValue,
+    runTransaction,
+    serverTimestamp
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
-:root {
-    --primary: #2563EB;
-    --secondary: #38BDF8;
-    --background: #EFF7FF;
-    --white: #FFFFFF;
-    --text: #173354;
-    --muted: #7890A8;
-    --border: #D8E8F6;
-    --input: #F6FAFF;
-}
 
-* {
-    box-sizing: border-box;
-}
+const $ = id => document.getElementById(id);
 
-body {
-    margin: 0;
-    background: var(--background);
-    color: var(--text);
-    font-family: system-ui, sans-serif;
-    font-size: 14px;
-    line-height: 1.7;
-}
 
-button, input, select {
-    font-family: inherit;
-}
+/* FIREBASE DATABASE PATH */
 
-.container {
-    max-width: 760px;
-    margin: auto;
-    padding: 14px;
-    padding-bottom: 35px;
-}
+const ratesRef = ref(
+    db,
+    "sak_office/fee_rates"
+);
 
-/* HEADER */
+const recordsRef = ref(
+    db,
+    "sak_office/fees"
+);
 
-.header {
-    position: relative;
-    overflow: hidden;
-    background: linear-gradient(
-        125deg,
-        #2563EB,
-        #38BDF8
-    );
-    color: white;
-    padding: 22px 20px;
-    border-radius: 23px;
-    box-shadow: 0 8px 25px #2563EB30;
-}
 
-.header::after {
-    content: "";
-    position: absolute;
-    width: 180px;
-    height: 180px;
-    border: 30px solid #FFFFFF20;
-    border-radius: 50%;
-    right: -90px;
-    top: -80px;
-    pointer-events: none;
-}
+/* ORIGINAL SERVICE TYPES */
 
-.back-btn {
-    border: 1px solid #FFFFFF60;
-    background: #FFFFFF25;
-    padding: 8px 15px;
-    color: white;
-    border-radius: 11px;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.header small {
-    display: block;
-    margin-top: 22px;
-    font-size: 10px;
-    letter-spacing: 2px;
-    color: #E0F2FE;
-}
-
-.header h1 {
-    font-size: 22px;
-    margin: 5px 0;
-}
-
-.header p {
-    font-size: 12px;
-    margin: 0;
-    color: #E0F2FE;
-}
-
-/* SUMMARY */
-
-.summary-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr;
-    gap: 12px;
-    margin-top: 15px;
-}
-
-.summary-card {
-    min-width: 0;
-    padding: 16px;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 19px;
-    box-shadow: 0 4px 15px #174C830D;
-}
-
-.summary-icon {
-    width: 38px;
-    height: 38px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #2563EB;
-    background: #E0F2FE;
-    border-radius: 12px;
-    margin-bottom: 9px;
-}
-
-.summary-icon svg {
-    width: 22px;
-    height: 22px;
-}
-
-.summary-label {
-    font-size: 11px;
-    color: var(--muted);
-}
-
-.summary-value {
-    color: var(--primary);
-    font-weight: bold;
-    font-size: 22px;
-    overflow-wrap: anywhere;
-}
-
-/* MAIN CARD */
-
-.card {
-    background: white;
-    border: 1px solid #E0EDF8;
-    border-radius: 20px;
-    padding: 16px;
-    margin-top: 15px;
-    box-shadow: 0 5px 18px #174C8310;
-}
-
-.section-header {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 18px;
-}
-
-.section-icon {
-    width: 44px;
-    height: 44px;
-    min-width: 44px;
-    border-radius: 13px;
-    background: linear-gradient(
-        145deg,
-        #DBEAFE,
-        #E0F2FE
-    );
-    color: var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 17px;
-    font-weight: bold;
-}
-
-.section-title h2 {
-    font-size: 15px;
-    margin: 0;
-}
-
-.section-title small {
-    color: var(--muted);
-    font-size: 10px;
-    letter-spacing: 1px;
-}
-
-/* RATE INPUTS */
-
-.rate-row {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 10px 0;
-    border-bottom: 1px solid #EDF3F9;
-}
-
-.rate-number {
-    min-width: 24px;
-    font-size: 11px;
-    color: #2563EB;
-    font-weight: bold;
-}
-
-.rate-name {
-    flex: 1;
-    font-size: 12px;
-    font-weight: 500;
-}
-
-.rate-input {
-    width: 112px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    border: 1px solid var(--border);
-    background: var(--input);
-    border-radius: 11px;
-    overflow: hidden;
-}
-
-.rate-input input {
-    width: 100%;
-    min-width: 0;
-    padding: 11px 5px 11px 9px;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--text);
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.rate-input span {
-    padding-right: 8px;
-    font-size: 10px;
-    color: var(--muted);
-}
-
-.rate-input:focus-within {
-    border-color: #38BDF8;
-    box-shadow: 0 0 0 3px #38BDF820;
-}
-
-/* FORM */
-
-.field {
-    display: block;
-    margin-bottom: 14px;
-}
-
-.field span {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    margin-bottom: 6px;
-}
-
-.field input,
-.field select {
-    width: 100%;
-    min-height: 49px;
-    padding: 11px 13px;
-    border: 1px solid var(--border);
-    outline: none;
-    border-radius: 12px;
-    background: var(--input);
-    color: var(--text);
-    font-size: 13px;
-}
-
-.field input:focus,
-.field select:focus {
-    background: white;
-    border-color: var(--secondary);
-    box-shadow: 0 0 0 3px #38BDF820;
-}
-
-.field input::placeholder {
-    color: #94A3B8;
-}
-
-.field-note {
-    display: block;
-    color: var(--muted);
-    font-size: 11px;
-    margin-top: 5px;
-}
-
-/* BUTTON */
-
-.primary-btn {
-    display: block;
-    width: 100%;
-    min-height: 49px;
-    padding: 13px 10px;
-    border: none;
-    border-radius: 13px;
-    background: linear-gradient(
-        110deg,
-        #2563EB,
-        #38BDF8
-    );
-    color: white;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 5px 14px #2563EB25;
-}
-
-.primary-btn:active {
-    opacity: 0.8;
-    transform: scale(0.99);
-}
-
-#btnSaveAllRates {
-    margin-top: 16px;
-}
-
-/* PRICE PREVIEW */
-
-.price-preview {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 10px;
-    border: 1px solid #DBEAFE;
-    background: linear-gradient(
-        120deg,
-        #EFF6FF,
-        #F0F9FF
-    );
-    padding: 15px;
-    border-radius: 14px;
-    margin-bottom: 15px;
-}
-
-.price-preview small {
-    display: block;
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.price-value {
-    font-size: 23px;
-    font-weight: bold;
-    color: var(--primary);
-    text-align: right;
-    overflow-wrap: anywhere;
-}
-
-/* PERSON LIST */
-
-.person-card {
-    border: 1px solid var(--border);
-    background: #F8FBFF;
-    border-radius: 15px;
-    padding: 13px;
-    margin-bottom: 10px;
-}
-
-.person-top {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.person-avatar {
-    width: 43px;
-    height: 43px;
-    min-width: 43px;
-    border-radius: 13px;
-    background: #DBEAFE;
-    color: var(--primary);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 16px;
-    font-weight: bold;
-}
-
-.person-info {
-    flex: 1;
-    min-width: 0;
-}
-
-.person-name {
-    font-size: 14px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
-}
-
-.person-service {
-    font-size: 11px;
-    color: var(--muted);
-}
-
-.person-bottom {
-    margin-top: 13px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-}
-
-.person-amount {
-    color: var(--primary);
-    font-weight: bold;
-    font-size: 17px;
-    overflow-wrap: anywhere;
-}
-
-.person-date {
-    font-size: 10px;
-    color: var(--muted);
-}
-
-.delete-btn {
-    background: #FFF1F2;
-    color: #DC2626;
-    border: 1px solid #FECACA;
-    border-radius: 9px;
-    padding: 8px 12px;
-    font-size: 11px;
-    cursor: pointer;
-}
-
-/* SEARCH */
-
-.search-box {
-    width: 100%;
-    padding: 12px;
-    background: var(--input);
-    border: 1px solid var(--border);
-    outline: none;
-    border-radius: 12px;
-    font-size: 13px;
-    margin-bottom: 15px;
-}
-
-.search-box:focus {
-    border-color: var(--secondary);
-}
-
-/* EMPTY VIEW */
-
-.empty-view {
-    text-align: center;
-    padding: 35px 10px;
-    color: var(--muted);
-}
-
-.empty-view svg {
-    width: 55px;
-    height: 55px;
-    color: #A9C5E5;
-}
-
-.empty-view p {
-    font-size: 12px;
-}
-
-/* TOTAL */
-
-.total-box {
-    padding: 17px;
-    background: linear-gradient(
-        125deg,
-        #2563EB,
-        #38BDF8
-    );
-    color: white;
-    border-radius: 15px;
-    margin-top: 15px;
-}
-
-.total-box small {
-    font-size: 12px;
-    color: #E0F2FE;
-}
-
-.total-box strong {
-    display: block;
-    font-size: 25px;
-    margin-top: 4px;
-    overflow-wrap: anywhere;
-}
-
-/* TOAST */
-
-.toast {
-    position: fixed;
-    bottom: 25px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: 90%;
-    padding: 13px 20px;
-    background: #173354;
-    color: white;
-    font-size: 12px;
-    text-align: center;
-    border-radius: 13px;
-    box-shadow: 0 5px 20px #00000025;
-    z-index: 1000;
-}
-
-[hidden] {
-    display: none !important;
-}
-
-.footer {
-    text-align: center;
-    font-size: 10px;
-    letter-spacing: 1px;
-    color: var(--muted);
-    padding: 25px 0 5px;
-}
-
-@media(max-width: 360px) {
-
-    .container {
-        padding: 10px;
-    }
-
-    .card {
-        padding: 12px;
-    }
-
-    .rate-input {
-        width: 93px;
-    }
-
-    .summary-value {
-        font-size: 18px;
-    }
-
-    .header h1 {
-        font-size: 19px;
-    }
-
-}
-
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <!-- HEADER -->
-
-    <header class="header">
-
-        <button type="button"
-            id="btnBackFeeCalc"
-            class="back-btn">
-
-            ❮ နောက်သို့
-
-        </button>
-
-        <small>
-            SERVICE FEE MANAGEMENT
-        </small>
-
-        <h1>
-            ဝန်ဆောင်ခ စီမံခန့်ခွဲမှု
-        </h1>
-
-        <p>
-            နှုန်းထားသတ်မှတ်ခြင်းနှင့်
-            တစ်ဦးချင်းတွက်ချက်မှု
-        </p>
-
-    </header>
-
-
-    <!-- SUMMARY DASHBOARD -->
-
-    <div class="summary-grid">
-
-        <div class="summary-card">
-
-            <div class="summary-icon">
-
-                <svg viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7">
-
-                    <rect x="3" y="5"
-                        width="18" height="15"
-                        rx="3"/>
-
-                    <path d="M3 9h18"/>
-
-                    <path d="M16 14h5"/>
-
-                </svg>
-
-            </div>
-
-            <div class="summary-label">
-                စုစုပေါင်းဝန်ဆောင်ခ
-            </div>
-
-            <div class="summary-value"
-                id="summaryTotal">
-
-                0 ကျပ်
-
-            </div>
-
-        </div>
-
-        <div class="summary-card">
-
-            <div class="summary-icon">
-
-                <svg viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="1.7">
-
-                    <circle cx="9" cy="7" r="3"/>
-
-                    <path d="M3 20v-3a6 6 0 0 1 12 0v3"/>
-
-                    <path d="M16 4a3 3 0 0 1 0 6"/>
-
-                    <path d="M17 13a5 5 0 0 1 4 5v2"/>
-
-                </svg>
-
-            </div>
-
-            <div class="summary-label">
-                စာရင်းသွင်းထားသူ
-            </div>
-
-            <div class="summary-value"
-                id="summaryCount">
-
-                0 ဦး
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- SERVICE RATES -->
-
-    <section class="card">
-
-        <div class="section-header">
-
-            <div class="section-icon">01</div>
-
-            <div class="section-title">
-
-                <h2>
-                    ဝန်ဆောင်ခ နှုန်းထားများ
-                </h2>
-
-                <small>
-                    SERVICE RATES • 11 ITEMS
-                </small>
-
-            </div>
-
-        </div>
-
-        <div id="serviceRates"></div>
-
-        <button type="button"
-            id="btnSaveAllRates"
-            class="primary-btn">
-
-            ✓ ဝန်ဆောင်ခ နှုန်းထားများ သိမ်းဆည်းမည်
-
-        </button>
-
-    </section>
-
-
-    <!-- PERSONAL CALCULATION -->
-
-    <section class="card">
-
-        <div class="section-header">
-
-            <div class="section-icon">02</div>
-
-            <div class="section-title">
-
-                <h2>
-                    တစ်ဦးချင်း ဝန်ဆောင်ခတွက်ချက်မှု
-                </h2>
-
-                <small>
-                    PERSONAL FEE CALCULATION
-                </small>
-
-            </div>
-
-        </div>
-
-        <form id="personFeeForm">
-
-            <label class="field">
-
-                <span>အမည် *</span>
-
-                <input type="text"
-                    id="etPersonNameCalc"
-                    placeholder="အမည် ထည့်သွင်းပါ"
-                    required>
-
-            </label>
-
-            <label class="field">
-
-                <span>
-                    ဝန်ဆောင်မှု အမျိုးအစား
-                </span>
-
-                <select id="spinnerFeeType"
-                    required>
-
-                    <option value="">
-                        ဝန်ဆောင်မှု ရွေးချယ်ပါ
-                    </option>
-
-                </select>
-
-            </label>
-
-            <label class="field">
-
-                <span>
-                    သီးသန့် ဝန်ဆောင်ခ (ကျပ်)
-                </span>
-
-                <input type="number"
-                    id="etCustomFeeAmount"
-                    min="0"
-                    max="1000000000000"
-                    step="1"
-                    inputmode="numeric"
-                    placeholder="သီးသန့်တန်ဖိုး">
-
-                <small class="field-note">
-                    လွတ်ထားပါက သတ်မှတ်နှုန်းအတိုင်း
-                    အလိုအလျောက် တွက်ချက်ပေးမည်။
-                </small>
-
-            </label>
-
-
-            <!-- AUTO CALCULATED PRICE -->
-
-            <div class="price-preview">
-
-                <div>
-
-                    <strong>ကျသင့်ငွေ</strong>
-
-                    <small id="priceSource">
-                        သတ်မှတ်ထားသော နှုန်းထား
-                    </small>
-
-                </div>
-
-                <div class="price-value"
-                    id="previewAmount">
-
-                    0 ကျပ်
-
-                </div>
-
-            </div>
-
-
-            <button type="submit"
-                id="btnAddPersonFee"
-                class="primary-btn">
-
-                ＋ တစ်ဦးချင်းစာရင်း ထည့်တွက်မည်
-
-            </button>
-
-        </form>
-
-    </section>
-
-
-    <!-- PERSON FEE LIST -->
-
-    <section class="card">
-
-        <div class="section-header">
-
-            <div class="section-icon">03</div>
-
-            <div class="section-title">
-
-                <h2>
-                    ဝန်ဆောင်ခ စာရင်းများ
-                </h2>
-
-                <small>
-                    SERVICE FEE RECORDS
-                </small>
-
-            </div>
-
-        </div>
-
-        <input type="search"
-            id="searchPerson"
-            class="search-box"
-            placeholder="အမည် / ဝန်ဆောင်မှု ရှာဖွေရန်">
-
-        <div id="containerPersonFees"></div>
-
-        <div class="total-box">
-
-            <small>
-                ဝန်ဆောင်ခ စုစုပေါင်း
-            </small>
-
-            <strong id="grandTotal">
-                0 ကျပ်
-            </strong>
-
-        </div>
-
-    </section>
-
-    <div class="footer">
-        STUDENT SERVICE MANAGEMENT SYSTEM
-    </div>
-
-</div>
-
-
-<div id="toast"
-    class="toast"
-    role="status"
-    hidden>
-</div>
-
-
-<script>
-
-/* ==========================
-   SERVICE TYPES
-========================== */
-
-var services = [
+const services = [
 
     {
         key: "MarkSheet",
@@ -943,24 +107,48 @@ var services = [
 ];
 
 
-/* ==========================
-   LOCAL STORAGE
-========================== */
+/* VARIABLES */
 
-var RATE_KEY = "nasai_service_rates";
-var RECORD_KEY = "nasai_person_fees";
+let savedRates = {};
 
-function readStorage(key, fallback) {
+let personFees = [];
+
+let connected = false;
+
+let ratesLoaded = false;
+
+let recordsLoaded = false;
+
+let busy = false;
+
+let ratesDirty = false;
+
+let unsubscribeRates = null;
+
+let unsubscribeRecords = null;
+
+
+/* ORIGINAL LOCAL STORAGE BACKUP */
+
+const RATE_KEY =
+    "nasai_service_rates";
+
+const RECORD_KEY =
+    "nasai_person_fees";
+
+
+function readStorage(key,fallback) {
 
     try {
 
-        var value = localStorage.getItem(key);
+        const value =
+            localStorage.getItem(key);
 
         return value
             ? JSON.parse(value)
             : fallback;
 
-    } catch (error) {
+    } catch(error) {
 
         return fallback;
 
@@ -968,109 +156,345 @@ function readStorage(key, fallback) {
 
 }
 
-var savedRates = readStorage(RATE_KEY, {});
-var personFees = readStorage(RECORD_KEY, []);
 
-if (!savedRates ||
-    typeof savedRates !== "object") {
+const oldRates = readStorage(
+    RATE_KEY,{});
 
-    savedRates = {};
-
-}
-
-if (!Array.isArray(personFees)) {
-
-    personFees = [];
-
-}
+const oldRecords = readStorage(
+    RECORD_KEY,[]);
 
 
-/* ==========================
-   HELPERS
-========================== */
+/* MONEY FORMAT */
 
 function money(amount) {
 
     return Number(amount || 0)
-        .toLocaleString("en-US") + " ကျပ်";
+        .toLocaleString("en-US")
+        + " ကျပ်";
 
 }
+
 
 function validAmount(amount) {
 
     return Number.isSafeInteger(amount)
+
         && amount >= 0
+
         && amount <= 1000000000000;
 
 }
 
-function escapeHtml(value) {
 
-    return String(value).replace(
-        /[&<>"']/g,
-        function(character) {
+/* SEARCH NORMALIZATION */
 
-            return {
-                "&": "&amp;",
-                "<": "&lt;",
-                ">": "&gt;",
-                '"': "&quot;",
-                "'": "&#39;"
-            }[character];
+function normalize(value) {
 
-        }
-    );
+    return String(value ?? "")
+
+        .normalize("NFC")
+
+        .toLowerCase()
+
+        .replace(/[၀-၉]/g,d =>
+
+            String(
+                "၀၁၂၃၄၅၆၇၈၉".indexOf(d)
+            )
+
+        )
+
+        .replace(
+            /[\u200B-\u200D\uFEFF]/g,
+            ""
+        )
+
+        .replace(/\s+/g," ")
+
+        .trim();
 
 }
 
-var toastTimer;
+
+/* SAFE HTML */
+
+function escapeHtml(value) {
+
+    return String(value ?? "")
+        .replace(/[&<>"']/g,c => {
+
+            return {
+
+                "&":"&amp;",
+
+                "<":"&lt;",
+
+                ">":"&gt;",
+
+                '"':"&quot;",
+
+                "'":"&#39;"
+
+            }[c];
+
+        });
+
+}
+
+
+/* TOAST MESSAGE */
+
+let toastTimer;
 
 function showToast(message) {
 
-    var toast = document.getElementById("toast");
+    const toast = $("toast");
 
     toast.textContent = message;
+
     toast.hidden = false;
 
     clearTimeout(toastTimer);
 
-    toastTimer = setTimeout(function() {
+    toastTimer = setTimeout(()=>{
 
         toast.hidden = true;
 
-    }, 2800);
+    },3000);
 
 }
 
 
-/* ==========================
-   CREATE SERVICE RATE INPUTS
-========================== */
+/* LOGIN PROTECTION */
+
+const pageContainer =
+    document.querySelector(".container");
+
+pageContainer.hidden = true;
+
+
+/* FIREBASE ONLINE STATUS */
+
+const connectionBox =
+    document.createElement("div");
+
+connectionBox.style.cssText =
+
+    "display:flex;" +
+
+    "align-items:center;" +
+
+    "gap:7px;" +
+
+    "margin:12px 3px;" +
+
+    "font-size:11px;" +
+
+    "color:#7890A8;" +
+
+    "flex-wrap:wrap;";
+
+
+const connectionDot =
+    document.createElement("span");
+
+connectionDot.style.cssText =
+
+    "width:9px;" +
+
+    "height:9px;" +
+
+    "border-radius:50%;" +
+
+    "background:#94A3B8;";
+
+
+const connectionText =
+    document.createElement("span");
+
+connectionText.textContent =
+    "Firebase Connecting...";
+
+
+const userEmail =
+    document.createElement("span");
+
+userEmail.style.cssText =
+    "margin-left:auto;overflow-wrap:anywhere;";
+
+
+connectionBox.append(
+
+    connectionDot,
+
+    connectionText,
+
+    userEmail
+
+);
+
+
+document.querySelector(".header")
+    .insertAdjacentElement(
+        "afterend",
+        connectionBox
+    );
+
+
+/* ENABLE AND DISABLE BUTTONS */
+
+function updateButtons() {
+
+    const disabled =
+
+        !connected ||
+
+        !ratesLoaded ||
+
+        !recordsLoaded ||
+
+        busy ||
+
+        !isAdmin(auth.currentUser);
+
+
+    $("btnSaveAllRates").disabled =
+        disabled;
+
+    $("btnAddPersonFee").disabled =
+        disabled;
+
+
+    document.querySelectorAll(".delete-btn")
+    .forEach(button=>{
+
+        button.disabled = disabled;
+
+    });
+
+
+    if($("btnImportOldFees")) {
+
+        $("btnImportOldFees").disabled =
+            disabled;
+
+    }
+
+}
+
+
+/* CHECK FIREBASE CONNECTION */
+
+onValue(
+
+    ref(db,".info/connected"),
+
+    snapshot=>{
+
+        connected =
+            snapshot.val() === true;
+
+        connectionDot.style.background =
+            connected
+            ? "#22C55E"
+            : "#94A3B8";
+
+
+        connectionDot.style.boxShadow =
+            connected
+            ? "0 0 8px #22C55E70"
+            : "none";
+
+
+        connectionText.textContent =
+            connected
+
+            ? "Firebase Online • Connected"
+
+            : "Firebase Offline";
+
+
+        updateButtons();
+
+    }
+
+);
+
+
+/* CHECK ADMIN */
+
+function canWrite() {
+
+    if(!isAdmin(auth.currentUser)) {
+
+        window.location.replace(
+            "login.html"
+        );
+
+        return false;
+
+    }
+
+
+    if(!connected) {
+
+        showToast(
+            "Internet Connection ပြန်စစ်ပါ။"
+        );
+
+        return false;
+
+    }
+
+
+    if(!ratesLoaded || !recordsLoaded) {
+
+        showToast(
+            "Firebase စာရင်း ဖတ်နေပါသည်။"
+        );
+
+        return false;
+
+    }
+
+
+    return !busy;
+
+}
+
+
+/* CREATE ORIGINAL RATE INPUTS */
 
 function createRateInputs() {
 
-    var container = document.getElementById(
-        "serviceRates"
-    );
+    const container = $("serviceRates");
 
     container.innerHTML = "";
 
-    services.forEach(function(service, index) {
 
-        var row = document.createElement("div");
+    services.forEach((service,index)=>{
+
+        const row =
+            document.createElement("div");
 
         row.className = "rate-row";
 
-        var number = String(index + 1)
-            .padStart(2, "0");
 
-        var value = Number(
+        const number = String(index+1)
+            .padStart(2,"0");
+
+
+        let value = Number(
             savedRates[service.key] || 0
         );
 
-        if (!validAmount(value)) {
+
+        if(!validAmount(value)) {
+
             value = 0;
+
         }
+
 
         row.innerHTML = `
 
@@ -1080,8 +504,7 @@ function createRateInputs() {
 
             </span>
 
-            <label
-                class="rate-name"
+            <label class="rate-name"
                 for="${service.id}">
 
                 ${service.name}
@@ -1105,28 +528,37 @@ function createRateInputs() {
 
         `;
 
+
+        row.querySelector("input")
+        .addEventListener("input",()=>{
+
+            ratesDirty = true;
+
+        });
+
+
         container.appendChild(row);
 
     });
 
 }
 
+
 createRateInputs();
 
 
-/* ==========================
-   CREATE SERVICE DROPDOWN
-========================== */
+/* ORIGINAL SERVICE DROPDOWN */
 
-var feeSelect = document.getElementById(
-    "spinnerFeeType"
-);
+const feeSelect = $("spinnerFeeType");
 
-services.forEach(function(service) {
 
-    var option = document.createElement("option");
+services.forEach(service=>{
+
+    const option =
+        document.createElement("option");
 
     option.value = service.key;
+
     option.textContent = service.name;
 
     feeSelect.appendChild(option);
@@ -1134,127 +566,206 @@ services.forEach(function(service) {
 });
 
 
-/* ==========================
-   SAVE ALL SERVICE RATES
-========================== */
+/* UPDATE RATE INPUT VALUES */
 
-document.getElementById(
-    "btnSaveAllRates"
-).onclick = function() {
+function updateRateInputs() {
 
-    var newRates = {};
+    services.forEach(service=>{
 
-    for (var i = 0; i < services.length; i++) {
+        const input = $(service.id);
 
-        var service = services[i];
+        if(input) {
 
-        var input = document.getElementById(
-            service.id
+            input.value =
+                savedRates[service.key] || 0;
+
+        }
+
+    });
+
+}
+
+
+/* SAVE ALL SERVICE RATES */
+
+$("btnSaveAllRates").onclick =
+async function() {
+
+    if(!canWrite()) return;
+
+
+    const newRates = {};
+
+
+    for(const service of services) {
+
+        const input = $(service.id);
+
+        const amount = Number(
+            input.value || 0
         );
 
-        var amount = Number(input.value || 0);
 
-        if (!validAmount(amount) ||
-            !input.checkValidity()) {
+        if(
+
+            !validAmount(amount) ||
+
+            !input.checkValidity()
+
+        ) {
 
             showToast(
                 "မှန်ကန်သော ဝန်ဆောင်ခ ထည့်ပါ။"
             );
 
             input.focus();
+
             return;
 
         }
+
 
         newRates[service.key] = amount;
 
     }
 
+
+    busy = true;
+
+    updateButtons();
+
+    const originalText =
+        this.textContent;
+
+
+    this.textContent =
+        "Firebase တွင် သိမ်းဆည်းနေပါသည်...";
+
+
+    services.forEach(service=>{
+
+        $(service.id).disabled = true;
+
+    });
+
+
     try {
 
-        localStorage.setItem(
-            RATE_KEY,
-            JSON.stringify(newRates)
+        await set(
+            ratesRef,
+            newRates
         );
+
 
         savedRates = newRates;
 
+        ratesDirty = false;
+
         updatePrice();
 
+
         showToast(
+
             "ဝန်ဆောင်ခ နှုန်းထားများ သိမ်းဆည်းပြီးပါပြီ။"
+
         );
 
-    } catch (error) {
+    } catch(error) {
 
-        showToast(
-            "နှုန်းထားများ သိမ်းဆည်း၍ မရပါ။"
+        ratesDirty = true;
+
+        alert(
+
+            "နှုန်းထားများ သိမ်းဆည်း၍မရပါ။\n" +
+
+            error.message
+
         );
+
+    } finally {
+
+        busy = false;
+
+        this.textContent = originalText;
+
+
+        services.forEach(service=>{
+
+            $(service.id).disabled = false;
+
+        });
+
+
+        updateButtons();
 
     }
 
 };
 
 
-/* ==========================
-   GET SELECTED FEE AMOUNT
-========================== */
+/* GET CURRENT FEE AMOUNT */
 
 function getCurrentAmount() {
 
-    var key = feeSelect.value;
+    const key = feeSelect.value;
 
-    var customInput = document.getElementById(
-        "etCustomFeeAmount"
-    );
+    const customValue =
+        $("etCustomFeeAmount")
+        .value.trim();
 
-    var customValue = customInput.value.trim();
 
-    if (!key) {
+    if(!key) {
+
         return 0;
+
     }
 
-    if (customValue !== "") {
+
+    if(customValue !== "") {
 
         return Number(customValue);
 
     }
 
-    return Number(savedRates[key] || 0);
+
+    return Number(
+        savedRates[key] || 0
+    );
 
 }
 
 
-/* ==========================
-   AUTOMATIC PRICE PREVIEW
-========================== */
+/* AUTOMATIC PRICE PREVIEW */
 
 function updatePrice() {
 
-    var amount = getCurrentAmount();
+    const amount = getCurrentAmount();
 
-    var customInput = document.getElementById(
-        "etCustomFeeAmount"
-    );
+    const customInput =
+        $("etCustomFeeAmount");
 
-    var preview = document.getElementById(
-        "previewAmount"
-    );
+    const preview =
+        $("previewAmount");
 
-    var source = document.getElementById(
-        "priceSource"
-    );
+    const source =
+        $("priceSource");
 
-    if (!validAmount(amount)) {
 
-        preview.textContent = "မှားယွင်းနေသည်";
+    if(!validAmount(amount)) {
+
+        preview.textContent =
+            "မှားယွင်းနေသည်";
+
         return;
 
     }
 
-    preview.textContent = money(amount);
 
-    if (customInput.value.trim() !== "") {
+    preview.textContent =
+        money(amount);
+
+
+    if(customInput.value.trim() !== "") {
 
         source.textContent =
             "သီးသန့် သတ်မှတ်နှုန်း";
@@ -1268,162 +779,313 @@ function updatePrice() {
 
 }
 
+
 feeSelect.addEventListener(
+
     "change",
     updatePrice
+
 );
 
-document.getElementById(
-    "etCustomFeeAmount"
-).addEventListener(
+
+$("etCustomFeeAmount").addEventListener(
+
     "input",
     updatePrice
+
 );
 
 
-/* ==========================
-   ADD PERSON FEE
-========================== */
+/* ADD PERSON FEE TO FIREBASE */
 
-document.getElementById(
-    "personFeeForm"
-).addEventListener("submit", function(event) {
+$("personFeeForm").addEventListener(
 
-    event.preventDefault();
+    "submit",
 
-    var nameInput = document.getElementById(
-        "etPersonNameCalc"
-    );
+    async function(event) {
 
-    var name = nameInput.value.trim();
+        event.preventDefault();
 
-    var serviceKey = feeSelect.value;
 
-    var amount = getCurrentAmount();
+        if(!canWrite()) return;
 
-    if (name === "") {
 
-        showToast("အမည် ထည့်သွင်းပေးပါ။");
+        const nameInput =
+            $("etPersonNameCalc");
 
-        nameInput.focus();
-        return;
 
-    }
+        const name =
+            nameInput.value.trim();
 
-    if (serviceKey === "") {
 
-        showToast("ဝန်ဆောင်မှု ရွေးချယ်ပေးပါ။");
+        const serviceKey =
+            feeSelect.value;
 
-        feeSelect.focus();
-        return;
 
-    }
+        const amount =
+            getCurrentAmount();
 
-    if (!validAmount(amount)) {
 
-        showToast("မှန်ကန်သော ငွေပမာဏ ထည့်ပါ။");
+        if(!name) {
 
-        return;
+            showToast(
+                "အမည် ထည့်သွင်းပေးပါ။"
+            );
 
-    }
+            nameInput.focus();
 
-    var selectedService = services.find(
-        function(service) {
-
-            return service.key === serviceKey;
+            return;
 
         }
-    );
 
-    if (!selectedService) {
-        return;
-    }
 
-    var record = {
+        if(!serviceKey) {
 
-        id: Date.now().toString() +
-            Math.random().toString(36).slice(2, 9),
+            showToast(
+                "ဝန်ဆောင်မှု ရွေးချယ်ပေးပါ။"
+            );
 
-        name: name,
+            feeSelect.focus();
 
-        serviceKey: serviceKey,
+            return;
 
-        serviceName: selectedService.name,
+        }
 
-        amount: amount,
 
-        date: new Date().toISOString()
+        if(!validAmount(amount)) {
 
-    };
+            showToast(
+                "မှန်ကန်သော ငွေပမာဏ ထည့်ပါ။"
+            );
 
-    var newRecords = [record].concat(personFees);
+            return;
 
-    try {
+        }
 
-        localStorage.setItem(
-            RECORD_KEY,
-            JSON.stringify(newRecords)
+
+        const selectedService =
+            services.find(service=>
+
+                service.key === serviceKey
+
+            );
+
+
+        if(!selectedService) return;
+
+
+        /* CONFIRM ACTUAL PAYMENT */
+
+        const paymentConfirmed =
+
+            amount > 0 && confirm(
+
+                money(amount) +
+
+                " ကို အမှန်တကယ် လက်ခံရရှိပြီးပါပြီလား။\n\n" +
+
+                "OK = ငွေလက်ခံရရှိပြီး\n" +
+
+                "Cancel = ကျသင့်ငွေစာရင်းသာ သိမ်းမည်"
+
+            );
+
+
+        const recordRef = push(
+            recordsRef
         );
 
-        personFees = newRecords;
 
-    } catch (error) {
+        const now =
+            new Date().toISOString();
 
-        showToast("စာရင်း သိမ်းဆည်း၍ မရပါ။");
 
-        return;
+        const record = {
+
+            id:recordRef.key,
+
+            name:name,
+
+            serviceKey:serviceKey,
+
+            serviceName:
+                selectedService.name,
+
+            amount:amount,
+
+            date:now,
+
+            type:"income",
+
+            paymentConfirmed:
+                paymentConfirmed,
+
+            paidAmount:
+                paymentConfirmed
+                ? amount
+                : 0,
+
+            paidAt:
+                paymentConfirmed
+                ? now
+                : "",
+
+            createdAt:
+                serverTimestamp(),
+
+            createdBy:
+                auth.currentUser.uid
+
+        };
+
+
+        busy = true;
+
+        updateButtons();
+
+
+        const button =
+            $("btnAddPersonFee");
+
+
+        const originalText =
+            button.textContent;
+
+
+        button.textContent =
+            "Firebase တွင် သိမ်းနေပါသည်...";
+
+
+        const formFields =
+            this.querySelectorAll(
+                "input,select"
+            );
+
+
+        formFields.forEach(field=>{
+
+            field.disabled = true;
+
+        });
+
+
+        try {
+
+            await set(
+                recordRef,
+                record
+            );
+
+
+            this.reset();
+
+
+            $("searchPerson").value = "";
+
+
+            updatePrice();
+
+            renderRecords();
+
+
+            showToast(
+
+                "ဝန်ဆောင်ခ စာရင်း ထည့်သွင်းပြီးပါပြီ။"
+
+            );
+
+        } catch(error) {
+
+            alert(
+
+                "စာရင်း သိမ်းဆည်း၍မရပါ။\n" +
+
+                error.message
+
+            );
+
+        } finally {
+
+            busy = false;
+
+            button.textContent =
+                originalText;
+
+
+            formFields.forEach(field=>{
+
+                field.disabled = false;
+
+            });
+
+
+            updateButtons();
+
+        }
 
     }
 
-    this.reset();
-
-    document.getElementById(
-        "searchPerson"
-    ).value = "";
-
-    updatePrice();
-    renderRecords();
-
-    showToast(
-        "ဝန်ဆောင်ခ စာရင်း ထည့်သွင်းပြီးပါပြီ။"
-    );
-
-});
+);
 
 
-/* ==========================
-   RENDER RECORD LIST
-========================== */
+/* RENDER ORIGINAL RECORD LIST */
 
 function renderRecords() {
 
-    var container = document.getElementById(
-        "containerPersonFees"
-    );
+    const container =
+        $("containerPersonFees");
 
-    var search = document.getElementById(
-        "searchPerson"
-    ).value.trim().toLowerCase();
+
+    const search =
+        normalize(
+            $("searchPerson").value
+        );
+
 
     container.innerHTML = "";
 
-    var filtered = personFees.filter(
-        function(record) {
 
-            return String(record.name)
-                .toLowerCase()
-                .includes(search)
+    if(!recordsLoaded) {
 
-                ||
+        container.innerHTML = `
 
-                String(record.serviceName)
-                .toLowerCase()
-                .includes(search);
+            <div class="empty-view">
+
+                Firebase မှ စာရင်းများ
+                ရယူနေပါသည်...
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+
+    const filtered = personFees.filter(
+
+        record=>{
+
+            const text = normalize(
+
+                record.name + " " +
+
+                record.serviceName + " " +
+
+                record.amount
+
+            );
+
+
+            return text.includes(search);
 
         }
+
     );
 
-    if (filtered.length === 0) {
+
+    if(filtered.length === 0) {
 
         container.innerHTML = `
 
@@ -1451,9 +1113,15 @@ function renderRecords() {
                 </svg>
 
                 <p>
+
                     ${search
+
                         ? "ရှာဖွေထားသော စာရင်း မတွေ့ပါ"
-                        : "စာရင်းများ မရှိသေးပါ"}
+
+                        : "စာရင်းများ မရှိသေးပါ"
+
+                    }
+
                 </p>
 
             </div>
@@ -1462,14 +1130,31 @@ function renderRecords() {
 
     }
 
-    filtered.forEach(function(record, index) {
 
-        var card = document.createElement("div");
+    filtered.forEach((record,index)=>{
 
-        card.className = "person-card";
 
-        var dateText = new Date(record.date)
-            .toLocaleString("en-GB");
+        const card =
+            document.createElement("div");
+
+
+        card.className =
+            "person-card";
+
+
+        const dateText =
+
+            new Date(record.date)
+                .toLocaleString(
+
+                    "en-GB",
+
+                    {
+                        timeZone:"Asia/Yangon"
+                    }
+
+                );
+
 
         card.innerHTML = `
 
@@ -1477,10 +1162,11 @@ function renderRecords() {
 
                 <div class="person-avatar">
 
-                    ${String(index + 1)
-                        .padStart(2, "0")}
+                    ${String(index+1)
+                        .padStart(2,"0")}
 
                 </div>
+
 
                 <div class="person-info">
 
@@ -1490,15 +1176,19 @@ function renderRecords() {
 
                     </div>
 
+
                     <div class="person-service">
 
-                        ${escapeHtml(record.serviceName)}
+                        ${escapeHtml(
+                            record.serviceName
+                        )}
 
                     </div>
 
                 </div>
 
             </div>
+
 
             <div class="person-bottom">
 
@@ -1510,13 +1200,33 @@ function renderRecords() {
 
                     </div>
 
+
                     <div class="person-date">
 
                         ${escapeHtml(dateText)}
 
                     </div>
 
+
+                    <div class="person-date"
+                        style="color:${
+                            record.paymentConfirmed
+                            ? "#16A34A"
+                            : "#D97706"
+                        }">
+
+                        ${
+                            record.paymentConfirmed
+
+                            ? "ငွေလက်ခံပြီး"
+
+                            : "ရငွေ အတည်မပြုရသေး"
+                        }
+
+                    </div>
+
                 </div>
+
 
                 <button type="button"
                     class="delete-btn">
@@ -1529,159 +1239,903 @@ function renderRecords() {
 
         `;
 
-        card.querySelector(
-            ".delete-btn"
-        ).onclick = function() {
+
+        card.querySelector(".delete-btn")
+        .onclick = ()=>{
 
             deleteRecord(record.id);
 
         };
 
+
+        /* CONFIRM PAYMENT LATER */
+
+        if(
+
+            !record.paymentConfirmed &&
+
+            record.amount > 0
+
+        ) {
+
+            const payButton =
+                document.createElement("button");
+
+
+            payButton.type = "button";
+
+            payButton.className =
+                "primary-btn";
+
+
+            payButton.style.marginTop =
+                "10px";
+
+
+            payButton.textContent =
+                "ငွေလက်ခံပြီး အတည်ပြုမည်";
+
+
+            payButton.disabled =
+
+                busy ||
+
+                !connected ||
+
+                !isAdmin(auth.currentUser);
+
+
+            payButton.onclick = ()=>{
+
+                confirmPayment(
+                    record.id
+                );
+
+            };
+
+
+            card.appendChild(
+                payButton
+            );
+
+        }
+
+
         container.appendChild(card);
 
     });
 
+
     updateSummary();
+
+    updateButtons();
 
 }
 
 
-/* ==========================
-   DELETE RECORD
-========================== */
+/* CONFIRM RECEIVED PAYMENT */
 
-function deleteRecord(id) {
+async function confirmPayment(id) {
 
-    if (!confirm(
-        "ယခု ဝန်ဆောင်ခစာရင်းကို ဖျက်မည်လား။"
+    if(!canWrite()) return;
+
+
+    if(!/^[A-Za-z0-9_-]+$/.test(id)) {
+
+        return;
+
+    }
+
+
+    if(!confirm(
+
+        "ဤဝန်ဆောင်ခကို အပြည့်အဝ လက်ခံရရှိပြီးပါပြီလား။"
+
     )) {
 
         return;
 
     }
 
-    var newRecords = personFees.filter(
-        function(record) {
 
-            return record.id !== id;
+    busy = true;
 
-        }
-    );
+    renderRecords();
+
 
     try {
 
-        localStorage.setItem(
-            RECORD_KEY,
-            JSON.stringify(newRecords)
+        const target = ref(
+
+            db,
+
+            "sak_office/fees/"+id
+
         );
 
-        personFees = newRecords;
+
+        const now =
+            new Date().toISOString();
+
+
+        const result =
+            await runTransaction(
+
+                target,
+
+                current=>{
+
+                    if(
+
+                        !current ||
+
+                        current.paymentConfirmed
+
+                    ) {
+
+                        return;
+
+                    }
+
+
+                    return {
+
+                        ...current,
+
+                        paymentConfirmed:true,
+
+                        paidAmount:
+                            Number(current.amount),
+
+                        paidAt:now,
+
+                        updatedAt:
+                            serverTimestamp()
+
+                    };
+
+                },
+
+                {applyLocally:false}
+
+            );
+
+
+        if(result.committed) {
+
+            showToast(
+                "ရငွေ အတည်ပြုပြီးပါပြီ။"
+            );
+
+        } else {
+
+            showToast(
+                "စာရင်းမရှိတော့ပါ သို့မဟုတ် အတည်ပြုပြီးပါပြီ။"
+            );
+
+        }
+
+    } catch(error) {
+
+        alert(
+            "အတည်ပြု၍မရပါ။ "+error.message
+        );
+
+    } finally {
+
+        busy = false;
 
         renderRecords();
-
-        showToast(
-            "စာရင်း ဖျက်ပြီးပါပြီ။"
-        );
-
-    } catch (error) {
-
-        showToast(
-            "စာရင်း ဖျက်၍မရပါ။"
-        );
 
     }
 
 }
 
 
-/* ==========================
-   SUMMARY CALCULATION
-========================== */
+/* DELETE FIREBASE RECORD */
+
+async function deleteRecord(id) {
+
+    if(!canWrite()) return;
+
+
+    if(!/^[A-Za-z0-9_-]+$/.test(id)) {
+
+        return;
+
+    }
+
+
+    if(!confirm(
+
+        "ယခု ဝန်ဆောင်ခစာရင်းကို ဖျက်မည်လား။\n\n" +
+
+        "အတည်ပြုထားသော ရငွေစာရင်းမှလည်း ဖယ်ရှားမည်။"
+
+    )) {
+
+        return;
+
+    }
+
+
+    busy = true;
+
+    updateButtons();
+
+
+    try {
+
+        await remove(
+
+            ref(
+
+                db,
+
+                "sak_office/fees/"+id
+
+            )
+
+        );
+
+
+        showToast(
+
+            "စာရင်း ဖျက်ပြီးပါပြီ။"
+
+        );
+
+    } catch(error) {
+
+        alert(
+
+            "စာရင်း ဖျက်၍မရပါ။\n" +
+
+            error.message
+
+        );
+
+    } finally {
+
+        busy = false;
+
+        updateButtons();
+
+    }
+
+}
+
+
+/* ORIGINAL SUMMARY CALCULATION */
 
 function updateSummary() {
 
-    var total = 0;
+    let total = 0;
 
-    var uniqueNames = new Set();
+    const uniqueNames = new Set();
 
-    personFees.forEach(function(record) {
 
-        total += Number(record.amount || 0);
+    personFees.forEach(record=>{
+
+        total += Number(
+            record.amount || 0
+        );
+
 
         uniqueNames.add(
-            String(record.name)
-                .trim()
-                .toLowerCase()
+
+            normalize(record.name)
+
         );
 
     });
 
-    document.getElementById(
-        "summaryTotal"
-    ).textContent = money(total);
 
-    document.getElementById(
-        "grandTotal"
-    ).textContent = money(total);
+    $("summaryTotal").textContent =
+        money(total);
 
-    document.getElementById(
-        "summaryCount"
-    ).textContent =
-        uniqueNames.size + " ဦး";
+
+    $("grandTotal").textContent =
+        money(total);
+
+
+    $("summaryCount").textContent =
+
+        uniqueNames.size+" ဦး";
 
 }
 
 
-/* ==========================
-   SEARCH FUNCTION
-========================== */
+/* ORIGINAL LIVE SEARCH */
 
-document.getElementById(
-    "searchPerson"
-).addEventListener(
+$("searchPerson").addEventListener(
+
     "input",
     renderRecords
+
 );
 
 
-/* ==========================
-   BACK BUTTON
-========================== */
+$("searchPerson").addEventListener(
 
-document.getElementById(
-    "btnBackFeeCalc"
-).onclick = function() {
+    "compositionend",
+    renderRecords
 
-    if (
-        window.Android &&
-        typeof Android.goBack === "function"
-    ) {
+);
 
-        Android.goBack();
 
-    } else if (window.history.length > 1) {
+/* FIREBASE REALTIME RATE LISTENER */
 
-        window.history.back();
+function listenRates() {
 
-    } else {
+    if(unsubscribeRates) {
 
-        showToast(
-            "နောက်သို့ ပြန်သွားရန် စာမျက်နှာမရှိပါ။"
-        );
+        unsubscribeRates();
 
     }
+
+
+    unsubscribeRates = onValue(
+
+        ratesRef,
+
+        snapshot=>{
+
+
+            const values =
+                snapshot.val() || {};
+
+
+            savedRates = {};
+
+
+            services.forEach(service=>{
+
+                const amount = Number(
+
+                    values[service.key] || 0
+
+                );
+
+
+                savedRates[service.key] =
+
+                    validAmount(amount)
+
+                    ? amount
+
+                    : 0;
+
+            });
+
+
+            ratesLoaded = true;
+
+
+            if(!ratesDirty) {
+
+                updateRateInputs();
+
+            }
+
+
+            updatePrice();
+
+            updateButtons();
+
+        },
+
+        error=>{
+
+
+            ratesLoaded = false;
+
+
+            showToast(
+
+                "Firebase နှုန်းထား ဖတ်၍မရပါ။"
+
+            );
+
+
+            console.error(error);
+
+
+            updateButtons();
+
+        }
+
+    );
+
+}
+
+
+/* FIREBASE REALTIME FEE LISTENER */
+
+function listenRecords() {
+
+    if(unsubscribeRecords) {
+
+        unsubscribeRecords();
+
+    }
+
+
+    unsubscribeRecords = onValue(
+
+        recordsRef,
+
+        snapshot=>{
+
+
+            const records = [];
+
+
+            snapshot.forEach(child=>{
+
+
+                const value = child.val();
+
+
+                if(
+
+                    value &&
+
+                    typeof value === "object" &&
+
+                    validAmount(Number(value.amount))
+
+                ) {
+
+                    records.push({
+
+                        ...value,
+
+                        id:child.key
+
+                    });
+
+                }
+
+            });
+
+
+            records.sort((a,b)=>{
+
+                return (
+
+                    new Date(b.date).getTime() -
+
+                    new Date(a.date).getTime()
+
+                );
+
+            });
+
+
+            personFees = records;
+
+
+            recordsLoaded = true;
+
+
+            renderRecords();
+
+        },
+
+        error=>{
+
+
+            personFees = [];
+
+
+            recordsLoaded = false;
+
+
+            $("summaryTotal").textContent =
+                "—";
+
+
+            $("summaryCount").textContent =
+                "—";
+
+
+            $("grandTotal").textContent =
+                "—";
+
+
+            $("containerPersonFees")
+                .textContent =
+
+                "Firebase စာရင်း ဖတ်၍မရပါ။";
+
+
+            console.error(error);
+
+
+            updateButtons();
+
+        }
+
+    );
+
+}
+
+
+/* IMPORT OLD LOCAL STORAGE DATA */
+
+function createImportButton() {
+
+    const hasRates =
+
+        oldRates &&
+
+        typeof oldRates === "object" &&
+
+        Object.keys(oldRates).length > 0;
+
+
+    const hasRecords =
+
+        Array.isArray(oldRecords) &&
+
+        oldRecords.length > 0;
+
+
+    if(!hasRates && !hasRecords) {
+
+        return;
+
+    }
+
+
+    if($("btnImportOldFees")) {
+
+        return;
+
+    }
+
+
+    const button =
+        document.createElement("button");
+
+
+    button.id =
+        "btnImportOldFees";
+
+
+    button.type = "button";
+
+
+    button.className =
+        "primary-btn";
+
+
+    button.style.marginTop =
+        "12px";
+
+
+    button.textContent =
+        "မူလဖုန်းစာရင်း Firebase သို့ ကူးယူမည်";
+
+
+    $("btnSaveAllRates")
+    .insertAdjacentElement(
+
+        "afterend",
+        button
+
+    );
+
+
+    button.onclick =
+        importOldData;
+
+
+    updateButtons();
+
+}
+
+
+/* MIGRATE ORIGINAL DATA SAFELY */
+
+async function importOldData() {
+
+    if(!canWrite()) return;
+
+
+    const confirmed = confirm(
+
+        "မူလဖုန်းထဲက ဝန်ဆောင်ခနှုန်းထားများနှင့် စာရင်းဟောင်းများကို Firebase သို့ ကူးယူမည်လား။\n\n" +
+
+        "စာရင်းဟောင်းများကို ရငွေအဖြစ် အလိုအလျောက် သတ်မှတ်မည်မဟုတ်ပါ။"
+
+    );
+
+
+    if(!confirmed) return;
+
+
+    busy = true;
+
+    updateButtons();
+
+
+    try {
+
+
+        /* IMPORT ORIGINAL RATES */
+
+        const cleanRates = {};
+
+
+        services.forEach(service=>{
+
+
+            if(
+
+                oldRates &&
+
+                Object.prototype.hasOwnProperty.call(
+                    oldRates,
+                    service.key
+                )
+
+            ) {
+
+                const amount =
+                    Number(
+                        oldRates[service.key]
+                    );
+
+
+                if(validAmount(amount)) {
+
+                    cleanRates[service.key] =
+                        amount;
+
+                }
+
+            }
+
+        });
+
+
+        if(Object.keys(cleanRates).length) {
+
+            await runTransaction(
+
+                ratesRef,
+
+                current=>{
+
+                    if(current !== null) {
+
+                        return;
+
+                    }
+
+
+                    return cleanRates;
+
+                },
+
+                {applyLocally:false}
+
+            );
+
+        }
+
+
+        /* IMPORT ORIGINAL FEE RECORDS */
+
+        if(Array.isArray(oldRecords)) {
+
+            for(const item of oldRecords) {
+
+
+                if(!item || !item.id) {
+
+                    continue;
+
+                }
+
+
+                const oldId =
+                    String(item.id);
+
+
+                if(!/^[A-Za-z0-9_-]+$/.test(oldId)) {
+
+                    continue;
+
+                }
+
+
+                const amount =
+                    Number(item.amount);
+
+
+                if(!validAmount(amount)) {
+
+                    continue;
+
+                }
+
+
+                const date =
+                    new Date(item.date);
+
+
+                if(!Number.isFinite(date.getTime())) {
+
+                    continue;
+
+                }
+
+
+                const id =
+                    "legacy_"+oldId;
+
+
+                const recordRef = ref(
+
+                    db,
+
+                    "sak_office/fees/"+id
+
+                );
+
+
+                await runTransaction(
+
+                    recordRef,
+
+                    current=>{
+
+
+                        if(current !== null) {
+
+                            return;
+
+                        }
+
+
+                        return {
+
+                            id:id,
+
+                            name:
+                                String(item.name || ""),
+
+                            serviceKey:
+                                String(item.serviceKey || ""),
+
+                            serviceName:
+                                String(item.serviceName || ""),
+
+                            amount:amount,
+
+                            date:
+                                date.toISOString(),
+
+                            type:"income",
+
+                            paymentConfirmed:false,
+
+                            paidAmount:0,
+
+                            paidAt:"",
+
+                            imported:true,
+
+                            importedAt:
+                                serverTimestamp(),
+
+                            createdBy:
+                                auth.currentUser.uid
+
+                        };
+
+                    },
+
+                    {applyLocally:false}
+
+                );
+
+            }
+
+        }
+
+
+        showToast(
+
+            "မူလစာရင်းများ Firebase သို့ ကူးယူပြီးပါပြီ။"
+
+        );
+
+
+        if($("btnImportOldFees")) {
+
+            $("btnImportOldFees").hidden =
+                true;
+
+        }
+
+    } catch(error) {
+
+        alert(
+
+            "စာရင်းကူးယူ၍မရပါ။\n" +
+
+            error.message
+
+        );
+
+    } finally {
+
+        busy = false;
+
+        updateButtons();
+
+    }
+
+}
+
+
+/* BACK BUTTON */
+
+$("btnBackFeeCalc").onclick = ()=>{
+
+
+    if(busy) return;
+
+
+    if(ratesDirty && !confirm(
+
+        "မသိမ်းရသေးသော နှုန်းထားများ ရှိပါသည်။ ပြန်သွားမည်လား။"
+
+    )) {
+
+        return;
+
+    }
+
+
+    window.location.href =
+        "main.html";
 
 };
 
 
-/* ==========================
-   INITIALIZE
-========================== */
+/* FIREBASE LOGIN AND INITIALIZATION */
+
+requireLogin(user=>{
+
+
+    pageContainer.hidden = false;
+
+
+    userEmail.textContent =
+        user.email || "";
+
+
+    listenRates();
+
+    listenRecords();
+
+    createImportButton();
+
+    updateButtons();
+
+});
+
+
+/* INITIALIZE */
 
 updatePrice();
-renderRecords();
+
+updateButtons();
+
 
 </script>
-
-</body>
-</html>
