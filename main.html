@@ -4,1002 +4,1067 @@
 <head>
 
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport"
+content="width=device-width,initial-scale=1.0">
 
 <title>SAK OFFICE SYSTEM</title>
 
 <style>
 
 :root {
-    --blue: #2563EB;
-    --sky: #38BDF8;
-    --bg: #EFF7FF;
-    --text: #173354;
-    --muted: #64748B;
-    --border: #D8E8F6;
-    --danger: #DC2626;
+    --blue:#2563EB;
+    --sky:#38BDF8;
+    --bg:#EFF7FF;
+    --text:#173354;
+    --muted:#64748B;
+    --border:#D8E8F6;
+    --danger:#DC2626;
 }
 
 * {
-    box-sizing: border-box;
+    box-sizing:border-box;
+}
+
+html {
+    scroll-padding-top:95px;
 }
 
 body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: system-ui, sans-serif;
-    font-size: 14px;
-    line-height: 1.7;
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:system-ui,sans-serif;
+    font-size:14px;
+    line-height:1.7;
 }
 
-button, input {
-    font-family: inherit;
+button,input {
+    font-family:inherit;
 }
 
 button {
-    cursor: pointer;
-    -webkit-tap-highlight-color: transparent;
+    cursor:pointer;
+    -webkit-tap-highlight-color:transparent;
 }
 
 button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
+    opacity:.5;
+    cursor:not-allowed;
 }
 
 [hidden] {
-    display: none !important;
+    display:none !important;
 }
 
-.container {
-    max-width: 800px;
-    margin: auto;
-    padding: 13px 13px 120px;
-}
+/* FIXED TOP HEADER */
 
-/* HEADER */
-
-.header {
-    position: relative;
-    background: linear-gradient(125deg,#2563EB,#38BDF8);
-    color: white;
-    border-radius: 23px;
-    padding: 19px;
-    box-shadow: 0 8px 25px #2563EB30;
-    z-index: 20;
+.top-header {
+    position:fixed;
+    top:0;
+    left:0;
+    right:0;
+    z-index:150;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    box-shadow:0 4px 15px #17335425;
 }
 
 .header-top {
-    display: flex;
-    align-items: center;
-    gap: 11px;
+    display:flex;
+    align-items:center;
+    gap:11px;
+    min-height:76px;
+    max-width:800px;
+    margin:auto;
+    padding:12px 17px;
 }
 
 .menu-btn,
 .logout-btn {
-    width: 42px;
-    height: 42px;
-    flex-shrink: 0;
-    background: #FFFFFF25;
-    border: 1px solid #FFFFFF60;
-    color: white;
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width:42px;
+    height:42px;
+    flex-shrink:0;
+    background:#FFFFFF25;
+    border:1px solid #FFFFFF60;
+    color:white;
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
 .brand {
-    flex: 1;
-    min-width: 0;
+    flex:1;
+    min-width:0;
 }
 
 .brand h2 {
-    margin: 0;
-    font-size: 20px;
-    letter-spacing: 1px;
+    margin:0;
+    font-size:20px;
+    letter-spacing:1px;
 }
 
 .brand small {
-    color: #E0F2FE;
-    font-size: 9px;
+    display:block;
+    color:#E0F2FE;
+    font-size:9px;
+    letter-spacing:.4px;
+}
+
+/* MAIN CONTAINER */
+
+.container {
+    max-width:800px;
+    margin:auto;
+    padding:90px 13px 120px;
+}
+
+/* SEARCH HEADER */
+
+.header {
+    position:relative;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    border-radius:20px;
+    padding:19px;
+    box-shadow:0 8px 25px #2563EB30;
+    z-index:20;
 }
 
 .header h1 {
-    margin: 19px 0 14px;
-    font-size: 23px;
+    margin:0 0 15px;
+    font-size:23px;
 }
 
 /* SEARCH BOX */
 
 .search-wrapper {
-    position: relative;
+    position:relative;
 }
 
 .search-area {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    background: white;
-    border: 2px solid transparent;
-    border-radius: 13px;
-    padding: 0 12px;
-    color: #64748B;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    background:white;
+    border:2px solid transparent;
+    border-radius:13px;
+    padding:0 12px;
+    color:#64748B;
 }
 
 .search-area:focus-within {
-    border-color: #BAE6FD;
-    box-shadow: 0 0 0 4px #FFFFFF30;
+    border-color:#BAE6FD;
+    box-shadow:0 0 0 4px #FFFFFF30;
 }
 
 .search-area input {
-    width: 100%;
-    min-width: 0;
-    height: 48px;
-    border: none;
-    outline: none;
-    background: transparent;
-    color: var(--text);
-    font-size: 13px;
+    width:100%;
+    min-width:0;
+    height:48px;
+    border:none;
+    outline:none;
+    background:transparent;
+    color:var(--text);
+    font-size:13px;
 }
 
 .search-area input::-webkit-search-cancel-button {
-    display: none;
+    display:none;
 }
 
 #clearSearch {
-    background: transparent;
-    border: none;
-    color: #64748B;
-    font-size: 23px;
+    background:transparent;
+    border:none;
+    color:#64748B;
+    font-size:23px;
 }
 
 /* LIVE SEARCH SUGGESTIONS */
 
 .suggestions {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: calc(100% + 8px);
-    background: white;
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    box-shadow: 0 12px 35px #17335430;
-    overflow: hidden;
-    z-index: 90;
+    position:absolute;
+    left:0;
+    right:0;
+    top:calc(100% + 8px);
+    background:white;
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:15px;
+    box-shadow:0 12px 35px #17335430;
+    overflow:hidden;
+    z-index:90;
 }
 
 .suggestion-heading {
-    background: #EFF6FF;
-    color: var(--blue);
-    padding: 10px 13px;
-    font-size: 11px;
-    font-weight: bold;
+    background:#EFF6FF;
+    color:var(--blue);
+    padding:10px 13px;
+    font-size:11px;
+    font-weight:bold;
 }
 
 #suggestionList {
-    max-height: 300px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    max-height:280px;
+    overflow-y:auto;
+    overscroll-behavior:contain;
 }
 
 .suggestion-item {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    width: 100%;
-    padding: 11px;
-    background: white;
-    border: none;
-    border-bottom: 1px solid #E6EEF7;
-    color: var(--text);
-    text-align: left;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    padding:11px;
+    background:white;
+    border:none;
+    border-bottom:1px solid #E6EEF7;
+    color:var(--text);
+    text-align:left;
 }
 
 .suggestion-item:active {
-    background: #DBEAFE;
+    background:#DBEAFE;
 }
 
 .suggestion-avatar {
-    width: 40px;
-    height: 46px;
-    flex-shrink: 0;
-    background: #DBEAFE;
-    color: var(--blue);
-    border-radius: 9px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    overflow: hidden;
+    width:40px;
+    height:46px;
+    flex-shrink:0;
+    background:#DBEAFE;
+    color:var(--blue);
+    border-radius:9px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
 }
 
 .suggestion-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    width:100%;
+    height:100%;
+    object-fit:cover;
 }
 
 .suggestion-info {
-    flex: 1;
-    min-width: 0;
+    flex:1;
+    min-width:0;
 }
 
 .suggestion-name {
-    font-size: 12px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
+    font-size:12px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
 }
 
 .suggestion-meta {
-    font-size: 10px;
-    color: var(--muted);
+    font-size:10px;
+    color:var(--muted);
 }
 
 .suggestion-empty {
-    padding: 20px 12px;
-    text-align: center;
-    color: var(--muted);
-    font-size: 12px;
+    padding:20px 12px;
+    text-align:center;
+    color:var(--muted);
+    font-size:12px;
 }
 
 .view-all-btn {
-    width: 100%;
-    background: #E0F2FE;
-    color: var(--blue);
-    border: none;
-    padding: 12px;
-    font-weight: bold;
-    font-size: 12px;
+    width:100%;
+    background:#E0F2FE;
+    color:var(--blue);
+    border:none;
+    padding:12px;
+    font-weight:bold;
+    font-size:12px;
 }
 
 /* FIREBASE CONNECTION */
 
 .connection {
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 7px;
-    margin: 13px 3px;
-    font-size: 11px;
-    color: var(--muted);
+    display:flex;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:7px;
+    margin:13px 3px;
+    font-size:11px;
+    color:var(--muted);
 }
 
 .dot {
-    width: 9px;
-    height: 9px;
-    background: #94A3B8;
-    border-radius: 50%;
+    width:9px;
+    height:9px;
+    background:#94A3B8;
+    border-radius:50%;
 }
 
 .dot.online {
-    background: #22C55E;
-    box-shadow: 0 0 8px #22C55E70;
+    background:#22C55E;
+    box-shadow:0 0 8px #22C55E70;
 }
 
 #currentUserEmail {
-    margin-left: auto;
-    font-size: 10px;
-    overflow-wrap: anywhere;
+    margin-left:auto;
+    font-size:10px;
+    overflow-wrap:anywhere;
 }
 
-/* SUMMARY CARDS */
+/* SUMMARY */
 
 .summary-grid {
-    display: grid;
-    grid-template-columns: repeat(2,minmax(0,1fr));
-    gap: 11px;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:11px;
 }
 
 .summary-card {
-    background: white;
-    padding: 15px;
-    border: 1px solid var(--border);
-    border-radius: 18px;
+    background:white;
+    padding:15px;
+    border:1px solid var(--border);
+    border-radius:18px;
 }
 
 .summary-icon {
-    width: 40px;
-    height: 40px;
-    background: #E0F2FE;
-    color: var(--blue);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 8px;
+    width:40px;
+    height:40px;
+    background:#E0F2FE;
+    color:var(--blue);
+    border-radius:12px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    margin-bottom:8px;
 }
 
 .summary-label {
-    color: var(--muted);
-    font-size: 11px;
+    color:var(--muted);
+    font-size:11px;
 }
 
 .summary-value {
-    font-size: 24px;
-    font-weight: bold;
-    color: var(--blue);
+    font-size:24px;
+    font-weight:bold;
+    color:var(--blue);
 }
 
 #summarySelectedYear {
-    font-size: 17px;
+    font-size:17px;
 }
 
 /* GENERAL CARD */
 
 .card {
-    margin-top: 14px;
-    background: white;
-    border: 1px solid var(--border);
-    border-radius: 19px;
-    padding: 15px;
-    box-shadow: 0 4px 15px #2563EB0D;
+    margin-top:14px;
+    background:white;
+    border:1px solid var(--border);
+    border-radius:19px;
+    padding:15px;
+    box-shadow:0 4px 15px #2563EB0D;
 }
 
 .heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 13px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin-bottom:13px;
 }
 
 .heading h2 {
-    margin: 0;
-    font-size: 14px;
+    margin:0;
+    font-size:14px;
 }
 
 .heading small {
-    color: var(--muted);
-    font-size: 9px;
-    letter-spacing: .7px;
+    color:var(--muted);
+    font-size:9px;
+    letter-spacing:.7px;
 }
 
 /* QUICK ACTIONS */
 
 .quick-grid {
-    display: grid;
-    grid-template-columns: repeat(3,minmax(0,1fr));
-    gap: 8px;
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:8px;
 }
 
 .quick-btn {
-    min-height: 83px;
-    padding: 9px 4px;
-    background: #F1F7FF;
-    border: 1px solid #DFECFA;
-    border-radius: 14px;
-    color: var(--text);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 7px;
-    font-size: 11px;
-    font-weight: bold;
+    min-height:83px;
+    padding:9px 4px;
+    background:#F1F7FF;
+    border:1px solid #DFECFA;
+    border-radius:14px;
+    color:var(--text);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    gap:7px;
+    font-size:11px;
+    font-weight:bold;
 }
 
 .quick-btn svg {
-    color: var(--blue);
+    color:var(--blue);
 }
 
 .quick-primary {
-    background: linear-gradient(125deg,#2563EB,#38BDF8);
-    color: white;
-    border: none;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    border:none;
 }
 
 .quick-primary svg {
-    color: white;
+    color:white;
 }
 
 .quick-wide {
-    grid-column: span 2;
+    grid-column:span 2;
 }
 
 .quick-btn.filter-active {
-    background: #DBEAFE;
-    color: var(--blue);
-    border-color: var(--blue);
+    background:#DBEAFE;
+    color:var(--blue);
+    border-color:var(--blue);
 }
 
 /* YEAR TABS */
 
 .year-tabs {
-    display: flex;
-    gap: 5px;
-    background: #EFF6FF;
-    padding: 5px;
-    border-radius: 12px;
-    overflow-x: auto;
+    display:flex;
+    gap:5px;
+    background:#EFF6FF;
+    padding:5px;
+    border-radius:12px;
+    overflow-x:auto;
 }
 
 .year-btn {
-    min-width: 76px;
-    min-height: 40px;
-    flex-shrink: 0;
-    padding: 8px;
-    border: none;
-    border-radius: 9px;
-    background: transparent;
-    color: var(--muted);
-    font-size: 11px;
+    min-width:76px;
+    min-height:40px;
+    flex-shrink:0;
+    padding:8px;
+    border:none;
+    border-radius:9px;
+    background:transparent;
+    color:var(--muted);
+    font-size:11px;
 }
 
 .year-btn.active {
-    background: linear-gradient(125deg,#2563EB,#38BDF8);
-    color: white;
-    font-weight: bold;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    font-weight:bold;
 }
 
 .list-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin: 16px 0 12px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    margin:16px 0 12px;
 }
 
 .list-heading h3 {
-    margin: 0;
-    font-size: 13px;
+    margin:0;
+    font-size:13px;
 }
 
 .count-pill {
-    background: #DBEAFE;
-    color: var(--blue);
-    padding: 5px 12px;
-    border-radius: 20px;
-    font-weight: bold;
-    font-size: 12px;
-    white-space: nowrap;
+    background:#DBEAFE;
+    color:var(--blue);
+    padding:5px 12px;
+    border-radius:20px;
+    font-weight:bold;
+    font-size:12px;
+    white-space:nowrap;
 }
 
 .search-banner {
-    background: #EFF6FF;
-    border: 1px solid #BFDBFE;
-    color: var(--blue);
-    padding: 11px;
-    border-radius: 11px;
-    margin-bottom: 12px;
-    font-size: 12px;
+    background:#EFF6FF;
+    border:1px solid #BFDBFE;
+    color:var(--blue);
+    padding:11px;
+    border-radius:11px;
+    margin-bottom:12px;
+    font-size:12px;
 }
 
 .filter-banner {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    background: #E0F2FE;
-    color: var(--blue);
-    padding: 10px;
-    border-radius: 11px;
-    margin-bottom: 12px;
-    font-size: 12px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+    background:#E0F2FE;
+    color:var(--blue);
+    padding:10px;
+    border-radius:11px;
+    margin-bottom:12px;
+    font-size:12px;
 }
 
 .filter-banner span {
-    flex: 1;
+    flex:1;
 }
 
 .filter-banner button {
-    background: white;
-    border: none;
-    border-radius: 8px;
-    color: var(--blue);
-    padding: 6px 10px;
+    background:white;
+    border:none;
+    border-radius:8px;
+    color:var(--blue);
+    padding:6px 10px;
 }
 
 /* STUDENT CARD */
 
 .student-card {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    width: 100%;
-    background: #F8FBFF;
-    color: var(--text);
-    border: 1px solid var(--border);
-    border-radius: 15px;
-    padding: 12px;
-    margin-bottom: 10px;
-    text-align: left;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    width:100%;
+    background:#F8FBFF;
+    color:var(--text);
+    border:1px solid var(--border);
+    border-radius:15px;
+    padding:12px;
+    margin-bottom:10px;
+    text-align:left;
 }
 
 .student-avatar {
-    width: 56px;
-    height: 67px;
-    flex-shrink: 0;
-    background: #DBEAFE;
-    color: var(--blue);
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width:56px;
+    height:67px;
+    flex-shrink:0;
+    background:#DBEAFE;
+    color:var(--blue);
+    border-radius:12px;
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
 .student-avatar img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
+    width:100%;
+    height:100%;
+    object-fit:cover;
 }
 
 .student-info {
-    flex: 1;
-    min-width: 0;
+    flex:1;
+    min-width:0;
 }
 
 .student-name {
-    font-size: 13px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
+    font-size:13px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
 }
 
 .student-english {
-    color: var(--muted);
-    font-size: 11px;
-    overflow-wrap: anywhere;
+    color:var(--muted);
+    font-size:11px;
+    overflow-wrap:anywhere;
 }
 
 .student-meta {
-    color: var(--muted);
-    font-size: 11px;
+    color:var(--muted);
+    font-size:11px;
 }
 
 .student-seat {
-    display: inline-block;
-    background: #E0F2FE;
-    color: var(--blue);
-    border-radius: 7px;
-    padding: 3px 8px;
-    font-size: 10px;
-    margin-top: 5px;
+    display:inline-block;
+    background:#E0F2FE;
+    color:var(--blue);
+    border-radius:7px;
+    padding:3px 8px;
+    font-size:10px;
+    margin-top:5px;
 }
 
 .student-arrow {
-    color: #7890A8;
+    color:#7890A8;
 }
 
 /* EMPTY LIST */
 
 .empty {
-    text-align: center;
-    padding: 30px 10px;
+    text-align:center;
+    padding:30px 10px;
 }
 
 .empty-icon {
-    width: 75px;
-    height: 75px;
-    margin: auto;
-    background: #EFF6FF;
-    color: #93B9F4;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width:75px;
+    height:75px;
+    margin:auto;
+    background:#EFF6FF;
+    color:#93B9F4;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
 .empty h3 {
-    font-size: 14px;
-    margin: 15px 0 5px;
+    font-size:14px;
+    margin:15px 0 5px;
 }
 
 .empty p {
-    color: var(--muted);
-    font-size: 12px;
+    color:var(--muted);
+    font-size:12px;
 }
 
-/* BOTTOM BAR */
+/* FIXED BOTTOM BAR */
 
 .bottom-bar {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: #173354;
-    padding: 13px 16px;
-    padding-bottom: calc(13px + env(safe-area-inset-bottom));
-    z-index: 100;
+    position:fixed;
+    left:0;
+    right:0;
+    bottom:0;
+    background:#173354;
+    padding:13px 16px;
+    padding-bottom:calc(
+        13px + env(safe-area-inset-bottom)
+    );
+    z-index:100;
 }
 
 .bottom-content {
-    max-width: 760px;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    gap: 12px;
+    max-width:760px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    gap:12px;
 }
 
 .bottom-text {
-    flex: 1;
-    color: white;
+    flex:1;
+    color:white;
 }
 
 .bottom-text small {
-    display: block;
-    color: #B9D5F5;
-    font-size: 10px;
+    display:block;
+    color:#B9D5F5;
+    font-size:10px;
 }
 
 .add-btn {
-    min-height: 46px;
-    background: linear-gradient(125deg,#2563EB,#38BDF8);
-    color: white;
-    border: none;
-    border-radius: 12px;
-    padding: 10px 18px;
-    font-size: 13px;
-    font-weight: bold;
+    min-height:46px;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    border:none;
+    border-radius:12px;
+    padding:10px 18px;
+    font-size:13px;
+    font-weight:bold;
 }
 
-/* SIDE MENU */
+/* SIDE DRAWER */
 
 .drawer-overlay {
-    position: fixed;
-    inset: 0;
-    background: #0F172A85;
-    z-index: 200;
+    position:fixed;
+    inset:0;
+    background:#0F172A85;
+    z-index:200;
 }
 
 .drawer {
-    position: fixed;
-    top: 0;
-    left: 0;
-    bottom: 0;
-    width: 310px;
-    max-width: 88vw;
-    background: white;
-    overflow-y: auto;
-    transform: translateX(-105%);
-    visibility: hidden;
-    transition: transform .25s;
-    z-index: 201;
+    position:fixed;
+    top:0;
+    left:0;
+    bottom:0;
+    width:310px;
+    max-width:88vw;
+    background:white;
+    overflow-y:auto;
+    transform:translateX(-105%);
+    visibility:hidden;
+    transition:transform .25s;
+    z-index:201;
 }
 
 .drawer.open {
-    transform: translateX(0);
-    visibility: visible;
+    transform:translateX(0);
+    visibility:visible;
 }
 
 .drawer-header {
-    background: linear-gradient(125deg,#2563EB,#38BDF8);
-    color: white;
-    padding: 22px 17px;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    padding:22px 17px;
 }
 
 .drawer-header h2 {
-    margin: 10px 0;
+    margin:10px 0;
 }
 
 .drawer-header p {
-    margin: 0;
-    font-size: 11px;
+    margin:0;
+    font-size:11px;
 }
 
 .drawer-close {
-    float: right;
-    width: 36px;
-    height: 36px;
-    background: #FFFFFF25;
-    border: none;
-    border-radius: 9px;
-    color: white;
-    font-size: 22px;
+    float:right;
+    width:36px;
+    height:36px;
+    background:#FFFFFF25;
+    border:none;
+    border-radius:9px;
+    color:white;
+    font-size:22px;
 }
 
 .drawer-body {
-    padding: 13px;
+    padding:13px;
 }
 
 .drawer-category {
-    margin: 14px 4px 10px;
-    color: var(--muted);
-    font-size: 11px;
-    font-weight: bold;
+    margin:14px 4px 10px;
+    color:var(--muted);
+    font-size:11px;
+    font-weight:bold;
 }
 
 .drawer-btn {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    padding: 12px 10px;
-    margin-bottom: 8px;
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    background: #F5F9FF;
-    color: var(--text);
-    font-size: 11px;
-    font-weight: bold;
-    text-align: left;
+    width:100%;
+    display:flex;
+    align-items:center;
+    gap:9px;
+    padding:12px 10px;
+    margin-bottom:8px;
+    border:1px solid var(--border);
+    border-radius:11px;
+    background:#F5F9FF;
+    color:var(--text);
+    font-size:11px;
+    font-weight:bold;
+    text-align:left;
 }
 
 .drawer-btn.highlight {
-    background: #DBEAFE;
-    color: var(--blue);
+    background:#DBEAFE;
+    color:var(--blue);
 }
 
-/* MODAL */
+/* MODALS */
 
 .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: #0F172A85;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 15px;
-    z-index: 300;
+    position:fixed;
+    inset:0;
+    background:#0F172A85;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:15px;
+    z-index:300;
 }
 
 .modal {
-    width: 100%;
-    max-width: 480px;
-    max-height: 88vh;
-    background: white;
-    border-radius: 21px;
-    padding: 20px;
-    overflow-y: auto;
+    width:100%;
+    max-width:480px;
+    max-height:88vh;
+    background:white;
+    border-radius:21px;
+    padding:20px;
+    overflow-y:auto;
 }
 
 .modal h3 {
-    margin: 0 0 14px;
-    font-size: 16px;
+    margin:0 0 14px;
+    font-size:16px;
 }
 
 .detail-modal {
-    display: flex;
-    flex-direction: column;
-    padding: 0;
-    overflow: hidden;
+    display:flex;
+    flex-direction:column;
+    padding:0;
+    overflow:hidden;
 }
 
 .modal-top {
-    display: flex;
-    align-items: center;
-    gap: 9px;
-    justify-content: space-between;
-    padding: 15px 17px;
-    border-bottom: 1px solid var(--border);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:9px;
+    padding:15px 17px;
+    border-bottom:1px solid var(--border);
+    flex-shrink:0;
 }
 
 .modal-top h3 {
-    margin: 0;
-    font-size: 14px;
+    margin:0;
+    font-size:14px;
 }
 
 .close-icon {
-    width: 34px;
-    height: 34px;
-    flex-shrink: 0;
-    background: #EFF6FF;
-    border: none;
-    border-radius: 9px;
-    color: var(--muted);
-    font-size: 22px;
+    width:34px;
+    height:34px;
+    flex-shrink:0;
+    background:#EFF6FF;
+    border:none;
+    border-radius:9px;
+    color:var(--muted);
+    font-size:22px;
 }
 
 .detail-profile {
-    padding: 15px 17px 9px;
-    text-align: center;
-    background: #F8FBFF;
+    padding:15px 17px 9px;
+    text-align:center;
+    background:#F8FBFF;
+    flex-shrink:0;
 }
 
 .detail-photo {
-    display: block;
-    width: 94px;
-    height: 113px;
-    object-fit: cover;
-    margin: 0 auto 9px;
-    border-radius: 13px;
+    display:block;
+    width:94px;
+    height:113px;
+    object-fit:cover;
+    margin:0 auto 9px;
+    border-radius:13px;
 }
 
 .detail-placeholder {
-    width: 94px;
-    height: 113px;
-    margin: 0 auto 9px;
-    background: #DBEAFE;
-    color: var(--blue);
-    border-radius: 13px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    width:94px;
+    height:113px;
+    margin:0 auto 9px;
+    background:#DBEAFE;
+    color:var(--blue);
+    border-radius:13px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
 }
 
 .detail-name {
-    font-size: 15px;
-    font-weight: bold;
-    overflow-wrap: anywhere;
+    font-size:15px;
+    font-weight:bold;
+    overflow-wrap:anywhere;
 }
 
 .detail-meta {
-    color: var(--muted);
-    font-size: 11px;
+    color:var(--muted);
+    font-size:11px;
 }
 
-/* EDIT AND DELETE */
+/* EDIT DELETE BUTTONS */
 
 .detail-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    padding: 10px 16px 14px;
-    background: #F8FBFF;
-    border-bottom: 1px solid var(--border);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    padding:10px 16px 14px;
+    background:#F8FBFF;
+    border-bottom:1px solid var(--border);
+    flex-shrink:0;
 }
 
 .detail-edit-btn,
 .detail-delete-btn {
-    min-height: 44px;
-    border-radius: 11px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    font-size: 12px;
-    font-weight: bold;
+    min-height:44px;
+    border-radius:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:7px;
+    font-size:12px;
+    font-weight:bold;
 }
 
 .detail-edit-btn {
-    background: linear-gradient(125deg,#2563EB,#38BDF8);
-    color: white;
-    border: none;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    border:none;
 }
 
 .detail-delete-btn {
-    background: #FFF1F2;
-    color: #DC2626;
-    border: 1px solid #FECACA;
+    background:#FFF1F2;
+    color:#DC2626;
+    border:1px solid #FECACA;
 }
 
 .detail-scroll {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding: 8px 17px 18px;
+    flex:1;
+    min-height:0;
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    padding:8px 17px 18px;
 }
 
 .detail-section {
-    border-left: 3px solid var(--sky);
-    color: var(--blue);
-    font-weight: bold;
-    padding-left: 9px;
-    margin: 17px 0 5px;
-    font-size: 13px;
+    border-left:3px solid var(--sky);
+    color:var(--blue);
+    font-weight:bold;
+    padding-left:9px;
+    margin:17px 0 5px;
+    font-size:13px;
 }
 
 .detail-row {
-    padding: 10px 0;
-    border-bottom: 1px solid #E6EEF7;
+    padding:10px 0;
+    border-bottom:1px solid #E6EEF7;
 }
 
 .detail-label {
-    color: var(--muted);
-    font-size: 11px;
+    color:var(--muted);
+    font-size:11px;
 }
 
 .detail-value {
-    font-size: 13px;
-    font-weight: 600;
-    overflow-wrap: anywhere;
+    font-size:13px;
+    font-weight:600;
+    overflow-wrap:anywhere;
 }
 
 /* DELETE CONFIRMATION */
 
 #deleteModal {
-    z-index: 400;
+    z-index:400;
 }
 
 .delete-symbol {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 65px;
-    height: 65px;
-    margin: 0 auto 15px;
-    background: #FEE2E2;
-    color: #DC2626;
-    border-radius: 50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width:65px;
+    height:65px;
+    margin:0 auto 15px;
+    background:#FEE2E2;
+    color:#DC2626;
+    border-radius:50%;
 }
 
 .delete-title {
-    text-align: center;
+    text-align:center;
 }
 
 .delete-message {
-    color: var(--muted);
-    font-size: 13px;
-    text-align: center;
+    color:var(--muted);
+    font-size:13px;
+    text-align:center;
 }
 
 .delete-actions {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    margin-top: 20px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    margin-top:20px;
 }
 
 .cancel-btn,
 .confirm-delete {
-    border-radius: 11px;
-    padding: 12px;
-    font-weight: bold;
-    font-size: 12px;
+    border-radius:11px;
+    padding:12px;
+    font-weight:bold;
+    font-size:12px;
 }
 
 .cancel-btn {
-    background: #F1F5F9;
-    color: var(--text);
-    border: 1px solid var(--border);
+    background:#F1F5F9;
+    color:var(--text);
+    border:1px solid var(--border);
 }
 
 .confirm-delete {
-    background: #DC2626;
-    color: white;
-    border: none;
+    background:#DC2626;
+    color:white;
+    border:none;
 }
 
 .modal-btn {
-    width: 100%;
-    padding: 12px;
-    margin-top: 9px;
-    background: #EFF6FF;
-    color: var(--blue);
-    border: 1px solid var(--border);
-    border-radius: 11px;
-    font-weight: bold;
+    width:100%;
+    padding:12px;
+    margin-top:9px;
+    background:#EFF6FF;
+    color:var(--blue);
+    border:1px solid var(--border);
+    border-radius:11px;
+    font-weight:bold;
 }
 
 .modal-btn.primary {
-    background: linear-gradient(125deg,#2563EB,#38BDF8);
-    color: white;
-    border: none;
+    background:linear-gradient(
+        125deg,#2563EB,#38BDF8
+    );
+    color:white;
+    border:none;
 }
 
-/* NOTIFICATION */
+/* TOAST */
 
 .toast {
-    position: fixed;
-    left: 50%;
-    bottom: 95px;
-    transform: translateX(-50%);
-    width: max-content;
-    max-width: 90%;
-    background: #173354;
-    color: white;
-    padding: 12px 17px;
-    border-radius: 12px;
-    font-size: 12px;
-    z-index: 500;
+    position:fixed;
+    left:50%;
+    bottom:95px;
+    transform:translateX(-50%);
+    width:max-content;
+    max-width:90%;
+    background:#173354;
+    color:white;
+    padding:12px 17px;
+    border-radius:12px;
+    font-size:12px;
+    z-index:500;
 }
 
 .loading {
-    padding: 70px 20px;
-    text-align: center;
-    color: var(--blue);
+    padding:70px 20px;
+    text-align:center;
+    color:var(--blue);
 }
 
 svg {
-    stroke-linecap: round;
-    stroke-linejoin: round;
+    stroke-linecap:round;
+    stroke-linejoin:round;
+}
+
+@media(max-width:350px) {
+
+    .brand h2 {
+        font-size:17px;
+    }
+
+    .brand small {
+        font-size:8px;
+    }
+
+    .header-top {
+        padding:12px 10px;
+    }
+
 }
 
 @media(max-height:550px) {
 
     .detail-photo,
     .detail-placeholder {
-        width: 45px;
-        height: 55px;
+        width:45px;
+        height:55px;
     }
 
     .detail-profile {
-        padding: 7px;
+        padding:7px;
     }
 
 }
 
 @media print {
 
+    .top-header,
     .header,
     .connection,
     .summary-grid,
@@ -1012,26 +1077,26 @@ svg {
     .toast,
     .filter-banner,
     .search-banner {
-        display: none !important;
+        display:none !important;
     }
 
     body {
-        background: white;
-        overflow: visible !important;
+        background:white;
+        overflow:visible !important;
     }
 
     .container {
-        padding: 0;
-        max-width: 100%;
+        padding:0;
+        max-width:100%;
     }
 
     .card {
-        border: none;
-        box-shadow: none;
+        border:none;
+        box-shadow:none;
     }
 
     .student-card {
-        break-inside: avoid;
+        break-inside:avoid;
     }
 
 }
@@ -1042,16 +1107,17 @@ svg {
 <body>
 
 <div class="loading" id="loadingPage">
+
     Firebase Login စစ်ဆေးနေပါသည်...
+
 </div>
 
 <div id="protectedPage" hidden>
 
-<div class="container">
 
-<!-- HEADER -->
+<!-- FIXED TOP HEADER -->
 
-<header class="header">
+<div class="top-header" id="fixedHeader">
 
     <div class="header-top">
 
@@ -1062,8 +1128,13 @@ svg {
         </button>
 
         <div class="brand">
+
             <h2>SAK OFFICE</h2>
-            <small>STUDENT MANAGEMENT SYSTEM</small>
+
+            <small>
+                STUDENT MANAGEMENT SYSTEM
+            </small>
+
         </div>
 
         <button class="logout-btn"
@@ -1074,9 +1145,22 @@ svg {
 
     </div>
 
+</div>
+
+
+<!-- SCROLLABLE MAIN CONTENT -->
+
+<div class="container" id="mainContainer">
+
+
+<!-- SEARCH HEADER -->
+
+<header class="header">
+
     <h1>ကျောင်းသားစာရင်း</h1>
 
-    <div class="search-wrapper" id="searchWrapper">
+    <div class="search-wrapper"
+        id="searchWrapper">
 
         <div class="search-area">
 
@@ -1091,7 +1175,9 @@ svg {
             <button id="clearSearch"
                 aria-label="ရှာဖွေမှုရှင်းရန်"
                 hidden>
+
                 ×
+
             </button>
 
         </div>
@@ -1102,14 +1188,18 @@ svg {
 
             <div class="suggestion-heading"
                 id="suggestionCount">
+
                 ရှာဖွေတွေ့ရှိမှု
+
             </div>
 
             <div id="suggestionList"></div>
 
             <button class="view-all-btn"
                 id="viewAllResults">
+
                 ရလဒ်အားလုံး ကြည့်ရန်
+
             </button>
 
         </div>
@@ -1118,6 +1208,7 @@ svg {
 
 </header>
 
+
 <!-- FIREBASE STATUS -->
 
 <div class="connection">
@@ -1125,12 +1216,15 @@ svg {
     <span class="dot" id="firebaseDot"></span>
 
     <span id="firebaseStatus">
+
         Firebase Connecting...
+
     </span>
 
     <span id="currentUserEmail"></span>
 
 </div>
+
 
 <!-- SUMMARY -->
 
@@ -1143,12 +1237,16 @@ svg {
         </div>
 
         <div class="summary-label">
+
             စုစုပေါင်း ကျောင်းသား
+
         </div>
 
         <div class="summary-value"
             id="totalStudentCount">
+
             —
+
         </div>
 
     </div>
@@ -1160,88 +1258,125 @@ svg {
         </div>
 
         <div class="summary-label">
+
             လက်ရှိရွေးချယ်ထားသောနှစ်
+
         </div>
 
         <div class="summary-value"
             id="summarySelectedYear">
+
             ပထမနှစ်
+
         </div>
 
     </div>
 
 </div>
 
+
 <!-- QUICK ACTIONS -->
 
 <section class="card quick-actions">
 
     <div class="heading">
+
         <h2>ရုံးလုပ်ငန်းများ</h2>
+
         <small>QUICK ACTIONS</small>
+
     </div>
 
     <div class="quick-grid">
 
         <button class="quick-btn"
             id="btnOpenSeatPage">
+
             <span data-icon="hash"></span>
+
             ခုံနံပါတ်
+
         </button>
 
         <button class="quick-btn"
             id="btnExportCsv">
+
             <span data-icon="download"></span>
+
             CSV/PDF
+
         </button>
 
         <button class="quick-btn quick-primary"
             id="btnEnrollWeb">
+
             <span data-icon="userplus"></span>
+
             ကျောင်းအပ်ရန်
+
         </button>
 
         <button class="quick-btn"
             id="btnGoDayDist">
+
             <span data-icon="repeat"></span>
+
             Day/အဝေးသင်
+
         </button>
 
         <button class="quick-btn"
             id="btnGoMajorChange">
+
             <span data-icon="book"></span>
+
             မေဂျာပြောင်း
+
         </button>
 
         <button class="quick-btn"
             id="btnGoSchoolTransfer">
+
             <span data-icon="building"></span>
+
             ကျောင်းပြောင်း
+
         </button>
 
         <button class="quick-btn"
             id="btnGoGraduationFiling">
+
             <span data-icon="graduation"></span>
+
             ဘွဲ့ဖောင်စာရင်း
+
         </button>
 
         <button class="quick-btn quick-wide"
             id="btnServiceLedger">
+
             <span data-icon="briefcase"></span>
+
             Office
+
         </button>
 
     </div>
 
 </section>
 
+
 <!-- STUDENT LIST -->
 
-<section class="card" id="studentListSection">
+<section class="card"
+    id="studentListSection">
 
     <div class="heading">
+
         <h2>အတန်းအလိုက် စာရင်းများ</h2>
+
         <small>STUDENT DATABASE</small>
+
     </div>
 
     <div class="year-tabs" id="yearTabs"></div>
@@ -1249,12 +1384,16 @@ svg {
     <div class="list-heading">
 
         <h3 id="tvSelectedYearTitle">
+
             ပထမနှစ် ကျောင်းသားစာရင်း
+
         </h3>
 
         <span class="count-pill"
             id="tvStudentCount">
+
             —
+
         </span>
 
     </div>
@@ -1271,7 +1410,9 @@ svg {
         <span id="filterText"></span>
 
         <button id="clearFilter">
+
             ရှင်းမည်
+
         </button>
 
     </div>
@@ -1285,7 +1426,9 @@ svg {
         </div>
 
         <h3 id="emptyTitle">
+
             စာရင်းများ ရယူနေပါသည်...
+
         </h3>
 
         <p id="emptyMessage"></p>
@@ -1296,7 +1439,8 @@ svg {
 
 </div>
 
-<!-- BOTTOM BAR -->
+
+<!-- FIXED BOTTOM BAR -->
 
 <div class="bottom-bar">
 
@@ -1304,35 +1448,49 @@ svg {
 
         <div class="bottom-text">
 
-            <small>ကျောင်းသားအသစ် ထည့်ရန်</small>
+            <small>
+
+                ကျောင်းသားအသစ် ထည့်ရန်
+
+            </small>
 
             <strong>SAK Office System</strong>
 
         </div>
 
-        <button class="add-btn" id="fabAddStudent">
+        <button class="add-btn"
+            id="fabAddStudent">
+
             ＋ ထည့်ရန်
+
         </button>
 
     </div>
 
 </div>
 
-<!-- SIDE DRAWER -->
+
+<!-- DRAWER OVERLAY -->
 
 <div id="drawerOverlay"
     class="drawer-overlay"
     hidden>
 </div>
 
+
+<!-- SIDE DRAWER -->
+
 <aside id="drawerPanelMain"
-    class="drawer">
+    class="drawer"
+    aria-hidden="true">
 
     <div class="drawer-header">
 
         <button class="drawer-close"
             id="btnMainDrawerClose">
+
             ×
+
         </button>
 
         <span data-icon="graduation"></span>
@@ -1340,8 +1498,10 @@ svg {
         <h2>SAK OFFICE</h2>
 
         <p>
+
             ဝန်ဆောင်ခ၊ အသုံးစရိတ်နှင့်
             ရုံးလုပ်ငန်းစာရင်းများ
+
         </p>
 
     </div>
@@ -1349,68 +1509,93 @@ svg {
     <div class="drawer-body">
 
         <div class="drawer-category">
+
             ငွေစာရင်းနှင့် ဝန်ဆောင်မှုများ
+
         </div>
 
         <button class="drawer-btn highlight"
             id="btnDrawerSetRatesAndCalc">
+
             💰 ဝန်ဆောင်ခသတ်မှတ် နှင့် တွက်ရန်
+
         </button>
 
         <button class="drawer-btn"
             id="btnDrawerExpenses">
+
             🧾 အသုံးစရိတ် မှတ်တမ်း
+
         </button>
 
         <button class="drawer-btn"
             id="btnMainDrawerWeekly">
+
             📅 အပတ်စဉ် စာရင်း (ရငွေ/ကုန်ငွေ)
+
         </button>
 
         <button class="drawer-btn"
             id="btnMainDrawerMonthly">
+
             🗓 လချုပ် စာရင်း (ရငွေ/ကုန်ငွေ)
+
         </button>
 
         <button class="drawer-btn"
             id="btnDrawerYearlyFees">
+
             📊 တစ်နှစ်စာ ဝန်ဆောင်ခစာရင်း
+
         </button>
 
         <div class="drawer-category">
+
             လျှောက်ထားမှုနှင့် ထောက်ခံစာများ
+
         </div>
 
         <button class="drawer-btn"
             id="btnDrawerNewYearMajor">
+
             🎓 နှစ်သစ်မေဂျာလျှောက်ထားခြင်း
+
         </button>
 
         <button class="drawer-btn"
             id="btnDrawerSeniorYearMajor">
+
             📘 နှစ်ချို့မေဂျာလျှောက်ထားခြင်း
+
         </button>
 
         <button class="drawer-btn"
             id="btnDrawerWithdrawSchool">
+
             🚪 ကျောင်းနုတ်ထွက်
+
         </button>
 
         <button class="drawer-btn"
             id="btnDrawerNotEnrolledCert">
+
             📄 ကျောင်းမအပ်ထားကြောင်းထောက်ခံစာ
+
         </button>
 
         <button class="drawer-btn"
             id="drawerLogout">
+
             ⇥ အကောင့်ထွက်ရန်
+
         </button>
 
     </div>
 
 </aside>
 
-<!-- STUDENT DETAILS -->
+
+<!-- STUDENT DETAILS MODAL -->
 
 <div class="modal-overlay"
     id="detailModal"
@@ -1418,16 +1603,23 @@ svg {
 
     <div class="modal detail-modal"
         role="dialog"
-        aria-modal="true">
+        aria-modal="true"
+        aria-label="ကျောင်းသားအသေးစိတ်">
 
         <div class="modal-top">
 
-            <h3>ကျောင်းသား အသေးစိတ်အချက်အလက်</h3>
+            <h3>
+
+                ကျောင်းသား အသေးစိတ်အချက်အလက်
+
+            </h3>
 
             <button class="close-icon"
                 id="closeDetail"
                 aria-label="ပိတ်ရန်">
+
                 ×
+
             </button>
 
         </div>
@@ -1460,6 +1652,7 @@ svg {
                 id="btnEditStudent">
 
                 <span data-icon="edit"></span>
+
                 Edit ပြင်ရန်
 
             </button>
@@ -1468,6 +1661,7 @@ svg {
                 id="btnDeleteStudent">
 
                 <span data-icon="trash"></span>
+
                 Delete ဖျက်ရန်
 
             </button>
@@ -1482,7 +1676,8 @@ svg {
 
 </div>
 
-<!-- DELETE CONFIRMATION -->
+
+<!-- DELETE CONFIRMATION MODAL -->
 
 <div class="modal-overlay"
     id="deleteModal"
@@ -1497,7 +1692,9 @@ svg {
         </div>
 
         <h3 class="delete-title">
+
             ကျောင်းသားစာရင်း ဖျက်မည်လား။
+
         </h3>
 
         <p class="delete-message"
@@ -1505,20 +1702,26 @@ svg {
         </p>
 
         <p class="delete-message">
+
             ဖျက်ပြီးပါက Backup မရှိလျှင်
             ပြန်လည်ရယူနိုင်မည် မဟုတ်ပါ။
+
         </p>
 
         <div class="delete-actions">
 
             <button class="cancel-btn"
                 id="cancelDelete">
+
                 မဖျက်တော့ပါ
+
             </button>
 
             <button class="confirm-delete"
                 id="confirmDelete">
+
                 အပြီးတိုင် ဖျက်မည်
+
             </button>
 
         </div>
@@ -1526,6 +1729,7 @@ svg {
     </div>
 
 </div>
+
 
 <!-- EXPORT MODAL -->
 
@@ -1538,23 +1742,31 @@ svg {
         <h3>ကျောင်းသားစာရင်း ထုတ်ယူရန်</h3>
 
         <p class="delete-message">
+
             လက်ရှိဖော်ပြထားသော စာရင်းကို
             ထုတ်ယူနိုင်ပါသည်။
+
         </p>
 
         <button class="modal-btn primary"
             id="downloadCsv">
+
             CSV File ထုတ်ယူမည်
+
         </button>
 
         <button class="modal-btn"
             id="printPdf">
+
             PDF / Print ထုတ်ယူမည်
+
         </button>
 
         <button class="modal-btn"
             id="closeExport">
+
             ပိတ်မည်
+
         </button>
 
     </div>
@@ -1563,13 +1775,20 @@ svg {
 
 </div>
 
-<div class="toast" id="toast"
-    role="status" hidden>
+
+<!-- TOAST MESSAGE -->
+
+<div class="toast"
+    id="toast"
+    role="status"
+    hidden>
 </div>
+
 
 <script type="module">
 
 import {
+
     auth,
     db,
     isAdmin,
@@ -1577,14 +1796,19 @@ import {
     listenStudents,
     deleteStudent,
     logout
+
 } from "./firebase.js";
 
 import {
+
     ref,
     onValue
+
 } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
+
 const $ = id => document.getElementById(id);
+
 
 /* SVG ICONS */
 
@@ -1640,20 +1864,31 @@ const icons = {
 
 };
 
+
 function icon(name,size=23) {
 
     return `<svg
+
         viewBox="0 0 24 24"
+
         width="${size}"
+
         height="${size}"
+
         fill="none"
+
         stroke="currentColor"
+
         stroke-width="1.8"
+
         aria-hidden="true">
+
         ${icons[name] || ""}
+
     </svg>`;
 
 }
+
 
 document.querySelectorAll("[data-icon]")
 .forEach(element => {
@@ -1664,22 +1899,36 @@ document.querySelectorAll("[data-icon]")
 
 });
 
+
 /* VARIABLES */
 
 let students = [];
+
 let selectedYear = 1;
+
 let selectedStudentId = "";
+
 let pendingDeleteId = "";
+
 let deletingStudent = false;
+
 let dataLoaded = false;
+
 let dataError = false;
+
 let connected = false;
+
 let changeFilter = "";
+
 let searchMode = "all";
+
 let searchIndex = new Map();
+
 let unsubscribeStudents = null;
 
+
 const yearNames = [
+
     "",
     "ပထမနှစ်",
     "ဒုတိယနှစ်",
@@ -1687,25 +1936,59 @@ const yearNames = [
     "စတုတ္ထနှစ်",
     "ပဉ္စမနှစ်",
     "ဆဋ္ဌမနှစ်"
+
 ];
 
+
 const requestedYear = new URLSearchParams(
+
     window.location.search
+
 ).get("year");
+
 
 if(yearNames.indexOf(requestedYear) > 0) {
 
-    selectedYear = yearNames.indexOf(requestedYear);
+    selectedYear = yearNames.indexOf(
+        requestedYear
+    );
 
 }
 
-/* TOAST */
+
+/* FIXED HEADER SIZE */
+
+function updateHeaderSize() {
+
+    const height = $("fixedHeader").offsetHeight;
+
+    if(height > 0) {
+
+        $("mainContainer").style.paddingTop =
+            (height + 14) + "px";
+
+        document.documentElement.style.scrollPaddingTop =
+            (height + 14) + "px";
+
+    }
+
+}
+
+window.addEventListener(
+    "resize",
+    updateHeaderSize
+);
+
+
+/* TOAST MESSAGE */
 
 let toastTimer;
+
 
 function showToast(message) {
 
     $("toast").textContent = message;
+
     $("toast").hidden = false;
 
     clearTimeout(toastTimer);
@@ -1718,52 +2001,74 @@ function showToast(message) {
 
 }
 
+
 /* SAFE TEXT ELEMENT */
 
 function textElement(tag,className,value) {
 
-    const element = document.createElement(tag);
+    const element =
+        document.createElement(tag);
 
     element.className = className;
 
-    element.textContent = value == null
+    element.textContent =
+
+        value == null
+
         ? ""
+
         : String(value);
 
     return element;
 
 }
 
+
 /* NORMALIZE SEARCH TEXT */
 
 function normalize(value) {
 
     return String(value ?? "")
+
         .normalize("NFC")
+
         .toLowerCase()
+
         .replace(/[၀-၉]/g,d =>
+
             String("၀၁၂၃၄၅၆၇၈၉".indexOf(d))
+
         )
+
         .replace(/[\u200B-\u200D\uFEFF]/g,"")
+
         .replace(/\s+/g," ")
+
         .trim();
 
 }
 
+
 function compact(value) {
 
-    return normalize(value).replace(/\s/g,"");
+    return normalize(value)
+        .replace(/\s/g,"");
 
 }
+
 
 /* STUDENT HELPERS */
 
 function getStudentYear(student) {
 
     const value = normalize(
+
         student.spinnerYear ||
+
         student.year ||
+
         ""
+
     );
 
     if(/^[1-6]$/.test(value)) {
@@ -1773,44 +2078,61 @@ function getStudentYear(student) {
     }
 
     return Math.max(
+
         0,
+
         yearNames.indexOf(value)
+
     );
 
 }
 
+
 function getYearName(student) {
 
     return yearNames[getStudentYear(student)] ||
+
         student.spinnerYear ||
+
         "အတန်း မသတ်မှတ်ရသေးပါ";
 
 }
 
+
 function getName(student) {
 
     return student.etNameMm ||
+
         student.nameMm ||
+
         student.name ||
+
         "အမည်မရှိ";
 
 }
 
+
 function getEnglishName(student) {
 
     return student.etNameEn ||
+
         student.nameEn ||
+
         "";
 
 }
+
 
 function getMajor(student) {
 
     return student.spinnerMajor ||
+
         student.major ||
+
         "";
 
 }
+
 
 function getSeat(student) {
 
@@ -1823,11 +2145,18 @@ function getSeat(student) {
         for(let i=1;i<=3;i++) {
 
             if(
+
                 compact(student["etExtra"+i+"Label"])
-                === compact(yearNames[year])
+
+                ===
+
+                compact(yearNames[year])
+
             ) {
 
-                seat = student["etExtra"+i+"Seat"];
+                seat = student[
+                    "etExtra"+i+"Seat"
+                ];
 
                 break;
 
@@ -1841,6 +2170,7 @@ function getSeat(student) {
 
 }
 
+
 function getAllSeats(student) {
 
     return [
@@ -1848,12 +2178,17 @@ function getAllSeats(student) {
         getSeat(student),
 
         student.etY1Seat,
+
         student.etY2Seat,
+
         student.etY3Seat,
+
         student.etY4Seat,
 
         student.etExtra1Seat,
+
         student.etExtra2Seat,
+
         student.etExtra3Seat,
 
         student.etMatricSeatNo
@@ -1862,7 +2197,8 @@ function getAllSeats(student) {
 
 }
 
-/* SEARCH INDEX */
+
+/* BUILD SEARCH INDEX */
 
 function buildSearchIndex() {
 
@@ -1873,22 +2209,29 @@ function buildSearchIndex() {
         const values = [
 
             getName(student),
+
             getEnglishName(student),
+
             getMajor(student),
+
             getYearName(student),
+
             ...getAllSeats(student)
 
         ];
 
         searchIndex.set(student.id,{
 
-            name: compact(getName(student)),
+            name:compact(getName(student)),
 
-            english: compact(getEnglishName(student)),
+            english:compact(
+                getEnglishName(student)
+            ),
 
-            all: compact(values.join(" ")),
+            all:compact(values.join(" ")),
 
-            seats: getAllSeats(student).map(compact)
+            seats:getAllSeats(student)
+                .map(compact)
 
         });
 
@@ -1896,11 +2239,13 @@ function buildSearchIndex() {
 
 }
 
-/* SEARCH MATCH */
+
+/* SEARCH MATCHING */
 
 function matchesSearch(student,query) {
 
-    const index = searchIndex.get(student.id);
+    const index =
+        searchIndex.get(student.id);
 
     if(!index) return false;
 
@@ -1915,7 +2260,9 @@ function matchesSearch(student,query) {
     }
 
     const terms = normalize(query)
+
         .split(" ")
+
         .filter(Boolean);
 
     return terms.every(term =>
@@ -1926,7 +2273,8 @@ function matchesSearch(student,query) {
 
 }
 
-/* SEARCH RESULT ORDER */
+
+/* SEARCH SCORE */
 
 function searchScore(student,query) {
 
@@ -1937,9 +2285,13 @@ function searchScore(student,query) {
     const q = compact(query);
 
     if(
+
         index.name === q ||
+
         index.english === q ||
+
         index.seats.includes(q)
+
     ) {
 
         return 100;
@@ -1947,8 +2299,11 @@ function searchScore(student,query) {
     }
 
     if(
+
         index.name.startsWith(q) ||
+
         index.english.startsWith(q)
+
     ) {
 
         return 80;
@@ -1956,8 +2311,11 @@ function searchScore(student,query) {
     }
 
     if(
+
         index.name.includes(q) ||
+
         index.english.includes(q)
+
     ) {
 
         return 60;
@@ -1968,12 +2326,15 @@ function searchScore(student,query) {
 
 }
 
+
 /* SEARCH ALL YEARS */
 
 function getSearchResults() {
 
     const query = normalize(
+
         $("etSearchStudent").value
+
     );
 
     if(!query || !dataLoaded) {
@@ -1983,33 +2344,45 @@ function getSearchResults() {
     }
 
     return students
+
         .filter(student =>
+
             matchesSearch(student,query)
+
         )
+
         .sort((a,b)=>
 
             searchScore(b,query) -
+
             searchScore(a,query) ||
 
             Number(b.createdAt || 0) -
+
             Number(a.createdAt || 0)
 
         );
 
 }
 
+
 /* PHOTO */
 
 function validPhoto(photo) {
 
     return typeof photo === "string" &&
-        /^data:image\/(jpeg|png|webp);base64,/i.test(photo);
+
+        /^data:image\/(jpeg|png|webp);base64,/i
+
+        .test(photo);
 
 }
 
+
 function createAvatar(student,className,size=28) {
 
-    const avatar = document.createElement("div");
+    const avatar =
+        document.createElement("div");
 
     avatar.className = className;
 
@@ -2017,7 +2390,8 @@ function createAvatar(student,className,size=28) {
 
     if(validPhoto(student.photo)) {
 
-        const image = document.createElement("img");
+        const image =
+            document.createElement("img");
 
         image.alt = "ကျောင်းသားဓာတ်ပုံ";
 
@@ -2025,7 +2399,8 @@ function createAvatar(student,className,size=28) {
 
         image.onerror = ()=>{
 
-            avatar.innerHTML = icon("user",size);
+            avatar.innerHTML =
+                icon("user",size);
 
         };
 
@@ -2041,52 +2416,77 @@ function createAvatar(student,className,size=28) {
 
 }
 
-/* LIVE SEARCH SUGGESTION CARD */
+
+/* SEARCH SUGGESTION CARD */
 
 function createSuggestion(student) {
 
-    const item = document.createElement("button");
+    const item =
+        document.createElement("button");
 
     item.type = "button";
+
     item.className = "suggestion-item";
 
     const avatar = createAvatar(
+
         student,
+
         "suggestion-avatar",
+
         22
+
     );
 
-    const info = document.createElement("div");
+    const info =
+        document.createElement("div");
 
     info.className = "suggestion-info";
 
     info.append(
 
         textElement(
+
             "div",
+
             "suggestion-name",
+
             getName(student)
+
         ),
 
         textElement(
+
             "div",
+
             "suggestion-meta",
+
             getEnglishName(student)
+
         ),
 
         textElement(
+
             "div",
+
             "suggestion-meta",
+
             [
+
                 getYearName(student),
+
                 getMajor(student),
+
                 getSeat(student)
+
             ].filter(Boolean).join(" · ")
+
         )
 
     );
 
-    const arrow = document.createElement("span");
+    const arrow =
+        document.createElement("span");
 
     arrow.innerHTML = icon("chevron",17);
 
@@ -2106,12 +2506,15 @@ function createSuggestion(student) {
 
 }
 
+
 /* LIVE SEARCH RESULTS */
 
 function renderSuggestions() {
 
     const query = normalize(
+
         $("etSearchStudent").value
+
     );
 
     if(!query || !isAdmin(auth.currentUser)) {
@@ -2122,7 +2525,8 @@ function renderSuggestions() {
 
     }
 
-    const container = $("suggestionList");
+    const container =
+        $("suggestionList");
 
     container.textContent = "";
 
@@ -2136,13 +2540,21 @@ function renderSuggestions() {
             "Firebase စာရင်း";
 
         container.appendChild(
+
             textElement(
+
                 "div",
+
                 "suggestion-empty",
+
                 dataError
-                    ? "စာရင်းဖတ်၍မရပါ။"
-                    : "စာရင်းရယူနေပါသည်..."
+
+                ? "စာရင်းဖတ်၍မရပါ။"
+
+                : "စာရင်းရယူနေပါသည်..."
+
             )
+
         );
 
         return;
@@ -2152,16 +2564,27 @@ function renderSuggestions() {
     const results = getSearchResults();
 
     $("suggestionCount").textContent =
-        "ရှာဖွေတွေ့ရှိမှု — "+results.length+" ဦး";
+
+        "ရှာဖွေတွေ့ရှိမှု — " +
+
+        results.length +
+
+        " ဦး";
 
     if(!results.length) {
 
         container.appendChild(
+
             textElement(
+
                 "div",
+
                 "suggestion-empty",
+
                 "ကိုက်ညီသော ကျောင်းသား မတွေ့ပါ။"
+
             )
+
         );
 
         return;
@@ -2171,7 +2594,9 @@ function renderSuggestions() {
     results.slice(0,10).forEach(student=>{
 
         container.appendChild(
+
             createSuggestion(student)
+
         );
 
     });
@@ -2179,9 +2604,15 @@ function renderSuggestions() {
     $("viewAllResults").hidden = false;
 
     $("viewAllResults").textContent =
-        "ရလဒ်အားလုံး ("+results.length+" ဦး) ကြည့်ရန်";
+
+        "ရလဒ်အားလုံး (" +
+
+        results.length +
+
+        " ဦး) ကြည့်ရန်";
 
 }
+
 
 function hideSuggestions() {
 
@@ -2189,12 +2620,15 @@ function hideSuggestions() {
 
 }
 
+
 function handleSearch() {
 
     changeFilter = "";
 
     $("clearSearch").hidden =
+
         !$("etSearchStudent").value &&
+
         searchMode !== "seat";
 
     renderStudents();
@@ -2203,22 +2637,48 @@ function handleSearch() {
 
 }
 
+
 /* SEARCH EVENTS */
 
 $("etSearchStudent").addEventListener(
+
     "input",
+
     handleSearch
+
 );
 
+
 $("etSearchStudent").addEventListener(
+
     "compositionend",
+
     handleSearch
+
 );
 
+
 $("etSearchStudent").addEventListener(
+
     "focus",
+
     renderSuggestions
+
 );
+
+
+function scrollToStudentList() {
+
+    $("studentListSection").scrollIntoView({
+
+        behavior:"smooth",
+
+        block:"start"
+
+    });
+
+}
+
 
 function viewAllResults() {
 
@@ -2226,23 +2686,23 @@ function viewAllResults() {
 
     $("etSearchStudent").blur();
 
-    $("studentListSection").scrollIntoView({
-
-        behavior: "smooth",
-
-        block: "start"
-
-    });
+    scrollToStudentList();
 
 }
 
-$("viewAllResults").onclick = viewAllResults;
+
+$("viewAllResults").onclick =
+    viewAllResults;
+
 
 $("etSearchStudent").addEventListener(
+
     "keydown",
+
     event=>{
 
         if(event.key === "Enter" &&
+
             !event.isComposing) {
 
             event.preventDefault();
@@ -2260,20 +2720,34 @@ $("etSearchStudent").addEventListener(
         }
 
     }
+
 );
 
+
 document.addEventListener(
+
     "pointerdown",
+
     event=>{
 
-        if(!$("searchWrapper").contains(event.target)) {
+        if(
+
+            !$("searchWrapper").contains(
+
+                event.target
+
+            )
+
+        ) {
 
             hideSuggestions();
 
         }
 
     }
+
 );
+
 
 /* CLEAR SEARCH */
 
@@ -2294,9 +2768,12 @@ function clearSearch() {
 
 }
 
-$("clearSearch").onclick = clearSearch;
 
-/* SEAT SEARCH */
+$("clearSearch").onclick =
+    clearSearch;
+
+
+/* SEAT NUMBER SEARCH */
 
 $("btnOpenSeatPage").onclick = ()=>{
 
@@ -2313,44 +2790,62 @@ $("btnOpenSeatPage").onclick = ()=>{
 
     renderStudents();
 
+    window.scrollTo({
+
+        top:0,
+
+        behavior:"smooth"
+
+    });
+
     $("etSearchStudent").focus();
 
 };
+
 
 /* CHANGE TYPE FILTER */
 
 function matchesChange(student) {
 
     const type = normalize(
+
         student.spinnerChangeType
+
     );
 
     if(changeFilter === "DayDist") {
 
         return type.includes("day") ||
+
             type.includes("အဝေးသင်");
 
     }
 
-    return type.includes(normalize(changeFilter));
+    return type.includes(
+
+        normalize(changeFilter)
+
+    );
 
 }
 
+
 function setChangeFilter(value) {
 
-    changeFilter = changeFilter === value
+    changeFilter =
+
+        changeFilter === value
+
         ? ""
+
         : value;
 
     clearSearch();
 
-    $("studentListSection").scrollIntoView({
-
-        behavior:"smooth"
-
-    });
+    scrollToStudentList();
 
 }
+
 
 $("btnGoDayDist").onclick = ()=>{
 
@@ -2358,17 +2853,20 @@ $("btnGoDayDist").onclick = ()=>{
 
 };
 
+
 $("btnGoMajorChange").onclick = ()=>{
 
     setChangeFilter("မေဂျာပြောင်း");
 
 };
 
+
 $("btnGoSchoolTransfer").onclick = ()=>{
 
     setChangeFilter("ကျောင်းပြောင်း");
 
 };
+
 
 $("clearFilter").onclick = ()=>{
 
@@ -2378,11 +2876,16 @@ $("clearFilter").onclick = ()=>{
 
 };
 
-/* GET CURRENT STUDENT LIST */
+
+/* GET FILTERED STUDENTS */
 
 function getFilteredStudents() {
 
-    if(normalize($("etSearchStudent").value)) {
+    if(normalize(
+
+        $("etSearchStudent").value
+
+    )) {
 
         return getSearchResults();
 
@@ -2390,7 +2893,9 @@ function getFilteredStudents() {
 
     if(changeFilter) {
 
-        return students.filter(matchesChange);
+        return students.filter(
+            matchesChange
+        );
 
     }
 
@@ -2402,11 +2907,13 @@ function getFilteredStudents() {
 
 }
 
+
 /* YEAR BUTTONS */
 
 for(let i=1;i<=6;i++) {
 
-    const button = document.createElement("button");
+    const button =
+        document.createElement("button");
 
     button.id = "btnYear"+i;
 
@@ -2430,32 +2937,43 @@ for(let i=1;i<=6;i++) {
 
 }
 
+
 /* STUDENT CARD */
 
 function createStudentCard(student) {
 
-    const card = document.createElement("button");
+    const card =
+        document.createElement("button");
 
     card.type = "button";
 
     card.className = "student-card";
 
     const avatar = createAvatar(
+
         student,
+
         "student-avatar",
+
         30
+
     );
 
-    const info = document.createElement("div");
+    const info =
+        document.createElement("div");
 
     info.className = "student-info";
 
     info.appendChild(
 
         textElement(
+
             "div",
+
             "student-name",
+
             getName(student)
+
         )
 
     );
@@ -2465,9 +2983,13 @@ function createStudentCard(student) {
         info.appendChild(
 
             textElement(
+
                 "div",
+
                 "student-english",
+
                 getEnglishName(student)
+
             )
 
         );
@@ -2477,21 +2999,35 @@ function createStudentCard(student) {
     info.append(
 
         textElement(
+
             "div",
+
             "student-meta",
+
             getYearName(student)+" · "+
-            (getMajor(student) || "မေဂျာ မရှိသေးပါ")
+
+            (getMajor(student) ||
+
+            "မေဂျာ မရှိသေးပါ")
+
         ),
 
         textElement(
+
             "span",
+
             "student-seat",
-            "ခုံနံပါတ် - "+(getSeat(student) || "မရှိပါ")
+
+            "ခုံနံပါတ် - "+
+
+            (getSeat(student) || "မရှိပါ")
+
         )
 
     );
 
-    const arrow = document.createElement("span");
+    const arrow =
+        document.createElement("span");
 
     arrow.className = "student-arrow";
 
@@ -2509,84 +3045,138 @@ function createStudentCard(student) {
 
 }
 
+
 /* RENDER STUDENT LIST */
 
 function renderStudents() {
 
     const query = normalize(
+
         $("etSearchStudent").value
+
     );
 
     const searching = !!query;
 
-    const filtered = getFilteredStudents();
+    const filtered =
+        getFilteredStudents();
 
     document.querySelectorAll(".year-btn")
+
     .forEach(button=>{
 
         const active =
-            !searching &&
-            !changeFilter &&
-            Number(button.dataset.year) === selectedYear;
 
-        button.classList.toggle("active",active);
+            !searching &&
+
+            !changeFilter &&
+
+            Number(button.dataset.year)
+
+                === selectedYear;
+
+        button.classList.toggle(
+
+            "active",
+
+            active
+
+        );
 
     });
 
     $("btnGoDayDist").classList.toggle(
+
         "filter-active",
+
         changeFilter === "DayDist"
+
     );
 
     $("btnGoMajorChange").classList.toggle(
+
         "filter-active",
+
         changeFilter === "မေဂျာပြောင်း"
+
     );
 
     $("btnGoSchoolTransfer").classList.toggle(
+
         "filter-active",
+
         changeFilter === "ကျောင်းပြောင်း"
+
     );
 
-    $("totalStudentCount").textContent = dataLoaded
+    $("totalStudentCount").textContent =
+
+        dataLoaded
+
         ? students.length+" ဦး"
+
         : "—";
 
     $("summarySelectedYear").textContent =
+
         searching || changeFilter
+
         ? "အတန်းအားလုံး"
+
         : yearNames[selectedYear];
 
     $("tvSelectedYearTitle").textContent =
-        searching
-        ? "ရှာဖွေတွေ့ရှိသော ကျောင်းသားများ"
-        : changeFilter
-        ? "ပြောင်းလဲမှု ကျောင်းသားစာရင်း"
-        : yearNames[selectedYear]+" ကျောင်းသားစာရင်း";
 
-    $("tvStudentCount").textContent = dataLoaded
+        searching
+
+        ? "ရှာဖွေတွေ့ရှိသော ကျောင်းသားများ"
+
+        : changeFilter
+
+        ? "ပြောင်းလဲမှု ကျောင်းသားစာရင်း"
+
+        : yearNames[selectedYear]+
+          " ကျောင်းသားစာရင်း";
+
+    $("tvStudentCount").textContent =
+
+        dataLoaded
+
         ? filtered.length+" ဦး"
+
         : "—";
 
     $("searchBanner").hidden =
+
         !searching || !dataLoaded;
 
     $("searchBanner").textContent =
-        "အတန်းအားလုံးမှ "+filtered.length+" ဦး တွေ့ရှိပါသည်။";
+
+        "အတန်းအားလုံးမှ " +
+
+        filtered.length +
+
+        " ဦး တွေ့ရှိပါသည်။";
 
     $("filterBanner").hidden =
+
         !changeFilter || searching;
 
     $("filterText").textContent =
+
         changeFilter === "DayDist"
+
         ? "Day / အဝေးသင်"
+
         : changeFilter;
 
-    const container = $("recyclerViewStudents");
+    const container =
+        $("recyclerViewStudents");
 
     container.textContent = "";
 
     $("tvEmptyStudents").hidden =
+
         dataLoaded && filtered.length > 0;
 
     if(dataError) {
@@ -2615,13 +3205,19 @@ function renderStudents() {
     if(!filtered.length) {
 
         $("emptyTitle").textContent =
+
             searching
+
             ? "ရှာဖွေထားသော ကျောင်းသား မတွေ့ပါ"
+
             : "ကျောင်းသားစာရင်း မရှိသေးပါ";
 
         $("emptyMessage").textContent =
+
             searching
+
             ? "အမည် သို့မဟုတ် ခုံနံပါတ် ပြန်စစ်ပါ။"
+
             : "အောက်မှ + ထည့်ရန် ခလုတ်ဖြင့် ထည့်နိုင်ပါသည်။";
 
         return;
@@ -2634,7 +3230,9 @@ function renderStudents() {
     filtered.forEach(student=>{
 
         fragment.appendChild(
+
             createStudentCard(student)
+
         );
 
     });
@@ -2643,68 +3241,96 @@ function renderStudents() {
 
 }
 
-/* NRC */
+
+/* NRC FORMAT */
 
 function getNrc(student,prefix) {
 
     const state =
+
         student["sp"+prefix+"NrcState"] || "";
 
     const town =
+
         student["sp"+prefix+"NrcTownship"] || "";
 
     const type =
+
         student["sp"+prefix+"NrcType"] || "";
 
     const number =
+
         student["et"+prefix+"Nrc"] || "";
 
     return state +
-        (state && !String(state).endsWith("/") ? "/" : "") +
+
+        (state &&
+
+        !String(state).endsWith("/")
+
+        ? "/" : "") +
+
         town + type + number;
 
 }
 
-/* ADDRESS */
+
+/* ADDRESS FORMAT */
 
 function getAddress(student,prefix) {
 
     return [
 
         student["et"+prefix+"Village"],
+
         student["et"+prefix+"HouseNo"],
 
         student["sp"+prefix+"Ward"],
+
         student["sp"+prefix+"Township"],
+
         student["sp"+prefix+"District"],
+
         student["sp"+prefix+"Region"]
 
     ].filter(Boolean).join("၊ ");
 
 }
 
+
 /* DETAIL ROW */
 
 function addDetail(label,value) {
 
-    const row = document.createElement("div");
+    const row =
+        document.createElement("div");
 
     row.className = "detail-row";
 
     row.append(
 
         textElement(
+
             "div",
+
             "detail-label",
+
             label
+
         ),
 
         textElement(
+
             "div",
+
             "detail-value",
+
             value == null || value === ""
+
                 ? "—"
+
                 : value
+
         )
 
     );
@@ -2713,39 +3339,52 @@ function addDetail(label,value) {
 
 }
 
+
 function addDetailSection(title) {
 
     $("detailContent").appendChild(
 
         textElement(
+
             "div",
+
             "detail-section",
+
             title
+
         )
 
     );
 
 }
 
+
 /* EDUCATION DETAILS */
 
 function checked(value) {
 
     return value === true ||
+
         value === "true" ||
+
         value === 1;
 
 }
 
+
 function addEducationDetail(student,prefix,title) {
 
-    const seat = student["et"+prefix+"Seat"];
+    const seat =
+        student["et"+prefix+"Seat"];
 
-    const session = student["et"+prefix+"Session"];
+    const session =
+        student["et"+prefix+"Session"];
 
-    const pass = checked(student["cb"+prefix+"Pass"]);
+    const pass =
+        checked(student["cb"+prefix+"Pass"]);
 
-    const fail = checked(student["cb"+prefix+"Fail"]);
+    const fail =
+        checked(student["cb"+prefix+"Fail"]);
 
     if(!seat && !session && !pass && !fail) {
 
@@ -2760,25 +3399,37 @@ function addEducationDetail(student,prefix,title) {
     addDetail("ပညာသင်နှစ်",session);
 
     addDetail(
+
         "အောင် / ရှုံး",
-        pass ? "အောင်" : fail ? "ရှုံး" : "—"
+
+        pass ? "အောင်"
+
+        : fail ? "ရှုံး"
+
+        : "—"
+
     );
 
 }
 
-/* OPEN STUDENT DETAIL */
+
+/* OPEN STUDENT DETAILS */
 
 function showStudentDetail(studentId) {
 
     if(!isAdmin(auth.currentUser)) return;
 
     const student = students.find(
+
         item => item.id === studentId
+
     );
 
     if(!student) {
 
-        showToast("ကျောင်းသားစာရင်း မရှိတော့ပါ။");
+        showToast(
+            "ကျောင်းသားစာရင်း မရှိတော့ပါ။"
+        );
 
         return;
 
@@ -2788,10 +3439,16 @@ function showStudentDetail(studentId) {
 
     hideSuggestions();
 
-    $("detailName").textContent = getName(student);
+    $("etSearchStudent").blur();
+
+    $("detailName").textContent =
+        getName(student);
 
     $("detailMeta").textContent =
-        getYearName(student)+" · "+getMajor(student);
+
+        getYearName(student)+" · "+
+
+        getMajor(student);
 
     $("detailContent").textContent = "";
 
@@ -2821,66 +3478,156 @@ function showStudentDetail(studentId) {
 
     addDetailSection("ကိုယ်ရေးအချက်အလက်");
 
-    addDetail("အမည် (မြန်မာလို)",getName(student));
+    addDetail(
+        "အမည် (မြန်မာလို)",
+        getName(student)
+    );
 
-    addDetail("အမည် (English)",getEnglishName(student));
+    addDetail(
+        "အမည် (English)",
+        getEnglishName(student)
+    );
 
-    addDetail("အတန်း",getYearName(student));
+    addDetail(
+        "အတန်း",
+        getYearName(student)
+    );
 
-    addDetail("မေဂျာ",getMajor(student));
+    addDetail(
+        "မေဂျာ",
+        getMajor(student)
+    );
 
-    addDetail("ခုံနံပါတ်",getSeat(student));
+    addDetail(
+        "ခုံနံပါတ်",
+        getSeat(student)
+    );
 
-    addDetail("ပြောင်းလဲမှု",student.spinnerChangeType);
+    addDetail(
+        "ပြောင်းလဲမှု",
+        student.spinnerChangeType
+    );
 
-    addDetail("မှတ်ပုံတင်",getNrc(student,""));
+    addDetail(
+        "မှတ်ပုံတင်",
+        getNrc(student,"")
+    );
 
-    addDetail("မွေးသက္ကရာဇ်",student.etDob);
+    addDetail(
+        "မွေးသက္ကရာဇ်",
+        student.etDob
+    );
 
-    addDetail("သွေးအမျိုးအစား",student.etBloodType);
+    addDetail(
+        "သွေးအမျိုးအစား",
+        student.etBloodType
+    );
 
-    addDetail("ကျောင်းသားအလုပ်အကိုင်",student.etStudentJob);
+    addDetail(
+        "ကျောင်းသားအလုပ်အကိုင်",
+        student.etStudentJob
+    );
+
+
+    /* PARENT DETAILS */
 
     addDetailSection("မိဘအချက်အလက်");
 
-    addDetail("အဖအမည်",student.etFatherNameMm);
+    addDetail(
+        "အဖအမည်",
+        student.etFatherNameMm
+    );
 
-    addDetail("အဖအမည် (English)",student.etFatherNameEn);
+    addDetail(
+        "အဖအမည် (English)",
+        student.etFatherNameEn
+    );
 
-    addDetail("အဖ မှတ်ပုံတင်",getNrc(student,"Father"));
+    addDetail(
+        "အဖ မှတ်ပုံတင်",
+        getNrc(student,"Father")
+    );
 
-    addDetail("အမိအမည်",student.etMotherNameMm);
+    addDetail(
+        "အမိအမည်",
+        student.etMotherNameMm
+    );
 
-    addDetail("အမိအမည် (English)",student.etMotherNameEn);
+    addDetail(
+        "အမိအမည် (English)",
+        student.etMotherNameEn
+    );
 
-    addDetail("အမိ မှတ်ပုံတင်",getNrc(student,"Mother"));
+    addDetail(
+        "အမိ မှတ်ပုံတင်",
+        getNrc(student,"Mother")
+    );
 
-    addDetail("မိဘအလုပ်အကိုင်",student.etParentJob);
+    addDetail(
+        "မိဘအလုပ်အကိုင်",
+        student.etParentJob
+    );
+
+
+    /* CONTACT DETAILS */
 
     addDetailSection("ဆက်သွယ်ရန် လိပ်စာ");
 
-    addDetail("မိဘလိပ်စာ",getAddress(student,"Parent"));
+    addDetail(
+        "မိဘလိပ်စာ",
+        getAddress(student,"Parent")
+    );
 
-    addDetail("မိဘဖုန်းနံပါတ်",student.etParentPhone);
+    addDetail(
+        "မိဘဖုန်းနံပါတ်",
+        student.etParentPhone
+    );
 
-    addDetail("ကျောင်းသားလိပ်စာ",getAddress(student,"Student"));
+    addDetail(
+        "ကျောင်းသားလိပ်စာ",
+        getAddress(student,"Student")
+    );
 
-    addDetail("ကျောင်းသားဖုန်းနံပါတ်",student.etStudentPhone);
+    addDetail(
+        "ကျောင်းသားဖုန်းနံပါတ်",
+        student.etStudentPhone
+    );
 
-    addDetailSection("အထက်တန်းပညာရေးမှတ်တမ်း");
 
-    addDetail("အထက်တန်းအောင်ခုနှစ်",student.etMatricYear);
+    /* MATRICULATION */
 
-    addDetail("စာစစ်ဌာန",student.etMatricCenter);
+    addDetailSection(
+        "အထက်တန်းပညာရေးမှတ်တမ်း"
+    );
 
-    addDetail("အထက်တန်းခုံအမှတ်",student.etMatricSeatNo);
+    addDetail(
+        "အထက်တန်းအောင်ခုနှစ်",
+        student.etMatricYear
+    );
+
+    addDetail(
+        "စာစစ်ဌာန",
+        student.etMatricCenter
+    );
+
+    addDetail(
+        "အထက်တန်းခုံအမှတ်",
+        student.etMatricSeatNo
+    );
+
+
+    /* EDUCATION HISTORY */
 
     for(let i=1;i<=4;i++) {
 
         addEducationDetail(
+
             student,
+
             "Y"+i,
+
             yearNames[i]
+
         );
 
     }
@@ -2894,6 +3641,7 @@ function showStudentDetail(studentId) {
             "Extra"+i,
 
             student["etExtra"+i+"Label"] ||
+
             "အပို ("+i+")"
 
         );
@@ -2903,9 +3651,13 @@ function showStudentDetail(studentId) {
     if(student.createdAt) {
 
         addDetail(
+
             "စာရင်းသွင်းသည့်အချိန်",
+
             new Date(student.createdAt)
+
                 .toLocaleString("en-GB")
+
         );
 
     }
@@ -2913,9 +3665,13 @@ function showStudentDetail(studentId) {
     if(student.updatedAt) {
 
         addDetail(
+
             "နောက်ဆုံးပြင်ဆင်သည့်အချိန်",
+
             new Date(student.updatedAt)
+
                 .toLocaleString("en-GB")
+
         );
 
     }
@@ -2927,6 +3683,7 @@ function showStudentDetail(studentId) {
     updateBodyScroll();
 
 }
+
 
 /* CLOSE DETAILS */
 
@@ -2940,13 +3697,20 @@ function closeStudentDetail() {
 
     $("detailPhoto").removeAttribute("src");
 
+    $("detailName").textContent = "";
+
+    $("detailMeta").textContent = "";
+
     selectedStudentId = "";
 
     updateBodyScroll();
 
 }
 
-$("closeDetail").onclick = closeStudentDetail;
+
+$("closeDetail").onclick =
+    closeStudentDetail;
+
 
 /* EDIT STUDENT */
 
@@ -2961,12 +3725,15 @@ $("btnEditStudent").onclick = ()=>{
     }
 
     window.location.href =
+
         "addstudents.html?edit="+
+
         encodeURIComponent(selectedStudentId);
 
 };
 
-/* DELETE STUDENT CONFIRMATION */
+
+/* DELETE CONFIRMATION */
 
 $("btnDeleteStudent").onclick = ()=>{
 
@@ -2976,19 +3743,25 @@ $("btnDeleteStudent").onclick = ()=>{
 
     if(!connected) {
 
-        showToast("Internet Connection ပြန်စစ်ပါ။");
+        showToast(
+            "Internet Connection ပြန်စစ်ပါ။"
+        );
 
         return;
 
     }
 
     const student = students.find(
+
         item => item.id === selectedStudentId
+
     );
 
     if(!student) {
 
-        showToast("ကျောင်းသားစာရင်း မရှိတော့ပါ။");
+        showToast(
+            "ကျောင်းသားစာရင်း မရှိတော့ပါ။"
+        );
 
         return;
 
@@ -2997,7 +3770,9 @@ $("btnDeleteStudent").onclick = ()=>{
     pendingDeleteId = student.id;
 
     $("deleteMessage").textContent =
+
         getName(student)+
+
         " ၏ အချက်အလက်အားလုံးကို အပြီးတိုင် ဖျက်မည်လား။";
 
     $("deleteModal").hidden = false;
@@ -3005,6 +3780,7 @@ $("btnDeleteStudent").onclick = ()=>{
     updateBodyScroll();
 
 };
+
 
 /* CANCEL DELETE */
 
@@ -3020,17 +3796,24 @@ $("cancelDelete").onclick = ()=>{
 
 };
 
-/* FIREBASE DELETE */
+
+/* DELETE FIREBASE RECORD */
 
 $("confirmDelete").onclick = async ()=>{
 
     if(!isAdmin(auth.currentUser)) return;
 
-    if(!pendingDeleteId || deletingStudent) return;
+    if(!pendingDeleteId || deletingStudent) {
+
+        return;
+
+    }
 
     if(!connected) {
 
-        showToast("Internet Connection ပြန်စစ်ပါ။");
+        showToast(
+            "Internet Connection ပြန်စစ်ပါ။"
+        );
 
         return;
 
@@ -3040,15 +3823,25 @@ $("confirmDelete").onclick = async ()=>{
 
     deletingStudent = true;
 
-    $("confirmDelete").disabled = true;
+    const actionButtons = [
 
-    $("cancelDelete").disabled = true;
+        "confirmDelete",
 
-    $("btnEditStudent").disabled = true;
+        "cancelDelete",
 
-    $("btnDeleteStudent").disabled = true;
+        "btnEditStudent",
 
-    $("closeDetail").disabled = true;
+        "btnDeleteStudent",
+
+        "closeDetail"
+
+    ];
+
+    actionButtons.forEach(buttonId=>{
+
+        $(buttonId).disabled = true;
+
+    });
 
     $("confirmDelete").textContent =
         "ဖျက်နေပါသည်...";
@@ -3058,7 +3851,9 @@ $("confirmDelete").onclick = async ()=>{
         await deleteStudent(id);
 
         students = students.filter(
+
             student => student.id !== id
+
         );
 
         buildSearchIndex();
@@ -3075,29 +3870,35 @@ $("confirmDelete").onclick = async ()=>{
 
         $("detailPhoto").removeAttribute("src");
 
+        $("detailName").textContent = "";
+
+        $("detailMeta").textContent = "";
+
         hideSuggestions();
 
         renderStudents();
 
-        showToast("ကျောင်းသားစာရင်း ဖျက်ပြီးပါပြီ။");
+        showToast(
+            "ကျောင်းသားစာရင်း ဖျက်ပြီးပါပြီ။"
+        );
 
     } catch(error) {
 
-        alert("ဖျက်၍မရပါ။ "+error.message);
+        alert(
+
+            "ဖျက်၍မရပါ။ "+error.message
+
+        );
 
     } finally {
 
         deletingStudent = false;
 
-        $("confirmDelete").disabled = false;
+        actionButtons.forEach(buttonId=>{
 
-        $("cancelDelete").disabled = false;
+            $(buttonId).disabled = false;
 
-        $("btnEditStudent").disabled = false;
-
-        $("btnDeleteStudent").disabled = false;
-
-        $("closeDetail").disabled = false;
+        });
 
         $("confirmDelete").textContent =
             "အပြီးတိုင် ဖျက်မည်";
@@ -3108,13 +3909,15 @@ $("confirmDelete").onclick = async ()=>{
 
 };
 
-/* DRAWER AND MODAL SCROLL */
+
+/* BODY SCROLL CONTROL */
 
 function updateBodyScroll() {
 
     const locked =
 
-        $("drawerPanelMain").classList.contains("open") ||
+        $("drawerPanelMain")
+            .classList.contains("open") ||
 
         !$("detailModal").hidden ||
 
@@ -3123,15 +3926,29 @@ function updateBodyScroll() {
         !$("exportModal").hidden;
 
     document.body.style.overflow =
+
         locked ? "hidden" : "";
 
 }
+
+
+/* SIDE DRAWER */
 
 function openDrawer() {
 
     hideSuggestions();
 
+    $("etSearchStudent").blur();
+
     $("drawerPanelMain").classList.add("open");
+
+    $("drawerPanelMain").setAttribute(
+
+        "aria-hidden",
+
+        "false"
+
+    );
 
     $("drawerOverlay").hidden = false;
 
@@ -3139,9 +3956,18 @@ function openDrawer() {
 
 }
 
+
 function closeDrawer() {
 
     $("drawerPanelMain").classList.remove("open");
+
+    $("drawerPanelMain").setAttribute(
+
+        "aria-hidden",
+
+        "true"
+
+    );
 
     $("drawerOverlay").hidden = true;
 
@@ -3149,49 +3975,70 @@ function closeDrawer() {
 
 }
 
-$("btnOpenMainDrawer").onclick = openDrawer;
 
-$("btnServiceLedger").onclick = openDrawer;
+$("btnOpenMainDrawer").onclick =
+    openDrawer;
 
-$("btnMainDrawerClose").onclick = closeDrawer;
+$("btnServiceLedger").onclick =
+    openDrawer;
 
-$("drawerOverlay").onclick = closeDrawer;
+$("btnMainDrawerClose").onclick =
+    closeDrawer;
+
+$("drawerOverlay").onclick =
+    closeDrawer;
+
 
 /* PAGE LINKS */
 
 $("btnEnrollWeb").onclick = ()=>{
 
-    window.location.href = "addstudents.html";
+    window.location.href =
+        "addstudents.html";
 
 };
+
 
 $("fabAddStudent").onclick = ()=>{
 
-    window.location.href = "addstudents.html";
+    window.location.href =
+        "addstudents.html";
 
 };
+
 
 $("btnDrawerSetRatesAndCalc").onclick = ()=>{
 
-    window.location.href = "feecalc.html";
+    window.location.href =
+        "feecalc.html";
 
 };
+
 
 /* PENDING PAGES */
 
 const pendingPages = [
 
     "btnGoGraduationFiling",
+
     "btnDrawerExpenses",
+
     "btnMainDrawerWeekly",
+
     "btnMainDrawerMonthly",
+
     "btnDrawerYearlyFees",
+
     "btnDrawerNewYearMajor",
+
     "btnDrawerSeniorYearMajor",
+
     "btnDrawerWithdrawSchool",
+
     "btnDrawerNotEnrolledCert"
 
 ];
+
 
 pendingPages.forEach(id=>{
 
@@ -3199,13 +4046,18 @@ pendingPages.forEach(id=>{
 
         closeDrawer();
 
-        showToast("ဤစာမျက်နှာ မချိတ်ဆက်ရသေးပါ။");
+        showToast(
+
+            "ဤစာမျက်နှာ မချိတ်ဆက်ရသေးပါ။"
+
+        );
 
     };
 
 });
 
-/* EXPORT */
+
+/* EXPORT MODAL */
 
 $("btnExportCsv").onclick = ()=>{
 
@@ -3217,6 +4069,7 @@ $("btnExportCsv").onclick = ()=>{
 
 };
 
+
 $("closeExport").onclick = ()=>{
 
     $("exportModal").hidden = true;
@@ -3225,14 +4078,20 @@ $("closeExport").onclick = ()=>{
 
 };
 
+
 /* CSV SECURITY */
 
 function csvCell(value) {
 
     let text = String(value ?? "");
 
-    if(/^[\s\uFEFF]*[=+\-@]/.test(text) ||
-        /^[\t\r\n]/.test(text)) {
+    if(
+
+        /^[\s\uFEFF]*[=+\-@]/.test(text) ||
+
+        /^[\t\r\n]/.test(text)
+
+    ) {
 
         text = "'"+text;
 
@@ -3242,7 +4101,8 @@ function csvCell(value) {
 
 }
 
-/* DOWNLOAD CSV */
+
+/* CSV DOWNLOAD */
 
 $("downloadCsv").onclick = ()=>{
 
@@ -3252,7 +4112,9 @@ $("downloadCsv").onclick = ()=>{
 
     if(!records.length) {
 
-        showToast("ထုတ်ယူရန် စာရင်းမရှိပါ။");
+        showToast(
+            "ထုတ်ယူရန် စာရင်းမရှိပါ။"
+        );
 
         return;
 
@@ -3261,10 +4123,15 @@ $("downloadCsv").onclick = ()=>{
     const rows = [[
 
         "စဉ်",
+
         "ကျောင်းသားအမည်",
+
         "English Name",
+
         "အတန်း",
+
         "မေဂျာ",
+
         "ခုံနံပါတ်"
 
     ]];
@@ -3296,13 +4163,17 @@ $("downloadCsv").onclick = ()=>{
     ).join("\r\n");
 
     const blob = new Blob(
+
         ["\uFEFF"+csv],
+
         {type:"text/csv;charset=utf-8;"}
+
     );
 
     const url = URL.createObjectURL(blob);
 
-    const link = document.createElement("a");
+    const link =
+        document.createElement("a");
 
     link.href = url;
 
@@ -3326,6 +4197,7 @@ $("downloadCsv").onclick = ()=>{
 
 };
 
+
 /* PRINT PDF */
 
 $("printPdf").onclick = ()=>{
@@ -3334,7 +4206,9 @@ $("printPdf").onclick = ()=>{
 
     if(!getFilteredStudents().length) {
 
-        showToast("ထုတ်ယူရန် စာရင်းမရှိပါ။");
+        showToast(
+            "ထုတ်ယူရန် စာရင်းမရှိပါ။"
+        );
 
         return;
 
@@ -3347,6 +4221,7 @@ $("printPdf").onclick = ()=>{
     window.print();
 
 };
+
 
 /* LOGOUT */
 
@@ -3398,28 +4273,47 @@ async function performLogout() {
 
 }
 
-$("btnLogout").onclick = performLogout;
 
-$("drawerLogout").onclick = performLogout;
+$("btnLogout").onclick =
+    performLogout;
+
+
+$("drawerLogout").onclick =
+    performLogout;
+
 
 /* FIREBASE CONNECTION */
 
-onValue(ref(db,".info/connected"),snapshot=>{
+onValue(
 
-    connected = snapshot.val() === true;
+    ref(db,".info/connected"),
 
-    $("firebaseDot").classList.toggle(
-        "online",
-        connected
-    );
+    snapshot=>{
 
-    $("firebaseStatus").textContent = connected
-        ? "Firebase Online • Connected"
-        : "Firebase Offline";
+        connected = snapshot.val() === true;
 
-});
+        $("firebaseDot").classList.toggle(
 
-/* AUTH AND REALTIME DATABASE */
+            "online",
+
+            connected
+
+        );
+
+        $("firebaseStatus").textContent =
+
+            connected
+
+            ? "Firebase Online • Connected"
+
+            : "Firebase Offline";
+
+    }
+
+);
+
+
+/* FIREBASE AUTHENTICATION */
 
 requireLogin(user=>{
 
@@ -3428,7 +4322,14 @@ requireLogin(user=>{
     $("protectedPage").hidden = false;
 
     $("currentUserEmail").textContent =
+
         user.email || "";
+
+
+    /* FIXED HEADER HEIGHT */
+
+    updateHeaderSize();
+
 
     if(unsubscribeStudents) {
 
@@ -3436,17 +4337,23 @@ requireLogin(user=>{
 
     }
 
+
+    /* REALTIME STUDENT LIST */
+
     unsubscribeStudents = listenStudents(
 
         records=>{
 
             students = records.filter(item=>
+
                 item && typeof item === "object"
+
             );
 
             students.sort((a,b)=>
 
                 Number(b.createdAt || 0) -
+
                 Number(a.createdAt || 0)
 
             );
@@ -3460,8 +4367,11 @@ requireLogin(user=>{
             renderStudents();
 
             if(
+
                 document.activeElement ===
+
                 $("etSearchStudent")
+
             ) {
 
                 renderSuggestions();
@@ -3469,11 +4379,17 @@ requireLogin(user=>{
             }
 
             if(
+
                 selectedStudentId &&
+
                 !deletingStudent &&
+
                 !students.some(student =>
+
                     student.id === selectedStudentId
+
                 )
+
             ) {
 
                 closeStudentDetail();
@@ -3504,7 +4420,11 @@ requireLogin(user=>{
 
             }
 
-            showToast("Firebase စာရင်းဖတ်၍မရပါ။");
+            showToast(
+
+                "Firebase စာရင်းဖတ်၍မရပါ။"
+
+            );
 
         }
 
@@ -3512,9 +4432,11 @@ requireLogin(user=>{
 
 });
 
+
 /* INITIALIZE */
 
 renderStudents();
+
 
 window.addEventListener("pageshow",event=>{
 
@@ -3522,9 +4444,21 @@ window.addEventListener("pageshow",event=>{
 
         window.location.reload();
 
+    } else {
+
+        updateHeaderSize();
+
     }
 
 });
+
+
+if(document.fonts && document.fonts.ready) {
+
+    document.fonts.ready.then(updateHeaderSize);
+
+}
+
 
 </script>
 
